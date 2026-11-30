@@ -18,8 +18,7 @@ type Props = {
 
 /**
  * A large serif statement whose first line starts after a small bold uppercase label sitting on
- * the same line (Lenval's hanging-indent intro). The label is absolutely placed in the indent;
- * the first line is pushed over by an inline spacer of the same width. Lines reveal from their
+ * the same line and baseline (Lenval's hanging-indent intro). Lines reveal from their
  * masks once at top 85%.
  */
 export function InlineLabelParagraph({ label, children, as = 'p', id, indent = 4.6, className = '', labelClassName = '' }: Props) {
@@ -55,17 +54,17 @@ export function InlineLabelParagraph({ label, children, as = 'p', id, indent = 4
 
   return (
     <div className={'relative ' + className}>
-      {/* a 1em-tall box in the paragraph's font size, so the label sits on the first line */}
-      <span aria-hidden="true" className="pointer-events-none absolute left-0 top-0 flex h-[1em] items-end pb-[0.16em]">
-        <span className={'type-label ' + labelClassName}>{label}</span>
-      </span>
       <span className="sr-only">{label}: </span>
       {createElement(
         as,
         { ref: text, id },
-        // an inline spacer instead of text-indent: SplitText's internal word wrappers would each
-        // inherit text-indent and break every line far too early
-        <span aria-hidden="true" className="inline-block" style={{ width: indent + 'em' }} />,
+        // Pass 3: the label sits INSIDE the first line as an inline-block exactly `indent` em wide
+        // (em of the paragraph). An inline-block's baseline is its text's baseline, so the small
+        // label shares the statement's first baseline at any size, font or line-height.
+        // (text-indent can't be used: SplitText's word wrappers would each inherit it.)
+        <span aria-hidden="true" className="inline-block whitespace-nowrap" style={{ width: indent + 'em' }}>
+          <span className={'type-label align-baseline ' + labelClassName}>{label}</span>
+        </span>,
         children,
       )}
     </div>

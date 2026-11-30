@@ -15,7 +15,13 @@ import { intro } from '@/content/home';
 export function Intro() {
   return (
     <Section align="inline-label" aria-labelledby="intro-title" className="py-section">
-      <ShadowOverlay variant="olive" opacity={0.35} />
+      {/* Pass 3: a radial mask clears the shadow behind the statement + paragraphs (cols 6–12);
+          the leaves stay dense in the margins and the empty lower-left */}
+      <ShadowOverlay
+        variant="olive"
+        opacity={0.35}
+        className="[mask-image:radial-gradient(ellipse_48%_46%_at_72%_42%,transparent_45%,#000_100%)] max-md:[mask-image:linear-gradient(to_bottom,#000,transparent_30%,transparent_100%)]"
+      />
       <div className="grid-site relative gap-y-u-64">
         <div className="col-span-3 md:col-span-3 md:col-start-1 md:row-span-2">
           <RevealImage className="aspect-[3/4] w-full">
