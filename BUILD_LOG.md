@@ -414,3 +414,83 @@ Spec: `polish-pass-4.md` (overrides pass 3's button guidance). Reviewed at 1440�
 ## 4. Scroll cue
 - "SCROLL TO EXPLORE", its line, the `scrollcue` keyframes and `hero.scrollCue` are deleted.
 - Side fix: with the bigger gutter, the skip link's `-200%` offset no longer hid it fully (a daylight sliver showed top-left). It now sits at `top-3` and is moved off by `100% + 24px`.
+
+## 5. Motion
+**Shared settings** (`lib/motion.ts`):
+- CustomEase `lux` is now `0.65, 0, 0.35, 1` (it was Lenval's `0.25,1,0.5,1` out-curve). It's used for wipes, the menu, hover scale, counters and scrubs.
+- Every reveal uses `power4.out` (`motion.reveal`). Base durations are 1.1–1.4s with a 0.1 stagger.
+- CSS gets matching `--ease-lux` / `--ease-out3` variables and Tailwind `ease-lux` / `ease-out3` / `ease-out4`.
+- Only transform, opacity and clip-path are animated. The exceptions are the hero headline's 6px blur and the header row height (§2).
+
+**Global reveals** (`lib/useReveals.ts`):
+- `data-reveal="fade-up | lines | image | stagger"`, plus an optional `data-reveal-delay`. Every reveal fires once at `clamp(top 85%)`. The `clamp` was needed: the footer's last row can never reach 85% at max scroll, and QA caught it staying hidden.
+- `app/template.tsx` wires everything in `#main` on each route. It re-mounts per navigation, so the old page's triggers are reverted. The footer (in the layout) wires its own.
+- Swept across every page: section labels (`SectionLabel` defaults to fade-up), paragraphs, CTA rows, bullet lists, values, spec tables, the trust strip, filter rows, gallery, next project, legal pages and footer columns. Existing headline / image components stay and now use `power4.out`. Counts per page: home 29, services 37, projects 13, project 16, about 16, contact 8, legal 7.
+- Targets are hidden by CSS only when JS is running (`html.js` is set by an inline head script). A 3s CSS fallback shows them if scripts never run.
+- Reveals animate `opacity`, not `autoAlpha`. Lighthouse's `link-name` audit caught this: `visibility: hidden` was removing not-yet-revealed content from the accessibility tree.
+
+**Page transitions** (`components/motion/PageTransition.tsx`):
+- Internal link clicks are intercepted in the capture phase. Next's `<Link>` skips navigation when the event is already `defaultPrevented`.
+- The ink panel wipes up (0.7s lux). Then Lenis and the window jump to the top and `router.push` runs. When the new pathname renders, the sequence is two frames, `ScrollTrigger.refresh()`, then the panel leaves off the top (0.7s).
+- `lib/pageReady.ts` holds entrance reveals (hero, `RevealText immediate`, the hero sequence, `useReveals`) until the uncover, so they play in view.
+- Hash targets are honoured. There's a 5s safety uncover in case a route fails.
+- Left alone: modified / new-tab / download / external / same-page clicks, back/forward, and reduced motion (instant).
+- The preloader no longer exists (removed earlier at the client's request), so there was nothing to gate.
+- GSAP owns the panel transform. A CSS `translateY(100%)` initially doubled with `yPercent`.
+
+**Hero:**
+- The media settles 1.08 → 1 over 2.5s. The headline does a masked line reveal with blur 6px → 0. Label, paragraph and CTAs then fade up in sequence (from 0.55s).
+- The scroll behaviour stays the client-approved hand-off (the section drifts at half speed and dims to 35%, commit 9acc0bf). It already does the spec's "darken to 0.35". Adding a separate media `yPercent 0 → 15` on top would compound with it, so it was not added.
+- The settle scales an inner layer inside a clipping box, so the painted image never grows.
+
+**Section-to-section colour** (`components/motion/BgScrub.tsx` + globals "tone flip"):
+- Every cream/ink section has `data-bg`. Once measured, `html.bg-scrub` paints all of them with one `--page-bg`. It's scrubbed (power4.inOut) while each boundary moves from 70% to 50% of the viewport (20vh).
+- A single page colour can't keep both neighbours legible: the first QA run measured the ink section's cream label on cream at **1.02:1**. So text switches with the sections. `html[data-tone]` flips every themed text, muted text, rule, accent and outline-button colour at the luminance crossover, the point where ink and cream text have equal contrast on the page colour. Text over photos opts out (`.tone-fixed`: project panel titles, Process tabs).
+- Measured every 2px of scroll through each boundary: minimum **4.03:1**. It is under 4.5:1 for at most **4px** of scroll per boundary and never under 3:1. At sampled resting positions the worst is 4.70:1.
+- Ink glows moved to a feathered `::before` that fades in with `--page-ink`. Without the feathering the glow drew a visible seam at the section top.
+- Server HTML keeps the solid section fills, so there's no flash. Off with reduced motion.
+
+**Images:**
+- Inner parallax (−8 → 8 %, scrub) added to project cards and Services images. Project panels, the About story, the Intro and project heroes already had it.
+- Project hover: scale 1.05 over 1.2s lux, and the "View project" underline draws.
+- `ViewCursor`: an 84px cream disc with `mix-blend-difference`, following via `quickTo` 0.4s and scaling in / out over `[data-cursor="view"]`. It re-checks on scroll. Only on `(hover: hover) and (pointer: fine)` without reduced motion.
+
+**Footer:** content staggers in and drifts up (scrubbed `yPercent −10 → 0`). A fixed "curtain" footer was rejected: the footer is taller than a phone screen, and with the scrubbed page colour it would show through the transparent cream sections above it.
+
+**Testimonials:** the current lines mask out upward (0.6s, staggered) and the meta fades. The new lines mask in from below. The counter is now a column of numbers that rolls (01 → 02).
+
+**Lenis:** unchanged (duration 1.2 and the spec's easing were already set). `ScrollTrigger.refresh()` now also runs after fonts load (`lib/gsap.ts`), after each transition and after reveals are wired.
+
+**Hero video:** it now mounts only after `load` + idle and only at ≥768px. The 12 MB un-re-encoded file was downloading on phones (6.5 MB transferred in Lighthouse). Phones show the poster.
+
+## 6. Smaller polish
+- **Trust strip on mobile:** a single 38s marquee (two identical runs, `translateX(-50%)`) separated by 3px dots, in 500-weight label type. Reduced motion gets a stacked list with hairline dividers. Desktop keeps the ruled row.
+- **Mobile hero:** a portrait art-direction crop, `01-hero-poster-portrait` (`scripts/make-hero-portrait.mjs`, listed in the image pipeline). The poster is scaled so the whole opening fits the width and placed in the top 52%, fading into ink under the text. It's served through `<picture media="(max-width: 767px)">`.
+  - A first version used a 52svh CSS box instead. It looked the same but made the image a non-full-screen element, so it became the LCP: Lighthouse simulated 3.8s and home dropped from 99 to 84. The full-screen portrait keeps it background-like, so the LCP is the subline text again (0.9s).
+  - This React build ignores `media` on `ReactDOM.preload`, so desktop also preloads the ~10 KB portrait AVIF.
+- **Spacing:** the Intro's bottom padding is `u-64` on mobile (was `section`, 111px + the strip's 42px of dead space). Section padding is otherwise the measured `section` / `u-*` tokens.
+- **Type:** `body` is 16–17px everywhere (pass 3 had 15–16px on phones). Bold 700 is gone from every control: the footer and legal links, project filters, gallery and testimonial controls, footer badges, the skip link and the mobile MENU are 500. Only the tiny `type-label` section labels stay bold (QA scans the computed weights on mobile).
+- **Focus:** the global daylight `:focus-visible` outline is kept. The primary button also shows its fill on focus, and underline links draw their line on focus.
+- Inner-page hero shadow overlays now fade out at the bottom instead of ending on a hard line.
+
+## QA — `scripts/qa-pass4.mjs` → `qa/pass-4/results.txt` (production build): ALL PASS
+- Nav 88px transparent → 68px glass, logo centred to 0.0px, gutters 50.4px (desktop) / 20px (mobile), links 12px/500/0.14em, no scroll cue, primary hover fill + ink label.
+- All reveals end visible after scrolling on all 8 pages. The wipe covers and uncovers at scroll 0 on 7 client navigations, with no console errors.
+- VIEW cursor + 1.05 hover. Reduced motion: no wipe, scrub or cursor; fades only.
+- Mobile: portrait crop, no overflow, marquee, no bold outside labels.
+- Screenshots: `qa/pass-4/before|after/` (same script, `scripts/qa-pass4-shots.mjs`) and side-by-sides `compare-nav.jpg`, `compare-hero-desktop.jpg`, `compare-hero-mobile.jpg`, `compare-services-desktop.jpg`, `compare-services-mobile.jpg`, plus mid-wipe, mid-scrub, hover and mobile walk-through frames.
+
+**Lighthouse mobile** (prod, `qa/lighthouse/pass-4/`):
+
+| Page | Perf | LCP |
+|---|---|---|
+| Home | **99** | 0.9s |
+| Project | 100 | |
+| Contact | 100 | |
+| About | 90 | |
+| Projects | 90 | |
+| Services | **89** | 3.5s |
+
+- Accessibility, best practices and SEO are 100 on every page.
+- Services was already 89 before this pass (same LCP). Its LCP is the first service photo; in a real throttled Chrome the LCP entry lands at ~120ms, so the 3.5s is Lantern's slow-4G estimate. It is the one page under 90, and it is not a regression.
+- The QA script's `scripts/lighthouse.sh` now takes `OUTDIR`.

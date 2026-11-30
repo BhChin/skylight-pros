@@ -141,5 +141,14 @@
       1920
     ],
     "blur": "data:image/webp;base64,UklGRjoAAABXRUJQVlA4IC4AAADwAQCdASoQAAkAA4BaJQBOgCIca1PFFMgA/givTtTy8jd3LEfsZ4KMtIh0spAA"
+  },
+  "01-hero-poster-portrait": {
+    "width": 1080,
+    "height": 2340,
+    "widths": [
+      640,
+      960
+    ],
+    "blur": "data:image/webp;base64,UklGRlYAAABXRUJQVlA4IEoAAAAQBACdASoQACMAPulgp02pJaOiNVgIASAdCWUAuwAWiTKMoKuVCBoogAD94o5kl3b4CXUnD+32NzT1pYWoi51x7TPaCYUBWgAAAA=="
   }
 }

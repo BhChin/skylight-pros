@@ -73,7 +73,7 @@ export function Header() {
             </ul>
           </nav>
 
-          <Link href="/" className="justify-self-start transition-opacity duration-500 hover:opacity-80 md:justify-self-center" aria-label={site.name + ' home'}>
+          <Link href="/" className="justify-self-start transition-opacity duration-500 hover:opacity-80 md:justify-self-center" aria-label={site.name + ' San Diego home'}>
             <Logo />
           </Link>
 

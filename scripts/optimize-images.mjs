@@ -16,6 +16,8 @@ const IMAGES = [
   { name: '01-hero-PLACEHOLDER-replace-with-video', ratio: [16, 9], hero: true },
   // first frame of public/videos/hero.mp4: the hero's first paint / LCP and its still fallback
   { name: '01-hero-video-poster', ratio: [16, 9], hero: true },
+  // Pass 4: phone art-direction crop of the poster (scripts/make-hero-portrait.mjs)
+  { name: '01-hero-poster-portrait', ratio: [9, 19.5], widths: [640, 960] },
   { name: '02-about', ratio: [3, 4] },
   { name: '03-project-kitchen-REPLACE-real-photo', ratio: [4, 3] },
   { name: '04-project-living-REPLACE-real-photo', ratio: [4, 3] },

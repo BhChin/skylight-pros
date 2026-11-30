@@ -7,6 +7,8 @@ export const hero = {
   subline: 'Custom skylight design, installation and repair. Planned, built and finished by our own team.',
   posterSrc: '/images/01-hero-video-poster',
   posterImage: '01-hero-video-poster',
+  // Pass 4: phone crop (whole opening in the upper half, fading to ink)
+  posterPortrait: '01-hero-poster-portrait',
   // Hero footage (skylightHero.mp4). The still stays as the first paint / LCP and as the fallback
   // for reduced motion and Save-Data; the video fades in over it once it is playing.
   videoSrc: '/videos/hero.mp4' as string | undefined,

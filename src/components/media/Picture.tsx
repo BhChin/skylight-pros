@@ -13,7 +13,12 @@ export type PictureProps = {
   imgClassName?: string;
   /** show the blurred placeholder behind the image while it loads */
   blur?: boolean;
+  /** art direction: a different crop (manifest key) for phones (<768px) */
+  mobileName?: string;
 };
+
+export const MOBILE = '(max-width: 767px)';
+export const DESKTOP = '(min-width: 768px)';
 
 export const imageSrc = (name: string, w: number, ext: 'avif' | 'webp' = 'webp') =>
   `/images/optimized/${name}-${w}.${ext}`;
@@ -25,12 +30,15 @@ export function getImage(name: string) {
 }
 
 /** Responsive <picture> built from our own AVIF/WebP pipeline (no Next image optimizer). */
-export function Picture({ name, alt, sizes = '100vw', priority = false, className, imgClassName, blur = true }: PictureProps) {
+export function Picture({ name, alt, sizes = '100vw', priority = false, className, imgClassName, blur = true, mobileName }: PictureProps) {
   const img = getImage(name);
-  const srcset = (ext: 'avif' | 'webp') => img.widths.map((w) => `${imageSrc(name, w, ext)} ${w}w`).join(', ');
+  const set = (n: string, ext: 'avif' | 'webp') => getImage(n).widths.map((w) => `${imageSrc(n, w, ext)} ${w}w`).join(', ');
+  const srcset = (ext: 'avif' | 'webp') => set(name, ext);
   const fallbackW = img.widths.find((w) => w >= 1280) ?? img.widths[img.widths.length - 1];
   return (
     <picture className={className}>
+      {mobileName && <source media={MOBILE} type="image/avif" srcSet={set(mobileName, 'avif')} sizes={sizes} />}
+      {mobileName && <source media={MOBILE} type="image/webp" srcSet={set(mobileName, 'webp')} sizes={sizes} />}
       <source type="image/avif" srcSet={srcset('avif')} sizes={sizes} />
       <source type="image/webp" srcSet={srcset('webp')} sizes={sizes} />
       {/* eslint-disable-next-line @next/next/no-img-element */}

@@ -268,11 +268,11 @@ log('## Mobile 390×844');
     const logo = document.querySelector('.site-header a[aria-label$="home"]').getBoundingClientRect();
     const menu = document.querySelector('.site-header button[aria-controls]').getBoundingClientRect();
     const h1 = document.querySelector('#hero-title').getBoundingClientRect();
-    const media = document.querySelector('[data-hero-media]').getBoundingClientRect();
-    return { l: logo.left, r: innerWidth - menu.right, h1: h1.left, media: media.bottom, overflow: document.documentElement.scrollWidth - innerWidth, h: document.querySelector('.site-header-row').getBoundingClientRect().height };
+    const img = document.querySelector('[data-hero-media] img');
+    return { l: logo.left, r: innerWidth - menu.right, h1: h1.left, media: img.currentSrc.split('/').pop(), overflow: document.documentElement.scrollWidth - innerWidth, h: document.querySelector('.site-header-row').getBoundingClientRect().height };
   });
   check(Math.abs(m.l - 20) < 1 && Math.abs(m.r - 20) < 1 && Math.abs(m.h1 - 20) < 1, `20px gutters (logo ${m.l}, menu ${m.r}, h1 ${m.h1})`);
-  check(m.media <= 844 * 0.53, `hero media sits in the upper half (${Math.round(m.media)}px of 844)`);
+  check(/portrait/.test(m.media), `phones get the portrait hero crop (${m.media})`);
   check(m.overflow <= 0, `no horizontal overflow (${m.overflow}px)`);
   await jpg(await page.screenshot(), `${OUT}/mobile/hero.jpg`);
   // menu circle reveal

@@ -12,6 +12,8 @@ import { whenPageReady } from './pageReady';
  *   data-reveal="stagger"  — each direct child fades up in turn (lists, footer columns, button rows)
  * optional data-reveal-delay="0.2" (seconds).
  * Every reveal fires once at `top 85%` and uses power4.out. Reduced motion → plain fades.
+ * Only opacity is animated (never autoAlpha): visibility:hidden would drop not-yet-revealed
+ * content from the accessibility tree.
  * Elements are hidden by CSS until wired (`.js [data-reveal]:not([data-reveal-on])`, with a CSS
  * fallback that shows them after 3s if scripts never run), so nothing "just appears".
  */
@@ -48,7 +50,7 @@ function setup(root: HTMLElement) {
     const st = { trigger: el, start: `clamp(${motion.trigger.start})`, once: true };
 
     if (reduced) {
-      gsap.fromTo(el, { autoAlpha: 0 }, { autoAlpha: 1, duration: 0.6, delay, ease: 'none', scrollTrigger: st });
+      gsap.fromTo(el, { opacity: 0 }, { opacity: 1, duration: 0.6, delay, ease: 'none', scrollTrigger: st });
       continue;
     }
     switch (kind) {
@@ -72,16 +74,16 @@ function setup(root: HTMLElement) {
       }
       case 'stagger': {
         const kids = Array.from(el.children) as HTMLElement[];
-        gsap.set(el, { autoAlpha: 1 });
+        gsap.set(el, { opacity: 1 });
         gsap.fromTo(
           kids,
-          { autoAlpha: 0, y: motion.fade.y },
-          { autoAlpha: 1, y: 0, duration: motion.fade.duration, stagger: motion.fade.stagger, delay, ease: motion.reveal, scrollTrigger: st },
+          { opacity: 0, y: motion.fade.y },
+          { opacity: 1, y: 0, duration: motion.fade.duration, stagger: motion.fade.stagger, delay, ease: motion.reveal, scrollTrigger: st },
         );
         break;
       }
       default:
-        gsap.fromTo(el, { autoAlpha: 0, y: motion.fade.y }, { autoAlpha: 1, y: 0, duration: motion.fade.duration, delay, ease: motion.reveal, scrollTrigger: st });
+        gsap.fromTo(el, { opacity: 0, y: motion.fade.y }, { opacity: 1, y: 0, duration: motion.fade.duration, delay, ease: motion.reveal, scrollTrigger: st });
     }
   }
 }

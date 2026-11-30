@@ -24,7 +24,7 @@ export const metadata: Metadata = {
 export default function HomePage() {
   return (
     <>
-      <PreloadImage name={hero.posterImage} />
+      <PreloadImage name={hero.posterImage} mobileName={hero.posterPortrait} />
       <JsonLd data={localBusinessJsonLd()} />
       <main id="main">
         <Hero />

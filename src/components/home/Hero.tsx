@@ -28,9 +28,21 @@ export function Hero({ posterImage = hero.posterImage, videoSrc = hero.videoSrc 
   // always the first paint and the LCP element; skipped for reduced motion and Save-Data
   const [playVideo, setPlayVideo] = useState(false);
   const [playing, setPlaying] = useState(false);
+  // Pass 4: the (not yet re-encoded, 12 MB) video waits for window load + idle so it never competes
+  // with the poster for LCP, and stays off phones (<768px) where the still is shown instead
   useEffect(() => {
     const conn = (navigator as unknown as { connection?: { saveData?: boolean } }).connection;
-    setPlayVideo(!!videoSrc && !prefersReducedMotion() && !conn?.saveData);
+    if (!videoSrc || prefersReducedMotion() || conn?.saveData || !window.matchMedia('(min-width: 768px)').matches) return;
+    const go = () => {
+      const ric = (window as unknown as { requestIdleCallback?: (cb: () => void, o?: { timeout: number }) => number }).requestIdleCallback;
+      if (ric) ric(() => setPlayVideo(true), { timeout: 1500 });
+      else setTimeout(() => setPlayVideo(true), 200);
+    };
+    if (document.readyState === 'complete') go();
+    else {
+      window.addEventListener('load', go, { once: true });
+      return () => window.removeEventListener('load', go);
+    }
   }, [videoSrc]);
 
   // Pass 4 entrance: the media settles (1.08 → 1 over 2.5s) while the headline does a masked,
@@ -44,8 +56,8 @@ export function Hero({ posterImage = hero.posterImage, videoSrc = hero.videoSrc 
       const tl = gsap.timeline({ paused: true });
       tl.fromTo(media.current, { scale: 1.08 }, { scale: 1, duration: 2.5, ease: 'power3.out' }, 0).fromTo(
         seq,
-        { autoAlpha: 0, y: motion.fade.y },
-        { autoAlpha: 1, y: 0, duration: motion.fade.duration, stagger: motion.fade.stagger, ease: motion.reveal },
+        { opacity: 0, y: motion.fade.y },
+        { opacity: 1, y: 0, duration: motion.fade.duration, stagger: motion.fade.stagger, ease: motion.reveal },
         0.55,
       );
       cancel = whenPageReady(() => tl.play());
@@ -73,11 +85,14 @@ export function Hero({ posterImage = hero.posterImage, videoSrc = hero.videoSrc 
 
   return (
     <section ref={root} data-hero data-align="right" aria-labelledby="hero-title" className="relative flex min-h-[100svh] flex-col justify-end overflow-hidden bg-ink text-cream">
-      {/* Pass 4 mobile crop: a full-height cover crop on a phone only shows the middle of the
-          opening, cut by the frame bars. Below md the media fills the top 52svh instead (the
-          whole opening fits, in the upper half of the screen) and fades into ink under the text. */}
-      <div ref={media} data-hero-media className="absolute inset-x-0 top-0 h-[52svh] will-change-transform [mask-image:linear-gradient(to_bottom,#000_70%,transparent)] md:inset-0 md:h-auto md:[mask-image:none]">
-        <Picture name={posterImage} alt={hero.alt} priority sizes="100vw" className="block h-full w-full" imgClassName="h-full w-full object-cover" />
+      {/* Pass 4 mobile crop: a landscape cover crop on a phone only shows the middle of the
+          opening, cut by its frame bars. Phones get an art-directed portrait poster instead
+          (scripts/make-hero-portrait.mjs): the whole opening in the upper half, fading into ink
+          under the text. It stays full-screen, so it is still a background-like image for LCP.
+          The box clips and an inner layer scales, so the settle never enlarges the painted image. */}
+      <div data-hero-media className="absolute inset-0 overflow-hidden">
+        <div ref={media} className="h-full w-full will-change-transform">
+        <Picture name={posterImage} mobileName={hero.posterPortrait} alt={hero.alt} priority sizes="100vw" className="block h-full w-full" imgClassName="h-full w-full object-cover max-md:object-top" />
         {playVideo && videoSrc && (
           <video
             className={'absolute inset-0 h-full w-full object-cover transition-opacity duration-1000 ' + (playing ? 'opacity-100' : 'opacity-0')}
@@ -93,6 +108,7 @@ export function Hero({ posterImage = hero.posterImage, videoSrc = hero.videoSrc 
             <source src={videoSrc} type="video/mp4" onError={() => setPlayVideo(false)} />
           </video>
         )}
+        </div>
       </div>
       {/* legibility: shade-60 from the bottom, plus a light top fade for the header */}
       <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-shade-60 via-[rgba(0,0,0,0.25)] to-transparent" />

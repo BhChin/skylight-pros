@@ -1,0 +1,45 @@
+## Desktop 1440×900
+PASS  nav at top: 88px, transparent (rgba(0, 0, 0, 0))
+PASS  logo centred (720.0 of 720)
+PASS  gutters: nav left 50.4, nav right 50.4, hero right 50.4 (want 50.4)
+PASS  nav links 12px / 500 / 1.68px / 0.85
+      logo __Newsreader_4a4f11 / 21.076px / 3.79368px / 400
+PASS  no "scroll to explore" cue
+PASS  primary hover: label rgb(33, 26, 25), fill matrix(1, 0, 0, 1, 0, 0)
+PASS  glass state: 68px, blur(18px) saturate(1.1), hidden=true
+PASS  home: all reveals visible after scrolling (0 hidden )
+PASS  home: no console errors ()
+## Cream/ink scrub, worst contrast mid-transition
+      work-title: min 4.15:1, <4.5 for 4px of scroll, <3 for 0px
+      sun-title: min 4.03:1, <4.5 for 2px of scroll, <3 for 0px
+      Client testimonials: min 4.21:1, <4.5 for 4px of scroll, <3 for 0px
+PASS  worst text on the scrubbed colour: 4.70:1 (needs 4.5) "01. Consultation: We visit, me" at Client testimonials @0.6, bg 139,133,129
+## Route changes (wipe) and reveals on every page
+PASS  /services: wipe covered (panel top 163px mid-way), uncovered at scroll 0
+PASS  /services: all 37 reveals visible after scrolling
+PASS  /projects: wipe covered (panel top 134px mid-way), uncovered at scroll 0
+PASS  /projects: all 13 reveals visible after scrolling
+PASS  /projects/kitchen-skylights: wipe covered (panel top 134px mid-way), uncovered at scroll 0
+PASS  /projects/kitchen-skylights: all 16 reveals visible after scrolling
+PASS  /about: wipe covered (panel top 161px mid-way), uncovered at scroll 0
+PASS  /about: all 16 reveals visible after scrolling
+PASS  /contact: wipe covered (panel top 161px mid-way), uncovered at scroll 0
+PASS  /contact: all 8 reveals visible after scrolling
+PASS  /privacy: wipe covered (panel top 161px mid-way), uncovered at scroll 0
+PASS  /privacy: all 7 reveals visible after scrolling
+PASS  /terms: wipe covered (panel top 163px mid-way), uncovered at scroll 0
+PASS  /terms: all 7 reveals visible after scrolling
+PASS  no console errors across 8 pages of client navigation ()
+PASS  project hover: VIEW cursor matrix(1, 0, 0, 1, 395.99, 567.25), image matrix(1.05, 0, 0, 1.05, 0, 0)
+## Reduced motion
+PASS  no wipe (hidden), no colour scrub, no cursor (hidden)
+PASS  reveals become fades and all end visible (0 hidden), no errors
+## Mobile 390×844
+PASS  20px gutters (logo 20, menu 20, h1 20)
+PASS  phones get the portrait hero crop (01-hero-poster-portrait-960.avif)
+PASS  no horizontal overflow (0px)
+PASS  trust strip is a single marquee on mobile (127.3125px tall)
+PASS  no bold 700 outside the small labels ()
+PASS  mobile: no console errors ()
+
+ALL PASS
