@@ -10,8 +10,10 @@ import { gsap, prefersReducedMotion } from '@/lib/gsap';
 import { useIsoLayoutEffect } from '@/lib/useIsoLayoutEffect';
 
 /**
- * Cream + olive shadows. Placement: CENTER-RIGHT (text centred within cols 7–12).
- * A fine-line house drawing (cols 1–6) is drawn on as you scroll. The SVG is made of filled
+ * Cream + grain, with a faint skylight shadow on the right only. Placement: CENTER-RIGHT (text
+ * centred within cols 8–12). Pass 3: the drawing IS the decoration here, so no olive overlay; it
+ * spans cols 1–7, bleeds off the left edge and fills ~75% of the section height (the SVG's
+ * viewBox is cropped to the drawing). It is drawn on as you scroll. The SVG is made of filled
  * shapes (not strokes), so the reveal is a scrubbed left→right clip-path wipe rather than a
  * stroke-dashoffset draw. Recoloured to an ink ramp, shown at 70% with multiply.
  */
@@ -25,7 +27,7 @@ export function SunSection() {
       gsap.fromTo(
         el,
         { clipPath: 'inset(0% 100% 0% 0%)' },
-        { clipPath: 'inset(0% 0% 0% 0%)', ease: 'none', scrollTrigger: { trigger: el, start: 'top 85%', end: 'bottom 45%', scrub: 0.6 } },
+        { clipPath: 'inset(0% 0% 0% 0%)', ease: 'none', scrollTrigger: { trigger: el, start: 'top 80%', end: 'center 55%', scrub: 0.6 } },
       );
     }, el);
     return () => ctx.revert();
@@ -33,16 +35,17 @@ export function SunSection() {
 
   return (
     <Section align="center-right" aria-labelledby="sun-title" className="py-section">
-      <ShadowOverlay variant="olive" flip opacity={0.35} />
+      {/* right side only, faded out toward the drawing */}
+      <ShadowOverlay variant="skylight" opacity={0.16} className="!left-[50%] [mask-image:linear-gradient(to_right,transparent,#000_35%)]" />
       <div className="grid-site relative items-center gap-y-u-64">
-        <div className="col-span-full md:col-span-6 md:col-start-1">
+        <div className="col-span-full -ml-[6vw] md:col-span-7 md:col-start-1 md:-ml-[11vw]">
           <div ref={wipe} className="relative opacity-70 mix-blend-multiply">
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img
               src={sunSection.sketch}
               alt={sunSection.sketchAlt}
-              width={2048}
-              height={1509}
+              width={1260}
+              height={990}
               loading="lazy"
               decoding="async"
               className="h-auto w-full"
@@ -50,7 +53,7 @@ export function SunSection() {
           </div>
         </div>
 
-        <div className="col-span-full flex flex-col items-start md:col-span-6 md:col-start-7 md:items-center md:text-center">
+        <div className="col-span-full flex flex-col items-start md:col-span-5 md:col-start-8 md:items-center md:text-center">
           <SectionLabel>{sunSection.label}</SectionLabel>
           <SplitHeadline
             id="sun-title"
