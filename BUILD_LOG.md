@@ -150,3 +150,21 @@ All ten matched by filename prefix; every pixel size matches Section 2a. No grad
 - The preloader session key was imported from a `'use client'` module into the server layout, so the inline skip script read `sessionStorage['[object Object]']` and never matched. Moved it to `src/lib/preloader-key.ts`.
 - Serif caps (e.g. the "T" in "Talk") were clipped by the SplitText line masks: Newsreader's caps rise ~0.13em above Lenval's 0.75 line box. Mask padding raised to 0.2em / 0.22em, with matching negative margins so rhythm is unchanged.
 - `next build` and `next dev` shared `.next` and broke each other; dev now uses `.next-dev` (`NEXT_DIST_DIR`).
+
+---
+
+## Phase 6 — Forms, SEO, local schema
+
+**Built**
+- `src/lib/quote-schema.ts`: **one zod schema** used by both the form and the API. Name (required), phone (required, US NANP check, any format), email (optional, validated if present), City/ZIP (required), service (Installation / Replacement / Repair / Custom / New-Cut / Sun Tunnel / Not sure), property type (Residential / Commercial), message (optional), honeypot `company` (must be empty).
+- `QuoteForm`: labelled fields, `aria-invalid`, errors linked via `aria-describedby`, focus moves to the first error, required markers, underline inputs in Lenval's form style. States: idle → loading (button rolls to "Sending…", disabled) → success (replaces the form, receives focus) / error ("Something went wrong. Please call us at (619) 339-9850.").
+- `src/app/api/quote/route.ts`: `runtime = 'edge'`, Web APIs only. Validates with the same schema (422 with field errors). Honeypot → 200, nothing sent. If `RESEND_API_KEY` **and** `QUOTE_TO_EMAIL` exist → sends via Resend's REST API with `fetch` (text + escaped HTML, `reply_to` = customer email). Otherwise it logs the payload and returns success. `.env.example` documents both (+ optional `QUOTE_FROM_EMAIL`, `NEXT_PUBLIC_SITE_URL`).
+- Metadata: title template `%s | Skylight Pros San Diego`, per-page descriptions, canonical URLs from `NEXT_PUBLIC_SITE_URL` (default `https://www.skylightpros.com`), Open Graph image = hero (1280 WebP).
+- JSON-LD `HomeAndConstructionBusiness` on Home and Contact: name, phone, email, address, `areaServed: "San Diego County, CA"`, url. **No ratings or review counts.**
+- `sitemap.ts` (5 pages + 3 projects), `robots.ts` (disallow `/api/`). Legal stubs are `noindex`.
+- `scripts/qa-form.mjs`: automated form checks. **11/11 pass** (empty submit focus, aria-invalid, aria-describedby, bad phone, bad email, loading text, success, server-error message, client honeypot sends nothing, server 422, server honeypot 200).
+
+**Decisions**
+- Success copy uses the neutral "We'll be in touch shortly." The "within one business day" promise isn't confirmed (open question 7).
+- In production with no keys set, the API still returns success (so the UI never breaks) but logs a warning. **Before launch, set the two env vars**, or leads only end up in server logs.
+- A filled honeypot shows a normal success message, so bots learn nothing.
