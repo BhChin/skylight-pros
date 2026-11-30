@@ -16,6 +16,10 @@
 
 /* ------------------------------------------------------------------ base */
 @layer base {
+  :root {
+    /* Pass 4: text and UI respect this gutter; full-bleed media ignores it */
+    --gutter: clamp(20px, 3.5vw, 56px);
+  }
   html {
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;

@@ -57,7 +57,8 @@ const config: Config = {
         label: ['clamp(9.58px, 9.456px + 0.0309vw, 9.9px)', { lineHeight: '1.45', letterSpacing: '-0.008em' }],
       },
       spacing: {
-        gutter: fluid.u8,
+        // Pass 4: one site-wide gutter (20px on phones → ~50px at 1440), defined in globals.css
+        gutter: 'var(--gutter)',
         gap: fluid.u16,
         'u-8': fluid.u8,
         'u-16': fluid.u16,

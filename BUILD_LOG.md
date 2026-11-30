@@ -380,3 +380,12 @@ All **PASS**, 0 failures:
 
 ### Follow-up: hero → Intro hand-off (Lenval-style)
 - The hero scrolls at about half speed: the section drifts down by 50% of its height over one viewport of scroll, so the Intro visibly rises over it. A first version pinned the hero completely, which the client found too much. The hero dims to 35% black, and its text drifts up and fades by the time it is half covered (scrubbed). The Intro sits on `z-10` with a soft upward shadow along its top edge. Reduced motion: normal scroll.
+
+# Polish Pass 4
+
+Spec: `polish-pass-4.md` (overrides pass 3's button guidance). Reviewed at 1440×900 and 390×844; screenshots in `qa/pass-4/` (`before/` was captured before any change).
+
+## 1. Gutters
+- One token, `--gutter: clamp(20px, 3.5vw, 56px)` on `:root` (20px at 390, 50.4px at 1440). Tailwind's `gutter` spacing now resolves to `var(--gutter)`, so `grid-site`, `px-site`, the header, every section container, the footer, the mobile menu, the gallery's Swiper padding and the skip link all pick it up from one place. It was the measured Lenval `u8` (~7px).
+- Full-bleed media is untouched: project panels, the hero, the closing CTA and the gallery slides never used the gutter.
+- Dependencies checked: the Sun drawing's bleed (`-ml-[11vw]` / `-ml-[6vw]`) still clears the larger gutter, so it still bleeds off the left edge. Nothing else positioned itself against the old padding.
