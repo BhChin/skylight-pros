@@ -34,11 +34,15 @@ export function FeaturedProjects() {
         </div>
       </div>
 
-      <div className="mt-u-96 flex flex-col gap-[2px]">
+      {/* Pass 3: grid-gap gutters between cards, and the right card of the pair drops ~120px
+          (editorial spread) so the two never read as one image */}
+      <div className="mt-u-96 flex flex-col gap-grid">
         <ProjectPanel project={lead} titleAt="bottom-left" aspect="aspect-[4/5] md:aspect-[16/8]" sizes="100vw" />
-        <div className="grid grid-cols-1 gap-[2px] md:grid-cols-2">
+        <div className="grid grid-cols-1 items-start gap-grid md:grid-cols-2">
           <ProjectPanel project={second} titleAt="bottom-left" aspect="aspect-[4/5]" sizes="(min-width: 768px) 50vw, 100vw" />
-          <ProjectPanel project={third} titleAt="bottom-right" aspect="aspect-[4/5]" sizes="(min-width: 768px) 50vw, 100vw" />
+          <div className="md:mt-[120px]">
+            <ProjectPanel project={third} titleAt="bottom-right" aspect="aspect-[4/5]" sizes="(min-width: 768px) 50vw, 100vw" />
+          </div>
         </div>
       </div>
     </Section>
