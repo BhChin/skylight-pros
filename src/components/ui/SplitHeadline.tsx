@@ -1,6 +1,5 @@
 'use client';
 import { createElement, useRef } from 'react';
-import { usePreloader } from '@/components/preloader/PreloaderContext';
 import { gsap, prefersReducedMotion } from '@/lib/gsap';
 import { motion } from '@/lib/motion';
 import { useIsoLayoutEffect } from '@/lib/useIsoLayoutEffect';
@@ -30,20 +29,14 @@ type Props = {
  */
 export function SplitHeadline({ lines, as = 'h2', id, className = '', textAlign = 'left', immediate = false }: Props) {
   const ref = useRef<HTMLElement>(null);
-  const { done } = usePreloader();
 
   useIsoLayoutEffect(() => {
     const el = ref.current;
     if (!el) return;
     const inner = el.querySelectorAll<HTMLElement>('[data-sl]');
-    const waiting = immediate && !done;
     const ctx = gsap.context(() => {
       if (prefersReducedMotion()) {
-        if (!waiting) gsap.from(el, { autoAlpha: 0, duration: 0.6, ease: 'none', scrollTrigger: immediate ? undefined : { trigger: el, start: motion.trigger.start, once: true } });
-        return;
-      }
-      if (waiting) {
-        gsap.set(inner, { yPercent: motion.line.from });
+        gsap.from(el, { autoAlpha: 0, duration: 0.6, ease: 'none', scrollTrigger: immediate ? undefined : { trigger: el, start: motion.trigger.start, once: true } });
         return;
       }
       gsap.from(inner, {
@@ -55,7 +48,7 @@ export function SplitHeadline({ lines, as = 'h2', id, className = '', textAlign 
       });
     }, el);
     return () => ctx.revert();
-  }, [immediate, done]);
+  }, [immediate]);
 
   const align = textAlign === 'right' ? 'md:text-right' : textAlign === 'center' ? 'md:text-center' : '';
   return createElement(

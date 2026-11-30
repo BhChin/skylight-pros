@@ -2,7 +2,6 @@
 import { useRef } from 'react';
 import { Picture, getImage, imageSrc } from '@/components/media/Picture';
 import { RevealText } from '@/components/motion/RevealText';
-import { usePreloader } from '@/components/preloader/PreloaderContext';
 import { Button } from '@/components/ui/Button';
 import { hero } from '@/content/home';
 import { cta, site } from '@/content/site';
@@ -20,24 +19,17 @@ type HeroProps = {
 export function Hero({ posterImage = hero.posterImage, videoSrc = hero.videoSrc }: HeroProps) {
   const media = useRef<HTMLDivElement>(null);
   const fade = useRef<HTMLDivElement>(null);
-  const { done } = usePreloader();
   const poster = getImage(posterImage);
   const posterUrl = imageSrc(posterImage, poster.widths.find((w) => w >= 1920) ?? poster.widths[poster.widths.length - 1]);
 
   useIsoLayoutEffect(() => {
     const ctx = gsap.context(() => {
       if (prefersReducedMotion()) return;
-      if (!done) {
-        // hold the start state under the preloader overlay
-        gsap.set(media.current, { scale: 1.08 });
-        gsap.set(fade.current?.children ?? [], { autoAlpha: 0, y: 16 });
-        return;
-      }
       gsap.fromTo(media.current, { scale: 1.08 }, { scale: 1, duration: 2.5, ease: 'lux' });
       gsap.fromTo(fade.current?.children ?? [], { autoAlpha: 0, y: 16 }, { autoAlpha: 1, y: 0, duration: 1.2, stagger: 0.1, delay: 0.6, ease: 'lux' });
     });
     return () => ctx.revert();
-  }, [done]);
+  }, []);
 
   return (
     <section data-hero data-align="right" aria-labelledby="hero-title" className="relative flex min-h-[100svh] flex-col justify-end overflow-hidden bg-ink text-cream">

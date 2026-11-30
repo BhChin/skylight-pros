@@ -369,3 +369,7 @@ All **PASS**, 0 failures:
 
 ### Follow-up: Process background
 - Per client feedback, the "How we work" section is back to a plain cream background. The skylight shadow overlay from fix 1 is removed from both the pinned and the stacked layout. The tabs keep their full-ink text, which passes AA on plain cream.
+
+### Follow-up: preloader removed, Vercel deploy
+- The preloader is gone at the client's request. That covers `Preloader`, `PreloaderContext`, the session key, the before-paint skip script, its CSS and `scripts/qa-preloader.mjs`. The hero's scale-in, its fade and the `immediate` headline reveals now start on mount.
+- Deployed to Vercel with the CLI (project `skylight`, team `bhchins-projects`). `.vercelignore` keeps the raw assets, QA output and references out of the upload. The untracked `public/videos/shadow-olive.mp4` (4.4 MB source) is uploaded with the deploy until a compressed encode replaces it. The quote form has no `RESEND_API_KEY` / `QUOTE_TO_EMAIL` set on Vercel, so submissions are only logged.

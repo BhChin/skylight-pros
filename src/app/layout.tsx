@@ -5,9 +5,6 @@ import { StickyCallBar } from '@/components/layout/StickyCallBar';
 import { UIProvider } from '@/components/layout/UIContext';
 import { SmoothScroll } from '@/components/motion/SmoothScroll';
 import { ScrollReset } from '@/components/motion/ScrollReset';
-import { Preloader } from '@/components/preloader/Preloader';
-import { PreloaderProvider } from '@/components/preloader/PreloaderContext';
-import { SESSION_KEY } from '@/lib/preloader-key';
 import { site } from '@/content/site';
 import { fontVariables } from '@/lib/fonts';
 import { siteUrl } from '@/lib/seo';
@@ -27,36 +24,23 @@ export const metadata: Metadata = {
 
 export const viewport: Viewport = { themeColor: '#211A19', width: 'device-width', initialScale: 1 };
 
-// Runs before first paint: a session that already saw the preloader never paints it again.
-// The preloader only plays when a session starts on Home; landing on an inner page skips it (and marks the session).
-const preloaderSkipScript = `try{if(location.pathname!=='/'){sessionStorage.setItem('${SESSION_KEY}','1')}if(sessionStorage.getItem('${SESSION_KEY}'))document.documentElement.classList.add('sp-skip-preloader')}catch(e){}`;
-
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
     <html lang="en" className={fontVariables} suppressHydrationWarning>
-      <head>
-        <script dangerouslySetInnerHTML={{ __html: preloaderSkipScript }} />
-        <noscript>
-          <style>{'.preloader{display:none!important}'}</style>
-        </noscript>
-      </head>
       <body>
         <a href="#main" className="skip-link">
           Skip to content
         </a>
-        <PreloaderProvider>
-          <SmoothScroll>
-            <UIProvider>
-              <ScrollReset />
-              <Header />
-              {children}
-              <Footer />
-              <StickyCallBar />
-              <Preloader />
-              <div className="grain" aria-hidden="true" />
-            </UIProvider>
-          </SmoothScroll>
-        </PreloaderProvider>
+        <SmoothScroll>
+          <UIProvider>
+            <ScrollReset />
+            <Header />
+            {children}
+            <Footer />
+            <StickyCallBar />
+            <div className="grain" aria-hidden="true" />
+          </UIProvider>
+        </SmoothScroll>
       </body>
     </html>
   );

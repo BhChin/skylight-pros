@@ -3,13 +3,12 @@ import { createElement, useRef } from 'react';
 import { gsap, prefersReducedMotion, SplitText, isRendered } from '@/lib/gsap';
 import { motion } from '@/lib/motion';
 import { useIsoLayoutEffect } from '@/lib/useIsoLayoutEffect';
-import { usePreloader } from '@/components/preloader/PreloaderContext';
 
 type Props = {
   as?: 'h1' | 'h2' | 'h3' | 'p' | 'div' | 'blockquote';
   className?: string;
   children: React.ReactNode;
-  /** start immediately (after the preloader) instead of on scroll */
+  /** start immediately on mount (above the fold) instead of on scroll */
   immediate?: boolean;
   delay?: number;
   id?: string;
@@ -21,15 +20,12 @@ type Props = {
  */
 export function RevealText({ as = 'h2', className, children, immediate = false, delay = 0, id }: Props) {
   const ref = useRef<HTMLElement>(null);
-  const { done } = usePreloader();
 
   useIsoLayoutEffect(() => {
     const el = ref.current;
     if (!el || !isRendered(el)) return;
-    const waiting = immediate && !done;
     const ctx = gsap.context(() => {
       if (prefersReducedMotion()) {
-        if (waiting) return;
         gsap.from(el, { autoAlpha: 0, duration: 0.6, delay, ease: 'none', scrollTrigger: immediate ? undefined : { trigger: el, start: motion.trigger.start, once: true } });
         return;
       }
@@ -42,9 +38,6 @@ export function RevealText({ as = 'h2', className, children, immediate = false, 
         aria: 'none',
         autoSplit: true,
         onSplit(self) {
-          // under the preloader: park the lines below their masks so nothing shows through
-          // the opening aperture; the effect re-runs (same commit, no flash) once it's done
-          if (waiting) return gsap.set(self.lines, { yPercent: motion.line.from });
           return gsap.from(self.lines, {
             yPercent: motion.line.from,
             duration: motion.line.duration,
@@ -57,7 +50,7 @@ export function RevealText({ as = 'h2', className, children, immediate = false, 
       });
     }, el);
     return () => ctx.revert();
-  }, [immediate, done, delay]);
+  }, [immediate, delay]);
 
   return createElement(as, { ref, className, id }, children);
 }
