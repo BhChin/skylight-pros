@@ -15,13 +15,16 @@ type Props = {
   id?: string;
   /** hero headlines: lines also sharpen from a 6px blur */
   blur?: boolean;
+  /** override the line start offset (yPercent) and stagger, e.g. the post-preloader hero */
+  lineFrom?: number;
+  stagger?: number;
 };
 
 /**
  * Splits into lines (each in a mask) and slides them up from yPercent 110, staggered.
  * Fires once at `top 85%`. Reduced motion → simple fade, no splitting.
  */
-export function RevealText({ as = 'h2', className, children, immediate = false, delay = 0, id, blur = false }: Props) {
+export function RevealText({ as = 'h2', className, children, immediate = false, delay = 0, id, blur = false, lineFrom = motion.line.from, stagger = motion.line.stagger }: Props) {
   const ref = useRef<HTMLElement>(null);
 
   useIsoLayoutEffect(() => {
@@ -51,10 +54,10 @@ export function RevealText({ as = 'h2', className, children, immediate = false, 
         onSplit(self) {
           return hold(
             gsap.from(self.lines, {
-              yPercent: motion.line.from,
+              yPercent: lineFrom,
               ...(blur ? { filter: 'blur(6px)', clearProps: 'filter' } : {}),
               duration: motion.line.duration,
-              stagger: motion.line.stagger,
+              stagger,
               ease: motion.reveal,
               delay,
               scrollTrigger: immediate ? undefined : { trigger: el, start: motion.trigger.start, once: true },
@@ -67,7 +70,7 @@ export function RevealText({ as = 'h2', className, children, immediate = false, 
       cancel();
       ctx.revert();
     };
-  }, [immediate, delay, blur]);
+  }, [immediate, delay, blur, lineFrom, stagger]);
 
   return createElement(as, { ref, className, id }, children);
 }

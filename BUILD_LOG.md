@@ -500,3 +500,12 @@ Spec: `polish-pass-4.md` (overrides pass 3's button guidance). Reviewed at 1440�
 - Removed `BgScrub.tsx`, the `bg-scrub` / tone-flip CSS, the `data-bg` attributes and the `.tone-fixed` hooks. Those existed only for the scrub.
 - Kept: the ink glow is still drawn by `.bg-ink-glow*` (now via a `--glow` variable), with the same look as before.
 - `scripts/qa-pass4.mjs` no longer has the scrub-contrast section.
+
+### "Window" preloader (reference/preloader-window.md, prototype reference/preloader-prototype.html → Window)
+- New `components/preloader/Preloader.tsx`: ink cover, "Let the sky → sun → light in", hairline progress + 000→100 counter, then a centre window (clip-path polygon hole) opens. Timeline per spec, `const SPEED = 1` → `tl.timeScale(SPEED)`. Built at full length as approved (~2.6s before the window opens, ~3.9s to fully revealed), above the main brief's 1.8s cap.
+- The old aperture preloader was already removed (15ba926). `daylight` is still used elsewhere, so it stays.
+- Armed before first paint by an inline `<head>` script (`lib/preloader-key.ts`): once per session, sessions that start on Home only (the earlier decision, kept). Server-rendered `display:none` unless armed; CSS failsafe after 8s; scroll lock via `html.sp-locked` + `lenis.stop()`.
+- Hero hand-off: `lib/pageReady` now has two holds (route wipe, preloader). The preloader releases at out+0.45. The hero then runs the prototype choreography: media 1.14→1, headline lines 112→0 at +0.35 (stagger 0.12, no blur), nav / copy+CTAs / label at +0.6 in DOM order, as in the prototype. Cover removed and `sp:preloader-complete` fired at out+1.4.
+- The slot word italic is synthesised, as in the prototype (no italic file loaded). Inter Tight 600 added for the corner labels.
+- QA `node scripts/qa-preloader.mjs` → qa/preloader/: Chromium 1440×900 + 390×844 all pass (lock, counter, hero entrance, once per session, inner-page skip, reduced motion, no console errors).
+- **Open:** WebKit/Safari not run (Playwright webkit not installed). Recordings not made (Playwright ffmpeg missing). Prototype frames in the compare sheets still lag under the fake clock, so the side-by-side isn't valid yet. Lighthouse mobile with the preloader on has not been measured.

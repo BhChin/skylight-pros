@@ -1,0 +1,365 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Skylight Pros preloaders</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,300;6..72,400&family=Inter+Tight:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: a quiet studio review of motion work; few hues, lots of air.
+   IDEA: a screening room: each preloader plays on a 16:9 "screen" that mocks the Skylight Pros hero.
+   PICTURE: the stage itself, large, with the loader running over a drawn skylit room.
+   COLOUR and TYPE: umber ink #211A19 and cream #F9F4EE from the site, a brass accent; Newsreader + Inter Tight, the site's own pair.
+   LAYOUT: title, variant picker, the stage, then what each one borrows from Lenval. */
+:root{color-scheme:light dark;--bg:light-dark(#f3eee7,#141010);--ink:light-dark(#211a19,#efe8df);--mute:light-dark(#655a54,#a99d93);--line:light-dark(#d9cfc4,#332a27);--acc:light-dark(#8a5f2c,#d2a76c);--card:light-dark(#fbf8f3,#1c1715)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Inter Tight",system-ui,sans-serif;overflow-x:clip}
+.wrap{max-width:1240px;margin:0 auto;padding:clamp(20px,3vw,40px) max(4vw,16px) 56px}
+h1{font:400 clamp(32px,4vw,48px)/1.05 Newsreader,Georgia,serif;margin:0 0 8px;text-wrap:balance}
+.lede{color:var(--mute);max-width:64ch;margin:0 0 22px}
+.bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:14px}
+.pick,.ctl{font:500 15px "Inter Tight",sans-serif;color:var(--ink);background:transparent;border:1px solid var(--line);padding:10px 16px;min-height:44px;cursor:pointer}
+.pick[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.ctl[aria-pressed=true]{border-color:var(--acc);color:var(--acc)}
+.pick:focus-visible,.ctl:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+.sp{flex:1}
+.notes{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:1px;background:var(--line);border:1px solid var(--line);margin-top:18px}
+.notes div{background:var(--card);padding:16px 18px}
+.notes h2{font:600 13px "Inter Tight",sans-serif;color:var(--mute);margin:0 0 6px}
+.notes p{margin:0}
+.small{color:var(--mute);font-size:14px;margin-top:12px}
+
+/* ---------- stage: a mock of the site's hero ---------- */
+.stage{position:relative;aspect-ratio:16/9;width:100%;overflow:hidden;container-type:inline-size;background:#120e0c;color:#f9f4ee;isolation:isolate}
+.stage:fullscreen{aspect-ratio:auto;width:100vw;height:100vh}
+.site{position:absolute;inset:0;font-family:"Inter Tight",sans-serif;transform-origin:50% 40%}
+.room{position:absolute;inset:0;background:radial-gradient(120% 95% at 50% 8%,#463830 0%,#251d19 42%,#110d0b 100%)}
+.well{position:absolute;left:36%;top:4%;width:28%;height:19%;background:linear-gradient(#5f4e43,#2c231e);clip-path:polygon(0 0,100% 0,91% 100%,9% 100%)}
+.sky{position:absolute;left:39.5%;top:6%;width:21%;height:13%;background:linear-gradient(#eef2f4,#b9c6cd 70%,#a7b4bb);clip-path:polygon(5% 0,95% 0,100% 100%,0 100%)}
+.beam{position:absolute;inset:0;background:linear-gradient(172deg,rgba(255,236,206,.45),rgba(255,236,206,0) 78%);clip-path:polygon(40% 19%,60% 19%,55% 100%,16% 100%);filter:blur(1.1cqw);mix-blend-mode:screen}
+.pool{position:absolute;left:14%;bottom:5%;width:44%;height:13%;background:radial-gradient(closest-side,rgba(255,229,190,.38),transparent);transform:skewX(-22deg)}
+.vig{position:absolute;inset:0;background:linear-gradient(transparent 50%,rgba(10,7,6,.75))}
+.snav{position:absolute;top:2.4cqw;left:3.4cqw;right:3.4cqw;display:grid;grid-template-columns:1fr auto 1fr;align-items:center;font-size:.72cqw;font-weight:500;letter-spacing:.14em;text-transform:uppercase}
+.snav .l{display:flex;gap:2cqw}.snav .r{justify-self:end;display:flex;gap:2cqw;align-items:center}
+.snav .logo{font:400 1.25cqw Newsreader,serif;letter-spacing:.18em}
+.snav .q{border:1px solid rgba(249,244,238,.45);padding:.6cqw 1.2cqw}
+.hl{position:absolute;right:3.4cqw;bottom:3.2cqw;text-align:right}
+.hl .lab{font-size:.66cqw;font-weight:600;letter-spacing:.16em}
+.hl h2{font:300 4.6cqw/1.02 Newsreader,serif;margin:.6cqw 0 0}
+.ln{display:block;overflow:hidden;padding-bottom:.08em}.ln>span{display:block}
+.ctas{position:absolute;left:3.4cqw;bottom:3.4cqw;font-size:.9cqw;max-width:26cqw}
+.ctas p{margin:0 0 1.2cqw;color:rgba(249,244,238,.85)}
+.ctas .b{display:inline-block;border:1px solid rgba(249,244,238,.45);padding:.8cqw 1.6cqw;font-size:.7cqw;font-weight:500;letter-spacing:.16em;text-transform:uppercase}
+
+/* ---------- loader layers ---------- */
+.ld{position:absolute;inset:0;z-index:5;pointer-events:none}
+.lay{position:absolute;inset:0;background:#211a19;color:#f9f4ee}
+.w{display:inline-block;overflow:hidden;padding:0 .02em .14em;margin-bottom:-.14em;vertical-align:top}
+.c{display:inline-block}
+.fin{font:500 .74cqw "Inter Tight",sans-serif;color:rgba(249,244,238,.55);letter-spacing:.04em}
+.fin b{display:block;font-weight:600;color:#f9f4ee}
+.num{font-variant-numeric:tabular-nums;color:#f9f4ee}
+
+/* classic */
+.v1-mark{position:absolute;left:6cqw;top:50%;transform:translateY(-50%);font:500 1cqw "Inter Tight";letter-spacing:.42em;color:rgba(249,244,238,.72)}
+.v1-tag{position:absolute;left:50%;top:50%;transform:translateY(-55%);font:300 4.4cqw/1 Newsreader,serif}
+.v1-load{position:absolute;left:3.4cqw;bottom:3cqw;display:flex;gap:3cqw}
+.v1-co{position:absolute;left:50%;bottom:3cqw}
+/* aperture */
+.ap{position:absolute;left:44%;top:42.9%;width:12%;height:14.2%;border:1px solid rgba(249,244,238,.4);overflow:hidden}
+.ap i{position:absolute;inset:0;background:radial-gradient(90% 100% at 50% 0%,rgba(255,236,204,1),rgba(226,186,128,.5) 55%,rgba(120,90,60,0) 85%);opacity:0}
+.ap-beam{position:absolute;left:44%;top:57.1%;width:12%;height:43%;background:linear-gradient(rgba(255,231,190,.22),transparent);clip-path:polygon(0 0,100% 0,135% 100%,-35% 100%);filter:blur(.8cqw);opacity:0}
+.v2-num{position:absolute;left:0;right:0;top:61%;text-align:center;font:300 1.5cqw Newsreader,serif}
+.v2-l{position:absolute;left:3.4cqw;bottom:3cqw}.v2-r{position:absolute;right:3.4cqw;bottom:3cqw;text-align:right}
+/* sweep */
+.half{position:absolute;left:0;right:0;background:#211a19}
+.half.t{top:0;height:50.2%}.half.b{top:50%;bottom:0}
+.v3-c{position:absolute;inset:0}
+.v3-t{position:absolute;left:7cqw;top:50%;transform:translateY(-55%);font:300 6.4cqw/1 Newsreader,serif;color:rgba(249,244,238,.1);white-space:nowrap}
+.v3-t.lit{color:#f9f4ee}
+.v3-beam{position:absolute;top:-30%;height:160%;width:24cqw;left:-30%;background:linear-gradient(90deg,transparent,rgba(255,232,196,.13),transparent);transform:rotate(14deg)}
+.v3-l{position:absolute;left:3.4cqw;bottom:3cqw}.v3-r{position:absolute;right:3.4cqw;bottom:3cqw;text-align:right}
+.seam{position:absolute;left:0;right:0;top:50%;height:1px;background:linear-gradient(90deg,transparent,rgba(255,236,206,.95) 20%,rgba(255,236,206,.95) 80%,transparent);transform:scaleX(0);box-shadow:0 0 1.2cqw rgba(255,226,180,.8)}
+/* blinds */
+.slats{position:absolute;inset:0;perspective:1400px}
+.slat{position:absolute;left:0;right:0;height:12.6%;background:#211a19}
+.v4-c{position:absolute;inset:0}
+.v4-mk{position:absolute;left:3.4cqw;top:2.8cqw;font:500 .8cqw "Inter Tight";letter-spacing:.42em;color:rgba(249,244,238,.72)}
+.v4-tag{position:absolute;left:3.4cqw;top:40%;font:300 3.6cqw/1.05 Newsreader,serif}
+.v4-l{position:absolute;left:3.4cqw;bottom:3cqw}
+.odo{position:absolute;right:3cqw;bottom:1.6cqw;display:flex;align-items:flex-start;font:300 15cqw/1 Newsreader,serif;height:1em;overflow:hidden;font-variant-numeric:tabular-nums}
+.col{display:flex;flex-direction:column;transition:transform .32s cubic-bezier(.65,0,.35,1)}
+.col span{height:1em;line-height:1em;display:block}
+.odo .pc{font-size:.32em;line-height:1;align-self:flex-start;margin:.25em 0 0 .1em;color:rgba(249,244,238,.6)}
+/* curtain */
+.v5-lay{position:absolute;inset:0;background:#211a19}
+.bulge{position:absolute;left:-10%;width:120%;top:99.8%;height:16cqw;background:#211a19;border-radius:0 0 50% 50%/0 0 100% 100%;transform:scaleY(0);transform-origin:50% 0}
+.v5-line{position:absolute;left:3.4cqw;right:3.4cqw;bottom:6.4cqw;height:1px;background:rgba(249,244,238,.18)}
+.v5-line i{position:absolute;inset:0;background:#f9f4ee;transform:scaleX(0);transform-origin:0 50%}
+.v5-t{position:absolute;left:0;right:0;top:50%;transform:translateY(-55%);text-align:center;font:300 4.6cqw/1.1 Newsreader,serif}
+.slot{display:inline-grid;overflow:hidden;vertical-align:top;padding-bottom:.12em;margin-bottom:-.12em;text-align:center}
+.slot span{grid-area:1/1;font-style:italic}
+.v5-l{position:absolute;left:3.4cqw;bottom:3cqw}.v5-r{position:absolute;right:3.4cqw;bottom:3cqw;text-align:right}
+.v5-c{position:absolute;inset:0}
+.wash{position:absolute;width:12cqw;height:12cqw;margin:-6cqw 0 0 -6cqw;border-radius:50%;background:radial-gradient(closest-side,#fff3e2,rgba(255,236,206,.9) 45%,rgba(255,236,206,0));transform:scale(0)}
+.sep{font-size:13px;color:var(--mute);margin:0 4px 0 10px}
+
+@media(max-width:600px){.pick,.ctl{padding:10px 12px;font-size:14px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>Preloader studies for Skylight Pros</h1>
+  <p class="lede">The sky / sun / light word roll with four different exits, plus the earlier studies. Each plays over a drawn stand-in for our hero; pick one to play it.</p>
+
+  <div class="bar" role="group" aria-label="Preloader variations" id="picks"></div>
+  <div class="bar">
+    <button class="ctl" id="replay" type="button">Replay</button>
+    <button class="ctl" id="slow" type="button" aria-pressed="false">Slow motion</button>
+    <button class="ctl" id="full" type="button">Full screen</button>
+    <span class="sp"></span>
+  </div>
+
+  <div class="stage" id="stage" aria-label="Preloader preview">
+    <div class="site" id="site" aria-hidden="true">
+      <div class="room"></div><div class="well"></div><div class="sky"></div><div class="beam"></div><div class="pool"></div><div class="vig"></div>
+      <div class="snav"><div class="l"><span>Services</span><span>Projects</span><span>About</span><span>Contact</span></div><div class="logo">SKYLIGHT PROS</div><div class="r"><span>(619) 339-9850</span><span class="q">Get a quote</span></div></div>
+      <div class="ctas"><p>Custom skylight design, installation and repair. Planned, built and finished by our own team.</p><span class="b">Get a free quote →</span></div>
+      <div class="hl"><div class="lab">SAN DIEGO COUNTY</div><h2><span class="ln"><span>Bringing Light</span></span><span class="ln"><span>Into Every Space</span></span></h2></div>
+    </div>
+    <div class="ld" id="ld"></div>
+  </div>
+
+  <div class="notes" id="notes">
+    <div><h2>Taken from Lenval</h2><p id="n-from"></p></div>
+    <div><h2>What's ours</h2><p id="n-ours"></p></div>
+    <div><h2>Exit</h2><p id="n-exit"></p></div>
+    <div><h2>Length at normal speed</h2><p id="n-len"></p></div>
+  </div>
+  <p class="small">The room behind the loader is a drawn placeholder for the site's hero image. Slow motion plays at about a third of the speed so you can study the details.</p>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script>
+{
+const ld=document.getElementById('ld'),site=document.getElementById('site'),stage=document.getElementById('stage');
+const q=s=>ld.querySelectorAll(s),q1=s=>ld.querySelector(s);
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+let tl=null,cur=0,slow=false;
+
+const split=t=>t.split(' ').map(w=>'<span class="w">'+[...w].map(c=>'<span class="c">'+c+'</span>').join('')+'</span>').join(' ');
+const pad=(v,n)=>String(Math.round(v)).padStart(n,'0');
+function hole(e,h){e.style.clipPath='polygon(0% 0%,0% 100%,'+h.l+'% 100%,'+h.l+'% '+h.t+'%,'+h.r+'% '+h.t+'%,'+h.r+'% '+h.b+'%,'+h.l+'% '+h.b+'%,'+h.l+'% 100%,100% 100%,100% 0%)'}
+function count(node,dur,n){const o={v:0};return gsap.to(o,{v:100,duration:dur,ease:'power2.inOut',onUpdate:()=>{node.textContent=pad(o.v,n)}})}
+
+function resetSite(){
+  gsap.killTweensOf([site,...site.querySelectorAll('*')]);
+  gsap.set(site,{scale:1.14});
+  gsap.set(site.querySelectorAll('.ln>span'),{yPercent:112});
+  gsap.set(site.querySelectorAll('.lab,.ctas,.snav'),{opacity:0,yPercent:30});
+}
+function revealSite(t,off){
+  const at=d=>'out+='+(off+d).toFixed(2);
+  t.to(site,{scale:1,duration:2.4,ease:'power3.out'},at(0))
+   .to(site.querySelectorAll('.ln>span'),{yPercent:0,duration:1.3,ease:'power4.out',stagger:.12},at(.35))
+   .to(site.querySelectorAll('.lab,.snav,.ctas'),{opacity:1,yPercent:0,duration:1,ease:'power3.out',stagger:.1},at(.6));
+}
+
+
+function rollBuild(exit){return function(){
+  const shut=exit==='shutters';
+  ld.innerHTML=(shut?'<div class="half t"></div><div class="half b"></div>':'<div class="lay"></div>')+
+   '<div class="v5-c"><div class="v5-t">Let the <span class="slot"><span>sky</span><span>sun</span><span>light</span></span> in</div><div class="v5-line"><i></i></div><div class="v5-l fin"><b>Skylight Pros</b>San Diego County</div><div class="v5-r fin"><b class="num">000</b>Loading</div></div>'+
+   (shut?'<div class="seam"></div>':'')+(exit==='wash'?'<div class="wash"></div>':'');
+  const ws=[...q('.slot span')],slot=q1('.slot'),t=gsap.timeline();
+  const sr=stage.getBoundingClientRect(),wr=slot.getBoundingClientRect();
+  const box={l:(wr.left-sr.left)/sr.width*100,r:(wr.right-sr.left)/sr.width*100,t:(wr.top-sr.top)/sr.height*100,b:(wr.bottom-sr.top)/sr.height*100};
+  gsap.set(ws.slice(1),{yPercent:115});
+  gsap.set(ws[2],{color:'#f9f4ee'});
+  t.from(q('.v5-t'),{opacity:0,yPercent:-40,duration:1,ease:'power3.out'},0)
+   .from(q('.v5-l,.v5-r'),{opacity:0,duration:.8},.2)
+   .to(q('.v5-line i'),{scaleX:1,duration:2.3,ease:'power2.inOut'},.15)
+   .add(count(q1('.v5-r .num'),2.3,3),.15)
+   .to(ws[0],{yPercent:-115,duration:.7,ease:'power3.inOut'},.75)
+   .to(ws[1],{yPercent:0,duration:.7,ease:'power3.inOut'},.75)
+   .to(ws[1],{yPercent:-115,duration:.7,ease:'power3.inOut'},1.55)
+   .to(ws[2],{yPercent:0,duration:.7,ease:'power3.inOut'},1.55)
+   .addLabel('out',2.6);
+  const rest=q('.v5-line,.v5-l,.v5-r');
+  if(exit==='window'){
+    const lay=q1('.lay'),h={l:50,t:50,r:50,b:50};
+    t.to(q('.v5-c'),{opacity:0,duration:.35,ease:'power1.in'},'out')
+     .to(h,{l:-1,t:-1,r:101,b:101,duration:1.25,ease:'expo.inOut',onUpdate:()=>hole(lay,h)},'out+=0.15');
+    revealSite(t,0.45);
+  }else if(exit==='skylight'){
+    const lay=q1('.lay'),h={...box};
+    t.to(rest,{opacity:0,duration:.35,ease:'power1.in'},'out')
+     .to(q('.v5-t'),{color:'rgba(249,244,238,0)',duration:.4},'out')
+     .add(()=>hole(lay,h),'out+=0.4')
+     .to(ws[2],{opacity:0,duration:.3},'out+=0.4')
+     .to(h,{l:-1,t:-1,r:101,b:101,duration:1.35,ease:'expo.inOut',onUpdate:()=>hole(lay,h)},'out+=0.55');
+    revealSite(t,0.75);
+  }else if(exit==='shutters'){
+    t.to(q('.v5-c'),{opacity:0,duration:.35},'out')
+     .to(q('.seam'),{scaleX:1,duration:.5,ease:'power3.out'},'out+=0.15')
+     .to(q('.half.t'),{yPercent:-101,duration:1.2,ease:'expo.inOut'},'out+=0.55')
+     .to(q('.half.b'),{yPercent:101,duration:1.2,ease:'expo.inOut'},'out+=0.55')
+     .to(q('.seam'),{opacity:0,duration:.5},'out+=0.65');
+    revealSite(t,0.75);
+  }else{
+    const wash=q1('.wash');
+    gsap.set(wash,{left:(box.l+box.r)/2+'%',top:(box.t+box.b)/2+'%'});
+    t.to(rest,{opacity:0,duration:.35,ease:'power1.in'},'out')
+     .to(q('.v5-t'),{color:'rgba(249,244,238,.25)',duration:.4},'out')
+     .to(ws[2],{color:'#fff1dc',textShadow:'0 0 1.6cqw rgba(255,226,180,.9)',duration:.45},'out')
+     .to(wash,{scale:24,duration:1,ease:'power2.in'},'out+=0.3')
+     .to(q('.lay,.v5-c'),{autoAlpha:0,duration:.01},'out+=1.25')
+     .to(wash,{autoAlpha:0,duration:.9,ease:'power2.out'},'out+=1.25');
+    revealSite(t,1.1);
+  }
+  return t}}
+
+const V=[
+{name:'Window',group:'roll',
+ from:"Its exit, exactly: a rectangular window cuts open from the centre and grows until the page shows through.",
+ ours:"Your word roll (sky, sun, light) with Lenval's own reveal. The closest pairing to Lenval.",
+ exit:"A window opens from the centre of the screen.",
+ len:'About 2.6 s of loading, then a 1.25 s reveal.',
+ build:rollBuild('window')},
+{name:'Skylight',group:'roll',
+ from:"The window reveal.",
+ ours:"The window opens out of the word 'light' itself: the rest of the line fades, the word becomes the opening, and the hero appears through it.",
+ exit:"The word's box becomes a window and grows to full screen.",
+ len:'About 2.6 s of loading, then a 1.35 s reveal.',
+ build:rollBuild('skylight')},
+{name:'Shutters',group:'roll',
+ from:"The dark field and quiet corner labels.",
+ ours:"After the word roll, a thin line of light opens across the middle and the screen parts from it.",
+ exit:"Top and bottom halves part from a line of light.",
+ len:'About 2.6 s of loading, then a 1.4 s reveal.',
+ build:rollBuild('shutters')},
+{name:'Light wash',group:'roll',
+ from:"Its restraint: one line of type and nothing else.",
+ ours:"The word 'light' starts to glow, warm daylight floods the screen from it, then fades into the hero, like stepping out of a dark room into the sun.",
+ exit:"A warm glow fills the screen from the word, then fades to the page.",
+ len:'About 2.6 s of loading, then a 1.8 s reveal.',
+ build:rollBuild('wash')},
+{name:'Classic',
+ from:"Its whole layout: the letter-spaced wordmark on the left, the serif tagline building letter by letter on the right, 'Loading' and a counter bottom-left, a company line underneath the tagline, and the rectangular window that cuts open from the centre.",
+ ours:"Our wordmark and tagline only. This is the closest to Lenval, and the safest pick if 'very similar' is the goal.",
+ exit:"A window opens from the centre of the screen and grows until the loader is gone.",
+ len:'About 2.5 s of loading, then a 1.2 s reveal.',
+ build(){
+  ld.innerHTML='<div class="lay"><div class="v1-mark">'+split('SKYLIGHT PROS')+'</div><div class="v1-tag">'+split('Let The Light In')+'</div><div class="v1-load fin"><span>Loading</span><span class="num">000</span></div><div class="v1-co fin"><b>Skylight Pros</b>Skylight design and installation, San Diego County</div></div>';
+  const lay=q1('.lay'),h={l:50,t:50,r:50,b:50},t=gsap.timeline();
+  t.from(q('.v1-mark .c'),{opacity:0,duration:.8,stagger:.045,ease:'power2.out'},0)
+   .from(q('.v1-tag .c'),{yPercent:120,rotate:16,transformOrigin:'0% 100%',duration:1.05,stagger:.04,ease:'power4.out'},.25)
+   .from(q('.v1-load,.v1-co'),{opacity:0,duration:.7},.15)
+   .add(count(q1('.num'),2.4,3),0)
+   .addLabel('out',2.55)
+   .to(q('.v1-mark,.v1-tag,.v1-load,.v1-co'),{opacity:0,duration:.35,ease:'power1.in'},'out')
+   .to(h,{l:-1,t:-1,r:101,b:101,duration:1.25,ease:'expo.inOut',onUpdate:()=>hole(lay,h)},'out+=0.15');
+  revealSite(t,0.45);return t}},
+{name:'Aperture',
+ from:"The centre window reveal and the quiet labels pinned to the bottom corners.",
+ ours:"The window starts as a small skylight that fills with warm light as the page loads, then opens into the hero, so the reveal really is a look through a skylight.",
+ exit:"The skylight opening expands until it becomes the full screen.",
+ len:'About 2.3 s of loading, then a 1.3 s reveal.',
+ build(){
+  ld.innerHTML='<div class="lay"><div class="ap-beam"></div><div class="ap"><i></i></div><div class="v2-num num">0</div><div class="v2-l fin"><b>Skylight Pros</b>Let the light in</div><div class="v2-r fin"><b>San Diego County</b>Loading</div></div>';
+  const lay=q1('.lay'),ap=q1('.ap'),h={l:44,t:42.9,r:56,b:57.1},t=gsap.timeline();
+  const o={v:0},n=q1('.v2-num');
+  t.from(ap,{scale:.55,opacity:0,duration:1,ease:'power3.out'},0)
+   .from(q('.v2-l,.v2-r,.v2-num'),{opacity:0,duration:.8},.2)
+   .to(o,{v:100,duration:2.2,ease:'power2.inOut',onUpdate:()=>{n.textContent=Math.round(o.v)}},.1)
+   .to(q('.ap i'),{opacity:1,duration:2.2,ease:'power2.in'},.1)
+   .to(q('.ap-beam'),{opacity:1,duration:1.6,ease:'power2.in'},.7)
+   .addLabel('out',2.4)
+   .to(q('.v2-l,.v2-r,.v2-num,.ap-beam'),{opacity:0,duration:.3},'out')
+   .add(()=>hole(lay,h),'out+=0.15')
+   .to(q('.ap i'),{opacity:0,duration:.45},'out+=0.15')
+   .to(h,{l:-1,t:-1,r:101,b:101,duration:1.3,ease:'expo.inOut',onUpdate:()=>{hole(lay,h);Object.assign(ap.style,{left:h.l+'%',top:h.t+'%',width:(h.r-h.l)+'%',height:(h.b-h.t)+'%'})}},'out+=0.3')
+   .to(ap,{borderColor:'rgba(249,244,238,0)',duration:.9},'out+=0.6');
+  revealSite(t,0.55);return t}},
+{name:'Light sweep',
+ from:"The dark field, one large serif line and the small labels in the corners.",
+ ours:"A soft beam crosses the screen and lights the words as it passes, so you can see the progress without reading a number. It ends with a thin line of light opening across the middle.",
+ exit:"A line of light appears, then the top and bottom halves part like shutters.",
+ len:'About 2.4 s of loading, then a 1.4 s reveal.',
+ build(){
+  ld.innerHTML='<div class="half t"></div><div class="half b"></div><div class="v3-c"><div class="v3-beam"></div><div class="v3-t">Daylight, designed.</div><div class="v3-t lit">Daylight, designed.</div><div class="v3-l fin"><b>Skylight Pros</b>San Diego County</div><div class="v3-r fin"><b class="num">0%</b>Loading</div></div><div class="seam"></div>';
+  const lit=q1('.lit'),beam=q1('.v3-beam'),n=q1('.v3-r .num'),o={p:0},t=gsap.timeline();
+  const draw=()=>{const p=o.p;const m='linear-gradient(100deg,#000 '+(p-10)+'%,transparent '+(p+6)+'%)';lit.style.webkitMaskImage=m;lit.style.maskImage=m;beam.style.left=(p*1.35-30)+'%';n.textContent=Math.round(p)+'%'};
+  draw();
+  t.from(q('.v3-t:not(.lit)'),{opacity:0,duration:.9},0)
+   .from(q('.v3-l,.v3-r'),{opacity:0,duration:.8},.2)
+   .to(o,{p:100,duration:2.3,ease:'power1.inOut',onUpdate:draw},.2)
+   .addLabel('out',2.6)
+   .to(q('.v3-c'),{opacity:0,duration:.35},'out')
+   .to(q('.seam'),{scaleX:1,duration:.5,ease:'power3.out'},'out+=0.15')
+   .to(q('.half.t'),{yPercent:-101,duration:1.2,ease:'expo.inOut'},'out+=0.55')
+   .to(q('.half.b'),{yPercent:101,duration:1.2,ease:'expo.inOut'},'out+=0.55')
+   .to(q('.seam'),{opacity:0,duration:.5},'out+=0.65');
+  revealSite(t,0.75);return t}},
+{name:'Blinds',
+ from:"The pairing of a serif line with a counter, with the counter scaled up into the main event.",
+ ours:"Rolling odometer numbers, then the cover opens like a set of shades, a nod to the skylight shades they sell.",
+ exit:"Eight horizontal slats tilt open from top to bottom.",
+ len:'About 2.4 s of loading, then a 1.3 s reveal.',
+ build(){
+  const col=k=>'<div class="col" data-k="'+k+'">'+[0,1,2,3,4,5,6,7,8,9].map(d=>'<span>'+d+'</span>').join('')+'</div>';
+  const sl=[0,1,2,3,4,5,6,7].map(i=>'<div class="slat" style="top:'+(i*12.5)+'%"></div>').join('');
+  ld.innerHTML='<div class="slats">'+sl+'</div><div class="v4-c"><div class="v4-mk">SKYLIGHT PROS</div><div class="v4-tag">'+split('A home full')+'<br>'+split('of daylight')+'</div><div class="v4-l fin"><b>Loading</b>San Diego County</div><div class="odo num">'+col('h')+col('t')+col('o')+'<span class="pc">%</span></div></div>';
+  const cs=[...q('.col')],o={v:0},t=gsap.timeline();
+  const set=()=>{const v=Math.round(o.v),d=[Math.floor(v/100),Math.floor(v/10)%10,v%10];cs[0].style.display=v>=100?'flex':'none';cs.forEach((c,i)=>{c.style.transform='translateY('+(-d[i])+'em)'})};
+  set();
+  t.from(q('.v4-mk,.v4-l'),{opacity:0,duration:.8},0)
+   .from(q('.v4-tag .c'),{yPercent:120,rotate:12,transformOrigin:'0% 100%',duration:1,stagger:.035,ease:'power4.out'},.2)
+   .from(q('.odo'),{yPercent:30,opacity:0,duration:1,ease:'power3.out'},.1)
+   .to(o,{v:100,duration:2.2,ease:'power2.inOut',onUpdate:set},.15)
+   .addLabel('out',2.55)
+   .to(q('.v4-tag .c'),{yPercent:-120,duration:.6,stagger:.01,ease:'power3.in'},'out')
+   .to(q('.odo,.v4-mk,.v4-l'),{opacity:0,duration:.4},'out')
+   .to(q('.slat'),{rotateX:-90,scaleY:.4,duration:1,ease:'power3.inOut',stagger:.07},'out+=0.35')
+   .to(q('.slats'),{autoAlpha:0,duration:.25},'out+=1.75');
+  revealSite(t,0.55);return t}}
+];
+
+const picks=document.getElementById('picks');
+picks.innerHTML='<span class="sep" style="margin-left:0">Let the sky / sun / light in:</span>'+V.map((v,i)=>(i===4?'<span class="sep">Earlier studies:</span>':'')+'<button class="pick" type="button" data-i="'+i+'" aria-pressed="false">'+v.name+'</button>').join('');
+
+function play(i){
+  cur=i;
+  if(tl)tl.kill();
+  ld.innerHTML='';
+  resetSite();
+  [...picks.querySelectorAll('.pick')].forEach((b,j)=>b.setAttribute('aria-pressed',j===i));
+  const v=V[i];
+  document.getElementById('n-from').textContent=v.from;
+  document.getElementById('n-ours').textContent=v.ours;
+  document.getElementById('n-exit').textContent=v.exit;
+  document.getElementById('n-len').textContent=v.len;
+  tl=v.build();
+  tl.timeScale(slow?.35:1);
+}
+
+picks.addEventListener('click',e=>{const b=e.target.closest('.pick');if(b)play(+b.dataset.i)});
+document.getElementById('replay').addEventListener('click',()=>play(cur));
+const sb=document.getElementById('slow');
+sb.addEventListener('click',()=>{slow=!slow;sb.setAttribute('aria-pressed',slow);if(tl)tl.timeScale(slow?.35:1)});
+document.getElementById('full').addEventListener('click',()=>{try{const p=stage.requestFullscreen&&stage.requestFullscreen();if(p&&p.catch)p.catch(()=>{});}catch(e){}});
+document.addEventListener('keydown',e=>{
+  if(e.target.closest&&e.target.closest('input,textarea'))return;
+  if(e.key==='ArrowRight')play((cur+1)%V.length);
+  else if(e.key==='ArrowLeft')play((cur+V.length-1)%V.length);
+  else if(e.key==='r'||e.key==='R')play(cur);
+});
+
+if(document.fonts&&document.fonts.ready){document.fonts.ready.then(()=>{if(reduce){play(0);tl.progress(1)}else play(0)})}else play(0);
+}
+</script>
+</body>
+</html>

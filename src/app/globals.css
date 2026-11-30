@@ -430,6 +430,111 @@
   }
 }
 
+/* "Window" preloader (components/preloader/Preloader). Hidden unless the <head> script armed it.
+   Sizes are the prototype's cqw as vw (full-viewport layer); phones keep the same composition. */
+.preloader {
+  display: none;
+}
+html.sp-preloading .preloader {
+  display: block;
+  position: fixed;
+  inset: 0;
+  z-index: 120; /* over the header (50) and the route wipe (100) */
+  color: theme('colors.cream');
+  /* failsafe if JS never runs: get out of the way after 8s (JS cancels this on mount) */
+  animation: sp-preloader-failsafe 0.4s ease 8s forwards;
+}
+@keyframes sp-preloader-failsafe {
+  to {
+    opacity: 0;
+    visibility: hidden;
+  }
+}
+html.sp-locked {
+  overflow: hidden; /* touch devices scroll natively (no Lenis) */
+}
+.pl-cover {
+  position: absolute;
+  inset: 0;
+  background: theme('colors.ink');
+}
+.pl-content {
+  position: absolute;
+  inset: 0;
+}
+.pl-center {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 50%;
+  transform: translateY(-55%);
+  text-align: center;
+}
+.pl-line {
+  margin: 0;
+  font-family: theme('fontFamily.display');
+  font-weight: 300;
+  font-size: max(34px, 4.6vw);
+  line-height: 1.1;
+  opacity: 0;
+}
+.pl-slot {
+  display: inline-grid;
+  overflow: hidden;
+  vertical-align: top;
+  padding-bottom: 0.12em;
+  margin-bottom: -0.12em;
+  text-align: center;
+}
+.pl-slot > span {
+  grid-area: 1 / 1;
+  font-style: italic;
+}
+.pl-slot > span + span {
+  transform: translateY(115%);
+}
+.pl-bar {
+  position: absolute;
+  left: var(--gutter);
+  right: var(--gutter);
+  bottom: max(6.4vw, 76px);
+  height: 1px;
+  background: rgba(249, 244, 238, 0.18);
+}
+.pl-fill {
+  position: absolute;
+  inset: 0;
+  background: theme('colors.cream');
+  transform: scaleX(0);
+  transform-origin: 0 50%;
+}
+.pl-corner {
+  position: absolute;
+  bottom: max(3vw, 24px);
+  font-family: theme('fontFamily.sans');
+  font-size: max(11px, 0.74vw);
+  font-weight: 500;
+  line-height: 1.55;
+  letter-spacing: 0.04em;
+  color: rgba(249, 244, 238, 0.55);
+  opacity: 0;
+}
+.pl-corner b {
+  display: block;
+  font-weight: 600;
+  color: theme('colors.cream');
+}
+.pl-l {
+  left: var(--gutter);
+}
+.pl-r {
+  right: var(--gutter);
+  text-align: right;
+}
+.pl-num {
+  font-variant-numeric: tabular-nums;
+}
+
 /* Pass 4 — route-change wipe panel (components/motion/PageTransition) */
 .page-wipe {
   visibility: hidden; /* GSAP owns its transform (yPercent) */

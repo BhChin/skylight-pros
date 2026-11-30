@@ -1,6 +1,32 @@
-[1440] first visit: overlay seen=true, removed at 2621ms after nav (≈2496ms after DOM interactive), h1 in HTML="Bringing LightInto Every Space"
-[1440] reload in same session: skip class=true, overlay present=false
-[390] first visit: overlay seen=true, removed at 2530ms after nav (≈2486ms after DOM interactive), h1 in HTML="Bringing LightInto Every Space"
-[390] reload in same session: skip class=true, overlay present=false
-[inner landing /services] overlay seen=true, skip class=true
-[reduced motion] removed at 565ms after nav (fade ≈300ms after hydration)
+## Frames: prototype (Window) vs site, fake clock
+      sheet qa/preloader/compare-1440x810.jpg (left: prototype Window, right: site; rows 0.3 / 1.2 / 2 / 2.9 / 3.5 s)
+      sheet qa/preloader/compare-1440x900.jpg (left: prototype Window, right: site; rows 0.3 / 1.2 / 2 / 2.9 / 3.5 s)
+      sheet qa/preloader/compare-390x844.jpg (left: prototype Window, right: site; rows 0.3 / 1.2 / 2 / 2.9 / 3.5 s)
+SKIP  WebKit not installed for this Playwright version (npx playwright install webkit)
+## Behaviour
+PASS  chromium 1440×900: preloader shows on a fresh session
+PASS  chromium 1440×900: scroll locked while covered
+PASS  chromium 1440×900: line visible, counter running at ~1.4s (074)
+PASS  chromium 1440×900: cover removed, html classes cleared
+PASS  chromium 1440×900: hero headline (2 lines) and nav revealed after it
+PASS  chromium 1440×900: hero media settled (scale 1.000)
+PASS  chromium 1440×900: scrolling unlocked afterwards
+PASS  chromium 1440×900: same-session reload skips it
+PASS  chromium 1440×900: no console errors
+PASS  chromium 1440×900: inner-page landing skips it, and Home after that too
+PASS  chromium 1440×900 reduced motion: "Let the light in" shown, no roll
+PASS  chromium 1440×900 reduced motion: faded out by ~1.0 s, no errors
+PASS  chromium 390×844: preloader shows on a fresh session
+PASS  chromium 390×844: scroll locked while covered
+PASS  chromium 390×844: line visible, counter running at ~1.4s (072)
+PASS  chromium 390×844: cover removed, html classes cleared
+PASS  chromium 390×844: hero headline (2 lines) and nav revealed after it
+PASS  chromium 390×844: hero media settled (scale 1.000)
+PASS  chromium 390×844: scrolling unlocked afterwards
+PASS  chromium 390×844: same-session reload skips it
+PASS  chromium 390×844: no console errors
+PASS  chromium 390×844: inner-page landing skips it, and Home after that too
+PASS  chromium 390×844 reduced motion: "Let the light in" shown, no roll
+PASS  chromium 390×844 reduced motion: faded out by ~1.0 s, no errors
+
+all passed

@@ -22,7 +22,8 @@ export const fontDisplay = Newsreader({
 
 export const fontSans = Inter_Tight({
   subsets: ['latin'],
-  weight: ['400', '500', '700'],
+  // 600: the preloader's corner labels (only downloaded when that text renders)
+  weight: ['400', '500', '600', '700'],
   variable: '--font-sans',
   display: 'swap',
   // not preloaded either (Pass 2): keeps the LCP image first in line on slow mobile; Next's

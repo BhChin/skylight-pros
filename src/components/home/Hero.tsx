@@ -7,7 +7,7 @@ import { hero } from '@/content/home';
 import { cta, site } from '@/content/site';
 import { gsap, prefersReducedMotion } from '@/lib/gsap';
 import { motion } from '@/lib/motion';
-import { whenPageReady } from '@/lib/pageReady';
+import { isPreloading, whenPageReady } from '@/lib/pageReady';
 import { useIsoLayoutEffect } from '@/lib/useIsoLayoutEffect';
 
 type HeroProps = {
@@ -28,6 +28,9 @@ export function Hero({ posterImage = hero.posterImage, videoSrc = hero.videoSrc 
   // always the first paint and the LCP element; skipped for reduced motion and Save-Data
   const [playVideo, setPlayVideo] = useState(false);
   const [playing, setPlaying] = useState(false);
+  // first visit: the "Window" preloader covers the page and the hero plays its choreography as the
+  // window opens. Frozen at mount so later re-renders (video state) never re-run the entrance.
+  const [afterPreloader] = useState(isPreloading);
   // Pass 4: the (not yet re-encoded, 12 MB) video waits for window load + idle so it never competes
   // with the poster for LCP, and stays off phones (<768px) where the still is shown instead
   useEffect(() => {
@@ -52,8 +55,22 @@ export function Hero({ posterImage = hero.posterImage, videoSrc = hero.videoSrc 
     let cancel = () => {};
     const ctx = gsap.context(() => {
       if (prefersReducedMotion()) return;
-      const seq = [label.current, ...Array.from(fade.current?.children ?? [])];
       const tl = gsap.timeline({ paused: true });
+      if (afterPreloader) {
+        // reference/preloader-prototype.html → Window, from the moment it releases the page
+        // (out+0.45): media 1.14 → 1; headline lines at +0.35 (RevealText props below);
+        // nav, copy + CTAs and label at +0.6. Start states are set now, under the cover.
+        const nav = document.querySelector('.site-header-row');
+        tl.fromTo(media.current, { scale: 1.14 }, { scale: 1, duration: 2.4, ease: 'power3.out' }, 0).fromTo(
+          [nav, fade.current, label.current].filter(Boolean),
+          { opacity: 0, yPercent: 30 },
+          { opacity: 1, yPercent: 0, duration: 1, ease: 'power3.out', stagger: 0.1 },
+          0.6,
+        );
+        cancel = whenPageReady(() => tl.play());
+        return;
+      }
+      const seq = [label.current, ...Array.from(fade.current?.children ?? [])];
       tl.fromTo(media.current, { scale: 1.08 }, { scale: 1, duration: 2.5, ease: 'power3.out' }, 0).fromTo(
         seq,
         { opacity: 0, y: motion.fade.y },
@@ -66,7 +83,7 @@ export function Hero({ posterImage = hero.posterImage, videoSrc = hero.videoSrc 
       cancel();
       ctx.revert();
     };
-  }, []);
+  }, [afterPreloader]);
 
   // Lenval-style hand-off: the hero isn't frozen, it scrolls at roughly half speed (the section
   // drifts down by 50% of its height while you scroll one viewport), so the Intro visibly rises
@@ -128,7 +145,13 @@ export function Hero({ posterImage = hero.posterImage, videoSrc = hero.videoSrc 
         </div>
         <div className="order-1 col-span-full md:order-2 md:col-span-6 md:col-start-7 md:text-right">
           <p ref={label} className="type-label">{hero.label}</p>
-          <RevealText as="h1" id="hero-title" immediate blur className="type-display-xl mt-u-24">
+          <RevealText
+            as="h1"
+            id="hero-title"
+            immediate
+            className="type-display-xl mt-u-24"
+            {...(afterPreloader ? { delay: 0.35, lineFrom: 112, stagger: 0.12 } : { blur: true })}
+          >
             {hero.headline[0]}
             <br />
             {hero.headline[1]}

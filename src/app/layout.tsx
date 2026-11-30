@@ -7,8 +7,10 @@ import { PageTransition } from '@/components/motion/PageTransition';
 import { SmoothScroll } from '@/components/motion/SmoothScroll';
 import { ScrollReset } from '@/components/motion/ScrollReset';
 import { ViewCursor } from '@/components/motion/ViewCursor';
+import { Preloader } from '@/components/preloader/Preloader';
 import { site } from '@/content/site';
 import { fontVariables } from '@/lib/fonts';
+import { preloaderHeadScript } from '@/lib/preloader-key';
 import { siteUrl } from '@/lib/seo';
 import './globals.css';
 
@@ -32,6 +34,8 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
       <head>
         {/* reveal targets start hidden only when scripts run (CSS fallback shows them after 3s) */}
         <script dangerouslySetInnerHTML={{ __html: "document.documentElement.classList.add('js')" }} />
+        {/* arms the preloader before first paint: once per session, sessions that start on Home */}
+        <script dangerouslySetInnerHTML={{ __html: preloaderHeadScript }} />
       </head>
       <body>
         <a href="#main" className="skip-link">
@@ -46,6 +50,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
             <StickyCallBar />
             <ViewCursor />
             <PageTransition />
+            <Preloader />
             <div className="grain" aria-hidden="true" />
           </UIProvider>
         </SmoothScroll>
