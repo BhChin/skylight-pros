@@ -4,7 +4,6 @@ import { Picture } from '@/components/media/Picture';
 import { useLenis } from '@/components/motion/SmoothScroll';
 import { RevealImage } from '@/components/motion/RevealImage';
 import { RevealText } from '@/components/motion/RevealText';
-import { ShadowOverlay } from '@/components/motion/ShadowOverlay';
 import { Button } from '@/components/ui/Button';
 import { SectionLabel } from '@/components/ui/SectionLabel';
 import { processSection, processSteps } from '@/content/process';
@@ -17,7 +16,7 @@ const PIN = '+=300%';
 const PINNED_MQ = '(min-width: 768px) and (prefers-reduced-motion: no-preference)';
 
 /**
- * Cream + skylight shadow. Placement: RIGHT (headline right-aligned).
+ * Plain cream (no shadow overlay). Placement: RIGHT (headline right-aligned).
  *
  * Desktop (≥768px, motion OK): ONE pinned viewport for ~300vh of scroll. Left: a single image
  * frame where the four process images replace each other with a scrubbed bottom→top clip-path
@@ -124,7 +123,6 @@ export function Process() {
     <section ref={root} data-align="right" aria-labelledby="process-title" className="relative bg-cream text-ink">
       {/* ---------------------------------------------------------------- pinned (desktop) */}
       <div data-pinned className="relative hidden h-[100svh] min-h-[640px] overflow-clip md:block md:motion-reduce:hidden">
-        <ShadowOverlay variant="skylight" opacity={0.4} />
         <div className="grid-site relative h-full pb-u-48 pt-28">
           {/* image frame, cols 1–5 */}
           <div className="relative col-span-5 col-start-1 h-full max-h-[calc(100svh-150px)] w-full self-start">
@@ -203,7 +201,6 @@ export function Process() {
 
       {/* ------------------------------------------------- stacked (mobile + reduced motion) */}
       <div className="relative overflow-clip py-u-96 md:motion-safe:hidden">
-        <ShadowOverlay variant="skylight" opacity={0.4} />
         <div className="grid-site relative">
           <div className="col-span-full md:col-span-8 md:col-start-5 md:text-right">
             <SectionLabel>{processSection.label}</SectionLabel>

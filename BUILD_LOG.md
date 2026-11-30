@@ -366,3 +366,6 @@ All **PASS**, 0 failures:
 - Contrast, worst pixel behind every text box over every visible overlay, desktop and mobile (63 boxes): this caught the inactive Process tabs (ink-60 at 3.3:1 over the darkest skylight shadow). They are now full ink on `cream/85`.
 - Placements: right → inline-label → center → split → center-right → right → center → right-half (no repeats).
 - Mobile walk-through: split headlines stack with half indents, no overlay sits over body text, and nothing is cut off. The dev-only "PLACEHOLDER — replace with video" badge shows in the screenshots and is not in production.
+
+### Follow-up: Process background
+- Per client feedback, the "How we work" section is back to a plain cream background. The skylight shadow overlay from fix 1 is removed from both the pinned and the stacked layout. The tabs keep their full-ink text, which passes AA on plain cream.
