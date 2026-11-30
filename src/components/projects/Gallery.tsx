@@ -35,10 +35,11 @@ export function Gallery({ images, label = 'Gallery' }: { images: { image: string
   }, []);
 
   return (
-    <section aria-label={label} className="bg-ink py-section text-cream">
-      <div className="grid-site mb-u-48 items-end">
-        <p className="type-label col-span-2 md:col-span-6">{label}</p>
-        <div className="col-span-2 flex items-center justify-end gap-u-32 md:col-span-6">
+    <section data-align="center" aria-label={label} className="bg-ink-glow-c py-section text-cream">
+      {/* Pass 2: centred header (the section before is split, the one after is left) */}
+      <div className="grid-site mb-u-48">
+        <p className="type-label col-span-full text-center">{label}</p>
+        <div className="col-span-full mt-u-16 flex items-center justify-center gap-u-32">
           <p className="type-label tabular-nums" aria-live="polite">
             <span className="text-daylight">{pad(index + 1)}</span>
             <span className="text-cream-70"> / {pad(images.length)}</span>

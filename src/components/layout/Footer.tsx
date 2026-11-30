@@ -6,7 +6,7 @@ import { footer, nav, site, trust } from '@/content/site';
 export function Footer() {
   const year = new Date().getFullYear();
   return (
-    <footer className="bg-ink pb-24 text-cream md:pb-u-32" aria-label="Site footer">
+    <footer className="bg-ink-glow-bl pb-24 text-cream md:pb-u-32" aria-label="Site footer">
       <div className="grid-site pt-u-128">
         <RevealText as="p" className="type-display-xl col-span-full md:col-span-8">
           {footer.line}

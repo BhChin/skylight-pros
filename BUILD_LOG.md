@@ -236,3 +236,78 @@ Screenshots at 1440 / 1024 / 768 / 390 for all six pages: `qa/screens/<width>/<p
 **Decisions**
 - QA screenshots are JPEG (q72) to keep the repo small; Lenval references stay PNG.
 - `scripts/qa-*.mjs` are kept in the repo so the client's dev can re-run the checklist.
+
+---
+
+# Design Pass 2 (`REDESIGN_PASS_2.md`)
+
+## Assets
+- Downloaded from the Runway workspace (raw files in gitignored `.images-tmp/overlays/`):
+
+| Runway file | → | Notes |
+|---|---|---|
+| Soft natural shadows of olive tree branches… (2752×1536) | `public/images/overlays/shadow-olive.png` | grayscale + levels normalised so the paper is pure white |
+| Soft shadow pattern cast onto a perfectly flat, pure white s… (2752×1536) | `public/images/overlays/shadow-skylight.png` | same; the source wall was light gray, which would have grayed every section under multiply |
+| Elegant fine-line architectural perspective sketch… (.svg) | `public/images/overlays/sketch-house.svg` | 199 **filled** paths (no strokes); C2PA metadata stripped; every fill re-mapped onto a white→ink ramp by luminance; checked for scripts/handlers (none) |
+
+- `scripts/prepare-overlays.mjs` does the prep. The shadow PNGs go through `npm run images` (WebP only, 960 + 1920 wide: **12 KB / 29 KB** olive, **6 KB / 16 KB** skylight). Raw PNGs are gitignored like the others.
+
+## Fix 4 — Testimonials
+Verified: the homepage quote ("Our kitchen used to feel like a cave…") and the other three are copied verbatim from skylightpros.com. They were fetched in Phase 1 and re-fetched today; the exact string still appears on the live site. No placeholder flag needed. No invented reviews anywhere.
+
+## Fix 3 — Header
+Desktop: links left (cols 1–5) · `SKYLIGHT PROS` centred (cols 6–7, 0.42em tracking, 400 weight, trailing tracking cancelled so it centres optically) · phone + Get a Quote right (cols 8–12). Hide on scroll down, show on scroll up, solid after 80px all unchanged. Mobile unchanged (wordmark left, MENU right). Fits at 768.
+
+## Fix 2 — Backgrounds with life
+- `ShadowOverlay` (`variant="olive|skylight"`, `tone="light|dark"`, `opacity`, `flip`, `videoSrc`, `// TODO(shadow-video)`):
+  - **Cream:** multiply at 0.35. **Dark:** `invert(1)` + screen at 0.07–0.09.
+  - **Sway:** x ±12px, rotation ±0.6°, scale 1.02↔1.05 over 24s, plus blur 0.5↔1.2px over 19s, both yoyo/infinite.
+  - **Parallax:** yPercent −6→6, scrubbed.
+  - **Off-screen:** the sway (including the blur, which repaints) pauses whenever the section is off-screen.
+  - **Reduced motion:** overlay shown, nothing moves.
+- **Grain:** fixed full-screen tiled `feTurbulence` SVG data-URI at 4.5%, `pointer-events: none`, z-49 (under the header and preloader).
+- **Dark sections:** `.bg-ink-glow` / `-bl` / `-c`, a radial `#2A2120` toward one corner (projects, testimonials, values, gallery, repair band, footer).
+- **Placement:** olive on Intro and Sun; inverted skylight on Testimonials; olive or skylight on the Services, Projects and About heroes; inverted skylight on the Services repair band.
+
+**Decisions**
+- **Process has no overlay** (it keeps its LightDrift). The brief places overlays on Sun, Process *and* Testimonials, which are consecutive, but also says "never on more than two sections in a row". Dropping the Process one satisfies both the rule and the section-specific instructions for Sun and Testimonials.
+- **Overlays render into `<canvas>` after `load` + idle and fade in.** With a lazy `<img>`, the above-the-fold overlays on inner pages competed with the LCP image. When deferred as `<img>`, the big decorative image became the *new* LCP element (Services went to 81 / LCP 5.0s). Canvas paints aren't LCP candidates. Cover-fit, redrawn on resize, DPR capped at 1.5.
+- Brief range for cream opacity is 0.35–0.55. 0.45–0.5 read as heavier than Lenval in side-by-side screenshots, so both olive overlays sit at **0.35**.
+
+## Fix 1 — Composition system
+- `Section` (`align="left|center|center-right|right|split|inline-label|right-half|bottom-left"`, cream/ink, glow corner) records `data-align` on every section.
+- `SplitHeadline lines={[{ text, colStart, indent }]}`: each line at its own 12-col start (`grid-column: var(--cs) / -1`), em indent (halved on mobile), per-line mask reveal.
+- `InlineLabelParagraph`: big serif statement with a small bold label hanging on its first line.
+  - **Bug found:** with `text-indent`, SplitText's internal word wrappers each inherited the 4.8em indent, so every line broke after 2–3 words.
+  - **Fix:** the indent is now an inline-block spacer at the start of the text.
+- `PageHero align="left|right|center"` + optional overlay.
+
+### Homepage placements (desktop) — no two consecutive alike ✅
+
+| # | Section | Placement | Details |
+|---|---|---|---|
+| 1 | Hero | **right** | headline bottom-right (cols 7–12, ragged-left); small subline + CTAs bottom-left |
+| 2 | Intro (cream, olive) | **inline-label** | small 3:4 image cols 1–3; statement cols 6–12 with "OUR APPROACH" hanging; two sans paragraphs cols 6–8 / 9–11 |
+| 3 | Trust strip | **center** | centred row, cols 2–11 |
+| 4 | Featured projects (ink) | **split** | "Rooms" col 1 / "Transformed" col 7 / "by Light" col 8 +1.2em; full-bleed panels, titles bottom-left, bottom-left, **bottom-right** |
+| 5 | Designed Around the Sun (cream, olive) **new** | **center-right** | sketch cols 1–6 with scrubbed **clip-path wipe** (filled shapes, so no stroke-dashoffset), ink ramp at 70% multiply; headline/text centred in cols 7–12 |
+| 6 | Process (cream) | **right** | mirrored: images left, sticky panel right; headline right-aligned cols 5–12 |
+| 7 | Testimonials (ink, inverted skylight) | **center** | centred quote (display-lg), name + controls centred |
+| 8 | Closing CTA | **right-half** | headline + CTAs in cols 8–12 over the dusk image, gradient leaning right |
+
+Mobile: everything stacks left; split-headline indents kept at half size.
+
+### Inner pages (from `scripts/qa-pass2.mjs`, all PASS)
+- **/services:** left → right → left → right → left → right → left (alternating blocks) → center (repair band) → right-half
+- **/projects:** right → split → right-half
+- **/projects/[slug]:** bottom-left → split → center (gallery) → left (next project) → right-half
+- **/about:** center → right (story) → center (trust) → split (values, SplitHeadline) → center (testimonial) → right-half. Trust moved between story and values so it never touches the centred testimonial.
+- **/contact:** split
+
+## QA
+- `qa/pass-2/`: every homepage section at 1440 (`NN-<placement>-<id>.png`) plus `compare-*.jpg` with the closest Lenval reference shot.
+- **Contrast over overlays** (`scripts/qa-pass2.mjs` hides all text, screenshots, and checks every text box's colour against the *worst* pixel behind it): 8 overlay sections on 4 pages, **0 failures**, nothing within 1.0 of the AA threshold.
+- Interaction suite re-run: **26/26**.
+- **Lighthouse mobile (prod):** Home 97, Services 90 (median of 3: 90/90/90), Projects 91, Project detail 100, About 90, Contact 100. A11y/BP/SEO 100 everywhere. Also needed to hold ≥ 90:
+  - Inter Tight no longer preloaded (it has Next's size-adjusted fallback).
+  - A 960px width added to the image pipeline, so phones (412px @1.75×) don't fetch the 1280 file.

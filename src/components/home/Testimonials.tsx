@@ -1,5 +1,6 @@
 'use client';
 import { useRef, useState } from 'react';
+import { ShadowOverlay } from '@/components/motion/ShadowOverlay';
 import { TextRoll } from '@/components/ui/TextRoll';
 import { SectionLabel } from '@/components/ui/SectionLabel';
 import { testimonialsSection } from '@/content/home';
@@ -72,19 +73,24 @@ export function Testimonials({ items = testimonials, startAt = 0, label = testim
   };
 
   return (
-    <section aria-roledescription="carousel" aria-label="Client testimonials" className="bg-ink py-section text-cream">
-      <div className="grid-site gap-y-u-48">
-        <div className="col-span-full flex items-center justify-between md:col-span-2">
-          <SectionLabel>{label}</SectionLabel>
-        </div>
+    <section
+      data-align="center"
+      aria-roledescription="carousel"
+      aria-label="Client testimonials"
+      className="bg-ink-glow-c relative overflow-clip py-section text-cream"
+    >
+      {/* skylight shadow, inverted so it reads as faint light on the dark section */}
+      <ShadowOverlay variant="skylight" tone="dark" opacity={0.09} />
+      <div className="grid-site relative gap-y-u-48 text-center">
+        <SectionLabel className="col-span-full">{label}</SectionLabel>
 
-        <div className="col-span-full md:col-span-9 md:col-start-3">
-          <div ref={body} aria-live="polite" className="min-h-[14em] md:min-h-[9em]">
+        <div className="col-span-full md:col-span-10 md:col-start-2">
+          <div ref={body} aria-live="polite" className="min-h-[14em] md:min-h-[8em]">
             <figure>
-              <blockquote ref={quote} key={index} className="type-display-md">
+              <blockquote ref={quote} key={index} className="type-display-lg mx-auto max-w-[24em] !leading-[1.05]">
                 <p>“{t.quote}”</p>
               </blockquote>
-              <figcaption data-meta className="mt-u-48 flex flex-wrap items-center gap-x-u-24 gap-y-2">
+              <figcaption data-meta className="mt-u-48 flex flex-col items-center gap-2">
                 <span className="type-label">{t.name}</span>
                 {t.source && <span className="type-label-muted text-cream-70">{t.source}</span>}
               </figcaption>
@@ -92,19 +98,17 @@ export function Testimonials({ items = testimonials, startAt = 0, label = testim
           </div>
 
           {!single && (
-            <div className="mt-u-64 flex items-center justify-between border-t border-cream-30 pt-u-16">
+            <div className="mx-auto mt-u-64 flex max-w-md items-center justify-between border-t border-cream-30 pt-u-16">
+              <button type="button" className="roll-trigger type-label" onClick={() => go(-1)} aria-label="Previous testimonial">
+                <TextRoll>{testimonialsSection.prev}</TextRoll>
+              </button>
               <p className="type-label tabular-nums" aria-label={`Testimonial ${index + 1} of ${items.length}`}>
                 <span className="text-daylight">{pad(index + 1)}</span>
                 <span className="text-cream-70"> / {pad(items.length)}</span>
               </p>
-              <div className="flex gap-u-32">
-                <button type="button" className="roll-trigger type-label" onClick={() => go(-1)} aria-label="Previous testimonial">
-                  <TextRoll>{testimonialsSection.prev}</TextRoll>
-                </button>
-                <button type="button" className="roll-trigger type-label" onClick={() => go(1)} aria-label="Next testimonial">
-                  <TextRoll>{testimonialsSection.next}</TextRoll>
-                </button>
-              </div>
+              <button type="button" className="roll-trigger type-label" onClick={() => go(1)} aria-label="Next testimonial">
+                <TextRoll>{testimonialsSection.next}</TextRoll>
+              </button>
             </div>
           )}
         </div>

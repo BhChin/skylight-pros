@@ -1,6 +1,6 @@
 import manifest from '@/content/image-manifest.json';
 
-type ManifestEntry = { width: number; height: number; widths: number[]; blur: string };
+type ManifestEntry = { width: number; height: number; widths: number[]; blur: string; formats?: string[] };
 const images = manifest as Record<string, ManifestEntry>;
 
 export type PictureProps = {

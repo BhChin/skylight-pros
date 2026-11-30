@@ -1,0 +1,24 @@
+## Placement audit (no two consecutive sections share a placement)
+PASS  /: Bringing LightInto Every Space [right] → Daylight, designed around how yo [inline-label] → Credentials [center] → Rooms Transformed by Light [split] → Designed Around the Sun [center-right] → Four Stepsto Better Light [right] → Client testimonials [center] → Ready toLet the Light In? [right-half]
+PASS  /services: EverythingSkylights [left] → Installation [right] → Replacement [left] → Repair [right] → Custom & New-Cut [left] → VELUX Sun Tunnels [right] → Accessories [left] → Leaking or damaged skylight? [center] → Ready toLet the Light In? [right-half]
+PASS  /projects: Work inDaylight [right] → Projects [split] → Ready toLet the Light In? [right-half]
+PASS  /projects/kitchen-skylights: Kitchen Skylights [bottom-left] → Project details [split] → GALLERY [center] → Next project [left] → Ready toLet the Light In? [right-half]
+PASS  /about: A Family BusinessBuilt on Light [center] → One team,start to finish. [right] → Credentials [center] → Three things we never skip. [split] → Client testimonials [center] → Ready toLet the Light In? [right-half]
+PASS  /contact: TalkWith Us [split]
+
+## Contrast over shadow overlays (worst pixel under each text box)
+checked /: 3 overlay section(s)
+checked /services: 2 overlay section(s)
+checked /projects: 1 overlay section(s)
+checked /about: 2 overlay section(s)
+all text over overlays meets AA (only items within 1.0 of the threshold are listed)
+
+## Section screenshots → qa/pass-2/
+  00-right-hero-title.png  (+ compare with home-00.png)
+  01-inline-label-intro-title.png  (+ compare with home-01.png)
+  02-center-credentials.png  (+ compare with home-02.png)
+  03-split-work-title.png  (+ compare with home-03.png)
+  04-center-right-sun-title.png  (+ compare with home-12.png)
+  05-right-process-title.png  (+ compare with home-10.png)
+  06-center-client-testimonials.png  (+ compare with home-13.png)
+  07-right-half-closing-title.png  (+ compare with home-15.png)

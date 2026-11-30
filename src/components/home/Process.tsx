@@ -52,10 +52,11 @@ export function Process() {
   const step = processSteps[active];
 
   return (
-    <section ref={root} aria-labelledby="process-title" className="relative overflow-clip bg-cream py-section text-ink">
+    <section ref={root} data-align="right" aria-labelledby="process-title" className="relative overflow-clip bg-cream py-section text-ink">
       <LightDrift from={{ x: '60%', y: '-5%' }} to={{ x: '-10%', y: '55%' }} opacity={0.1} />
       <div className="grid-site relative">
-        <div className="col-span-full md:col-span-6">
+        {/* Pass 2: headline right-aligned, cols 5–12 */}
+        <div className="col-span-full md:col-span-8 md:col-start-5 md:text-right">
           <SectionLabel>{processSection.label}</SectionLabel>
           <RevealText as="h2" id="process-title" className="type-display-lg mt-u-24">
             {processSection.headline[0]}
@@ -66,8 +67,8 @@ export function Process() {
       </div>
 
       <div className="grid-site relative mt-u-96">
-        {/* desktop sticky panel: visual duplicate of the active list item (aria-hidden), plus the one real CTA */}
-        <div className="hidden md:col-span-5 md:block">
+        {/* Pass 2 mirror: images left, sticky panel right. Desktop sticky panel: visual duplicate of the active list item (aria-hidden), plus the one real CTA */}
+        <div className="hidden md:order-2 md:col-span-5 md:col-start-8 md:row-start-1 md:block">
           <div ref={panel} className="sticky top-32">
             <ol className="flex gap-2" aria-hidden="true">
               {processSteps.map((s, i) => (
@@ -98,7 +99,7 @@ export function Process() {
         </div>
 
         {/* the real list */}
-        <ol className="col-span-full flex flex-col gap-u-96 md:col-span-6 md:col-start-7 md:gap-u-192">
+        <ol className="col-span-full flex flex-col gap-u-96 md:order-1 md:col-span-6 md:col-start-1 md:row-start-1 md:gap-u-192">
           {processSteps.map((s, i) => (
             <li key={s.n} data-step data-index={i} className="grid grid-cols-4 gap-x-grid gap-y-u-24 md:block">
               <div className="col-span-4 md:sr-only">

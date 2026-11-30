@@ -53,6 +53,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
               <Footer />
               <StickyCallBar />
               <Preloader />
+              <div className="grain" aria-hidden="true" />
             </UIProvider>
           </SmoothScroll>
         </PreloaderProvider>

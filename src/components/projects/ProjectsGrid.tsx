@@ -51,7 +51,7 @@ export function ProjectsGrid() {
   const visible = projects.filter((p) => filter === 'all' || p.type === filter);
 
   return (
-    <section aria-label="Projects" className="bg-cream pb-section text-ink">
+    <section data-align="split" aria-label="Projects" className="bg-cream pb-section text-ink">
       <div className="grid-site">
         <div className="col-span-full flex flex-wrap items-center gap-x-u-32 gap-y-u-16 border-y border-ink-10 py-u-16" role="group" aria-label="Filter projects">
           <span className="type-label-muted text-ink-60">Filter</span>

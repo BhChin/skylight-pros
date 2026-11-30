@@ -25,6 +25,9 @@ export const fontSans = Inter_Tight({
   weight: ['400', '500', '700'],
   variable: '--font-sans',
   display: 'swap',
+  // not preloaded either (Pass 2): keeps the LCP image first in line on slow mobile; Next's
+  // size-adjusted Arial fallback means the swap doesn't shift layout
+  preload: false,
   adjustFontFallback: true,
   fallback: ['Helvetica Neue', 'Helvetica', 'Arial', 'sans-serif'],
 });

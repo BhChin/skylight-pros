@@ -4,6 +4,7 @@ import { FeaturedProjects } from '@/components/home/FeaturedProjects';
 import { Hero } from '@/components/home/Hero';
 import { Intro } from '@/components/home/Intro';
 import { Process } from '@/components/home/Process';
+import { SunSection } from '@/components/home/SunSection';
 import { Testimonials } from '@/components/home/Testimonials';
 import { TrustStrip } from '@/components/home/TrustStrip';
 import { PreloadImage } from '@/components/media/PreloadImage';
@@ -30,6 +31,7 @@ export default function HomePage() {
         <Intro />
         <TrustStrip />
         <FeaturedProjects />
+        <SunSection />
         <Process />
         <Testimonials />
         <ClosingCTA />

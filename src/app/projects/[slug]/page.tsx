@@ -41,7 +41,7 @@ export default function ProjectPage({ params }: Params) {
       )}
 
       {/* full-bleed hero image */}
-      <section data-hero aria-labelledby="project-title" className="relative flex min-h-[100svh] flex-col justify-end overflow-hidden bg-ink text-cream">
+      <section data-hero data-align="bottom-left" aria-labelledby="project-title" className="relative flex min-h-[100svh] flex-col justify-end overflow-hidden bg-ink text-cream">
         <div className="absolute inset-0 overflow-hidden">
           <Parallax>
             <Picture name={p.image} alt={p.imageAlt} priority sizes="100vw" className="block h-full w-full" imgClassName="h-full w-full object-cover" />
@@ -59,7 +59,7 @@ export default function ProjectPage({ params }: Params) {
       </section>
 
       {/* spec + story */}
-      <section aria-label="Project details" className="bg-cream py-section text-ink">
+      <section data-align="split" aria-label="Project details" className="bg-cream py-section text-ink">
         <div className="grid-site gap-y-u-64">
           <dl className="col-span-full md:col-span-4">
             {[{ label: 'Location', value: p.location.charAt(0) + p.location.slice(1).toLowerCase() }, ...p.spec].map((row) => (
@@ -85,7 +85,7 @@ export default function ProjectPage({ params }: Params) {
       <Gallery images={p.gallery} label="GALLERY" />
 
       {/* next project */}
-      <section aria-label="Next project" className="bg-cream text-ink">
+      <section data-align="left" aria-label="Next project" className="bg-cream text-ink">
         <Link href={'/projects/' + next.slug} className="roll-trigger group grid-site items-end gap-y-u-32 py-u-128">
           <div className="col-span-full md:col-span-8">
             <p className="type-label text-ink-60">Next project · {next.location}</p>

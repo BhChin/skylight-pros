@@ -1,5 +1,14 @@
 # Morning report — Skylight Pros site (overnight build)
 
+> **Design Pass 2 is done too** (see `BUILD_LOG.md` → "Design Pass 2" and `qa/pass-2/`):
+> - Lenval-style header with a centred wordmark.
+> - A composition system: split headlines and an inline-label statement, and no two consecutive sections share a text placement, on any page.
+> - New "Designed Around the Sun" section, with the line drawing wiped on as you scroll.
+> - Swaying olive and skylight shadow overlays, site-wide grain, and warm glows on dark sections.
+> - Testimonials verified as the real reviews.
+> - Lighthouse still ≥ 90 on every page.
+
+
 All nine phases (0–8) are done and pushed to `main` on https://github.com/BhChin/skylight-pros (private). Nothing is deployed. The full decision log is `BUILD_LOG.md`; the brief is in the repo as `BRIEF.md`.
 
 ## What's done
@@ -101,6 +110,8 @@ src/components/home/Hero.tsx:19:// TODO(hero-video): replace placeholder image w
 src/components/layout/Footer.tsx:61:          {/* TODO(replace): text badges until real VELUX / BBB logo files exist */}
 src/components/layout/Header.tsx:62:            {/* TODO(replace): real logo SVG — wordmark set in the label style until then */}
 ```
+
+Also: `// TODO(shadow-video)` in `src/components/motion/ShadowOverlay.tsx`. A Runway loop of the shadows can replace the stills via its `videoSrc` prop.
 
 Plus the client-input TODOs (`grep -rn "TODO(client)" src`):
 

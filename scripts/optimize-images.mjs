@@ -23,8 +23,11 @@ const IMAGES = [
   { name: '08-process-03-installation', ratio: [3, 4] },
   { name: '09-process-04-finish', ratio: [3, 4] },
   { name: '10-cta-dusk', ratio: [16, 9] },
+  // Design Pass 2 overlays: soft, so WebP at 960/1920 is plenty
+  { name: 'shadow-olive', src: 'overlays/shadow-olive', ratio: [16, 9], widths: [960, 1920], formats: ['webp'] },
+  { name: 'shadow-skylight', src: 'overlays/shadow-skylight', ratio: [16, 9], widths: [960, 1920], formats: ['webp'] },
 ];
-const WIDTHS = [640, 1280, 1920, 2560];
+const WIDTHS = [640, 960, 1280, 1920, 2560];
 const HERO_EXTRA = [3200];
 const FORMATS = [
   { ext: 'avif', opts: { quality: 50, effort: 4 } },
@@ -45,7 +48,7 @@ let manifest = {};
 try { manifest = JSON.parse(await fs.readFile(MANIFEST, 'utf8')); } catch { /* first run */ }
 
 for (const img of IMAGES) {
-  const src = path.join(SRC, `${img.name}.png`);
+  const src = path.join(SRC, `${img.src ?? img.name}.png`);
   let hasSrc = await exists(src);
   if (!hasSrc && !manifest[img.name]) {
     if (process.env.GENERATE_PLACEHOLDERS) {
@@ -62,12 +65,12 @@ for (const img of IMAGES) {
     continue;
   }
   const meta = await sharp(src).metadata();
-  const widths = [...WIDTHS, ...(img.hero ? HERO_EXTRA : [])].filter((w) => w <= meta.width);
+  const widths = (img.widths ?? [...WIDTHS, ...(img.hero ? HERO_EXTRA : [])]).filter((w) => w <= meta.width);
   if (!widths.includes(meta.width) && meta.width < WIDTHS[WIDTHS.length - 1] && !widths.length) widths.push(meta.width);
 
   let made = 0;
   for (const w of widths) {
-    for (const f of FORMATS) {
+    for (const f of FORMATS.filter((f) => !img.formats || img.formats.includes(f.ext))) {
       const out = path.join(OUT, `${img.name}-${w}.${f.ext}`);
       if (await exists(out)) continue; // skip already-optimized
       await sharp(src).resize({ width: w }).toFormat(f.ext, f.opts).toFile(out);
@@ -79,6 +82,7 @@ for (const img of IMAGES) {
     width: meta.width,
     height: meta.height,
     widths,
+    ...(img.formats ? { formats: img.formats } : {}),
     blur: `data:image/webp;base64,${blurBuf.toString('base64')}`,
   };
   console.log(`✓ ${img.name} (${meta.width}×${meta.height}) widths ${widths.join(',')} — ${made} new files`);

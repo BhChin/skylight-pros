@@ -246,3 +246,60 @@
     transform: translateY(200%);
   }
 }
+
+/* Design Pass 2 — letter-spaced wordmark (Lenval's logo is a widely tracked light cap) */
+.wordmark {
+  font-family: var(--font-sans);
+  font-weight: 400;
+  text-transform: uppercase;
+  letter-spacing: 0.42em;
+  margin-right: -0.42em; /* cancel trailing tracking so it centres optically */
+  font-size: clamp(11px, 10.4px + 0.15vw, 13px);
+  line-height: 1;
+  white-space: nowrap;
+  transition: opacity 0.3s;
+}
+.wordmark:hover {
+  opacity: 0.7;
+}
+
+/* Design Pass 2 — site-wide film grain: tiled feTurbulence noise, ~4%, never interactive */
+.grain {
+  pointer-events: none;
+  position: fixed;
+  inset: -50%;
+  z-index: 49; /* above sections, below header (50) and preloader (100) */
+  opacity: 0.045;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0.5 0 0 0 0 0.45 0 0 0 0 0.42 0 0 0 1.6 -0.3'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  background-size: 180px 180px;
+}
+
+/* Design Pass 2 — dark sections get a faint lighter glow toward one corner instead of flat ink */
+.bg-ink-glow {
+  background-color: #211a19;
+  background-image: radial-gradient(120% 90% at 88% 8%, #2a2120 0%, rgba(42, 33, 32, 0) 62%);
+}
+.bg-ink-glow-bl {
+  background-color: #211a19;
+  background-image: radial-gradient(120% 90% at 10% 95%, #2a2120 0%, rgba(42, 33, 32, 0) 62%);
+}
+.bg-ink-glow-c {
+  background-color: #211a19;
+  background-image: radial-gradient(80% 70% at 50% 40%, #2a2120 0%, rgba(42, 33, 32, 0) 70%);
+}
+
+/* SplitHeadline indents: half on mobile, full from md */
+.sl-line {
+  padding-left: calc(var(--ind, 0em) / 2);
+}
+@media (min-width: 768px) {
+  .sl-line {
+    padding-left: var(--ind, 0em);
+  }
+}
+
+@keyframes overlayIn {
+  to {
+    opacity: 1;
+  }
+}

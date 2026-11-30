@@ -57,13 +57,9 @@ export function Header() {
           hidden && !menuOpen ? '-translate-y-full' : 'translate-y-0'
         }`}
       >
+        {/* Lenval-style: links left · wordmark centred · actions right. Mobile: wordmark left, MENU right. */}
         <div className="grid-site h-14 items-center md:h-16">
-          <Link href="/" className="roll-trigger type-label col-span-2 justify-self-start md:col-span-3" aria-label={site.name + ' home'}>
-            {/* TODO(replace): real logo SVG — wordmark set in the label style until then */}
-            <TextRoll>{site.wordmark}</TextRoll>
-          </Link>
-
-          <nav aria-label="Main" className="hidden md:col-span-5 md:block lg:col-span-5">
+          <nav aria-label="Main" className="hidden md:col-span-5 md:block">
             <ul className="flex gap-u-32">
               {nav.map((item) => {
                 const active = pathname === item.href || pathname.startsWith(item.href + '/');
@@ -78,7 +74,16 @@ export function Header() {
             </ul>
           </nav>
 
-          <div className="col-span-2 flex items-center justify-end gap-u-24 md:col-span-4 lg:col-span-4">
+          <Link
+            href="/"
+            className="wordmark col-span-2 justify-self-start md:col-span-2 md:col-start-6 md:justify-self-center"
+            aria-label={site.name + ' home'}
+          >
+            {/* TODO(replace): real logo SVG — letter-spaced wordmark until then */}
+            {site.wordmark}
+          </Link>
+
+          <div className="col-span-2 flex items-center justify-end gap-u-24 md:col-span-5 md:col-start-8">
             <a href={site.phone.href} className="roll-trigger type-label hidden tabular-nums md:inline-flex" aria-label={'Call ' + site.phone.display}>
               <TextRoll>{site.phone.display}</TextRoll>
             </a>

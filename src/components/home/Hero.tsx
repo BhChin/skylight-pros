@@ -40,7 +40,7 @@ export function Hero({ posterImage = hero.posterImage, videoSrc = hero.videoSrc 
   }, [done]);
 
   return (
-    <section data-hero aria-labelledby="hero-title" className="relative flex min-h-[100svh] flex-col justify-end overflow-hidden bg-ink text-cream">
+    <section data-hero data-align="right" aria-labelledby="hero-title" className="relative flex min-h-[100svh] flex-col justify-end overflow-hidden bg-ink text-cream">
       <div ref={media} data-hero-media className="absolute inset-0 will-change-transform">
         {videoSrc ? (
           <video className="h-full w-full object-cover" autoPlay muted loop playsInline preload="metadata" poster={posterUrl} aria-hidden="true">
@@ -54,21 +54,22 @@ export function Hero({ posterImage = hero.posterImage, videoSrc = hero.videoSrc 
       <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-shade-60 via-[rgba(0,0,0,0.25)] to-transparent" />
       <div className="pointer-events-none absolute inset-x-0 top-0 h-40 bg-gradient-to-b from-[rgba(0,0,0,0.35)] to-transparent" />
 
-      <div className="grid-site relative gap-y-u-48 pb-u-96 pt-40 md:pb-u-64">
-        <div className="col-span-full md:col-span-8">
+      {/* Pass 2 composition: headline bottom-RIGHT (cols 7–12, ragged-left), small copy + CTAs bottom-LEFT */}
+      <div className="grid-site relative items-end gap-y-u-48 pb-u-96 pt-40 md:pb-u-64">
+        <div ref={fade} className="order-2 col-span-full flex flex-col items-start gap-u-24 md:order-1 md:col-span-4 md:col-start-1">
+          <p className="type-body max-w-[34ch] text-cream">{hero.subline}</p>
+          <div className="flex flex-wrap items-center gap-x-u-24 gap-y-u-16">
+            <Button href={cta.quote.href} label={cta.quote.label} tone="light" className="!h-10 !px-5" />
+            <Button href={site.phone.href} label={site.phone.display} variant="text" tone="light" ariaLabel={'Call ' + site.phone.display} />
+          </div>
+        </div>
+        <div className="order-1 col-span-full md:order-2 md:col-span-6 md:col-start-7 md:text-right">
           <p className="type-label">{hero.label}</p>
           <RevealText as="h1" id="hero-title" immediate className="type-display-xl mt-u-24">
             {hero.headline[0]}
             <br />
             {hero.headline[1]}
           </RevealText>
-        </div>
-        <div ref={fade} className="col-span-full flex flex-col items-start gap-u-32 md:col-span-4 md:col-start-9 md:self-end">
-          <p className="type-body-lg max-w-[40ch]">{hero.subline}</p>
-          <div className="flex flex-wrap items-center gap-x-u-32 gap-y-u-16">
-            <Button href={cta.quote.href} label={cta.quote.label} tone="light" />
-            <Button href={site.phone.href} label={site.phone.display} variant="text" tone="light" ariaLabel={'Call ' + site.phone.display} />
-          </div>
         </div>
       </div>
 

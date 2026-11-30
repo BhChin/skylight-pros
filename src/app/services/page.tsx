@@ -4,6 +4,7 @@ import { Picture } from '@/components/media/Picture';
 import { PreloadImage } from '@/components/media/PreloadImage';
 import { RevealImage } from '@/components/motion/RevealImage';
 import { RevealText } from '@/components/motion/RevealText';
+import { ShadowOverlay } from '@/components/motion/ShadowOverlay';
 import { PageHero } from '@/components/page/PageHero';
 import { Button } from '@/components/ui/Button';
 import { TextRoll } from '@/components/ui/TextRoll';
@@ -22,7 +23,7 @@ export default function ServicesPage() {
   return (
     <main id="main">
       <PreloadImage name={services[0].image} sizes="(min-width: 768px) 42vw, 100vw" />
-      <PageHero label={servicesPage.label} headline={servicesPage.headline} intro={servicesPage.intro} drift>
+      <PageHero label={servicesPage.label} headline={servicesPage.headline} intro={servicesPage.intro} align="left" overlay="olive">
         <div className="mt-u-32 flex flex-wrap items-center gap-x-u-32 gap-y-u-16">
           <Button href={cta.quote.href} label={cta.quote.label} tone="dark" />
           <Button href={site.phone.href} label={site.phone.display} variant="text" tone="dark" ariaLabel={'Call ' + site.phone.display} />
@@ -34,7 +35,7 @@ export default function ServicesPage() {
           {services.map((s, i) => {
             const flip = i % 2 === 1;
             return (
-              <li key={s.slug} id={s.slug} className="grid-site scroll-mt-24 gap-y-u-48 border-t border-ink-10 py-u-96 first:border-t-0 md:first:border-t">
+              <li key={s.slug} id={s.slug} data-align={flip ? 'left' : 'right'} className="grid-site scroll-mt-24 gap-y-u-48 border-t border-ink-10 py-u-96 first:border-t-0 md:first:border-t">
                 <div className={'col-span-full md:col-span-5 ' + (flip ? 'md:order-2 md:col-start-8' : '')}>
                   <RevealImage className="aspect-[4/5] w-full" clip={i !== 0}>
                     <Picture name={s.image} alt={s.alt} priority={i === 0} sizes="(min-width: 768px) 42vw, 100vw" className="block h-full w-full" imgClassName="h-full w-full object-cover" />
@@ -64,17 +65,17 @@ export default function ServicesPage() {
         </ol>
       </section>
 
-      <section aria-labelledby="repair-title" className="bg-ink py-section text-cream">
-        <div className="grid-site gap-y-u-48">
-          <div className="col-span-full md:col-span-6">
+      {/* Pass 2: repair band CENTRED (the block before it is text-left, the CTA after it is right-half) */}
+      <section data-align="center" aria-labelledby="repair-title" className="bg-ink-glow-c relative overflow-clip py-section text-cream">
+        <ShadowOverlay variant="skylight" tone="dark" opacity={0.07} />
+        <div className="grid-site relative">
+          <div className="col-span-full flex flex-col items-center text-center md:col-span-8 md:col-start-3">
             <p className="type-label">{servicesPage.repair.label}</p>
             <RevealText as="h2" id="repair-title" className="type-display-lg mt-u-24">
               {servicesPage.repair.headline}
             </RevealText>
             <p className="type-body-lg mt-u-48 max-w-[40ch] text-cream-70">{servicesPage.repair.text}</p>
-          </div>
-          <div className="col-span-full md:col-span-6 md:self-end md:justify-self-end">
-            <a href={site.phone.href} className="roll-trigger block font-display text-[clamp(44px,7vw,112px)] leading-none tracking-[-0.032em] tabular-nums" aria-label={'Call ' + site.phone.display}>
+            <a href={site.phone.href} className="roll-trigger mt-u-64 block font-display text-[clamp(44px,7vw,112px)] leading-none tracking-[-0.032em] tabular-nums" aria-label={'Call ' + site.phone.display}>
               <TextRoll>{site.phone.display}</TextRoll>
             </a>
           </div>

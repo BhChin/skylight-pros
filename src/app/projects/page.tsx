@@ -16,7 +16,7 @@ export default function ProjectsPage() {
   return (
     <main id="main">
       <PreloadImage name={projects[0].image} sizes="(min-width: 768px) 50vw, 100vw" />
-      <PageHero label={projectsPage.label} headline={projectsPage.headline} intro={projectsPage.intro} />
+      <PageHero label={projectsPage.label} headline={projectsPage.headline} intro={projectsPage.intro} align="right" overlay="skylight" />
       <ProjectsGrid />
       <ClosingCTA />
     </main>

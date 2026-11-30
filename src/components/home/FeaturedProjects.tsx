@@ -1,42 +1,46 @@
-import { ProjectCard } from '@/components/projects/ProjectCard';
-import { RevealText } from '@/components/motion/RevealText';
+import { Section } from '@/components/layout/Section';
+import { ProjectPanel } from '@/components/projects/ProjectPanel';
 import { Button } from '@/components/ui/Button';
 import { SectionLabel } from '@/components/ui/SectionLabel';
+import { SplitHeadline } from '@/components/ui/SplitHeadline';
 import { projects, projectsSection } from '@/content/projects';
 
-/** Dark. Magazine spread: one wide lead card, then two cards offset vertically. */
+/**
+ * Dark. Placement: SPLIT. "Rooms" (cols 1–4) / "Transformed" (col 7) / "by Light" (col 8, indented).
+ * Projects are full-bleed image panels with the title small on the image: bottom-left, then a
+ * two-up row with bottom-left and bottom-right.
+ */
 export function FeaturedProjects() {
   const [lead, second, third] = projects;
   return (
-    <section aria-labelledby="work-title" className="bg-ink py-section text-cream">
-      <div className="grid-site items-end gap-y-u-32">
-        <div className="col-span-full md:col-span-7">
-          <SectionLabel>{projectsSection.label}</SectionLabel>
-          <RevealText as="h2" id="work-title" className="type-display-lg mt-u-24">
-            {projectsSection.headline.map((l, i) => (
-              <span key={i}>
-                {l}
-                {i < projectsSection.headline.length - 1 && <br />}
-              </span>
-            ))}
-          </RevealText>
-        </div>
-        <div className="col-span-full md:col-span-3 md:col-start-10 md:justify-self-end">
+    <Section align="split" tone="ink" glow="tr" aria-labelledby="work-title" className="pt-section">
+      <div className="grid-site">
+        <SectionLabel className="col-span-full">{projectsSection.label}</SectionLabel>
+      </div>
+      <div className="px-gutter">
+        <SplitHeadline
+          id="work-title"
+          className="type-display-xl mt-u-24"
+          lines={[
+            { text: 'Rooms', colStart: 1 },
+            { text: 'Transformed', colStart: 7 },
+            { text: 'by Light', colStart: 8, indent: 1.2 },
+          ]}
+        />
+      </div>
+      <div className="grid-site mt-u-48">
+        <div className="col-span-full md:col-span-4 md:col-start-1">
           <Button href="/projects" label={projectsSection.allLabel} variant="text" tone="light" arrow />
         </div>
       </div>
 
-      <div className="grid-site mt-u-96 gap-y-u-96">
-        <div className="col-span-full">
-          <ProjectCard project={lead} aspect="aspect-[4/3] md:aspect-[16/8]" sizes="100vw" />
-        </div>
-        <div className="col-span-full md:col-span-6">
-          <ProjectCard project={second} sizes="(min-width: 768px) 50vw, 100vw" />
-        </div>
-        <div className="col-span-full md:col-span-5 md:col-start-8 md:mt-u-192">
-          <ProjectCard project={third} aspect="aspect-[3/4] md:aspect-[4/5]" sizes="(min-width: 768px) 42vw, 100vw" />
+      <div className="mt-u-96 flex flex-col gap-[2px]">
+        <ProjectPanel project={lead} titleAt="bottom-left" aspect="aspect-[4/5] md:aspect-[16/8]" sizes="100vw" />
+        <div className="grid grid-cols-1 gap-[2px] md:grid-cols-2">
+          <ProjectPanel project={second} titleAt="bottom-left" aspect="aspect-[4/5]" sizes="(min-width: 768px) 50vw, 100vw" />
+          <ProjectPanel project={third} titleAt="bottom-right" aspect="aspect-[4/5]" sizes="(min-width: 768px) 50vw, 100vw" />
         </div>
       </div>
-    </section>
+    </Section>
   );
 }

@@ -4,6 +4,7 @@
     "height": 3072,
     "widths": [
       640,
+      960,
       1280,
       1920,
       2560,
@@ -16,6 +17,7 @@
     "height": 2400,
     "widths": [
       640,
+      960,
       1280
     ],
     "blur": "data:image/webp;base64,UklGRlwAAABXRUJQVlA4IFAAAADwAwCdASoQABUAPu1mqk2ppaQiMAgBMB2JZwCdMoADQIc7V4IWV3JUAPaVmnips6/LWT5JZupk5hiU3+dIa1Q5gN5oFROqt9VCtw/xbeAAAA=="
@@ -25,6 +27,7 @@
     "height": 1792,
     "widths": [
       640,
+      960,
       1280,
       1920
     ],
@@ -35,6 +38,7 @@
     "height": 1792,
     "widths": [
       640,
+      960,
       1280,
       1920
     ],
@@ -45,6 +49,7 @@
     "height": 1792,
     "widths": [
       640,
+      960,
       1280,
       1920
     ],
@@ -55,6 +60,7 @@
     "height": 2400,
     "widths": [
       640,
+      960,
       1280
     ],
     "blur": "data:image/webp;base64,UklGRm4AAABXRUJQVlA4IGIAAADQAwCdASoQABUAPu1kqk4ppaQiMAgBMB2JYwC7ABnvyJa0+feedwAA/tcwJ7euOrAFhkqzfLG7A7m7P2NWuC7c7DUD/+Xyw9dQPJJ57MFuBD+D6eJu4rOeaJQ2UgKzGAAAAA=="
@@ -64,6 +70,7 @@
     "height": 2400,
     "widths": [
       640,
+      960,
       1280
     ],
     "blur": "data:image/webp;base64,UklGRmIAAABXRUJQVlA4IFYAAADwAwCdASoQABUAPu1oqk6ppiQiMAgBMB2JQBOgA3CXLvgF5RZ7zCAAAPgdYyBerlh5CmiHSI9iBHIBJeE2a/MXuIBLLikehnnbN3b+h3Mfyz4daYAAAA=="
@@ -73,6 +80,7 @@
     "height": 2400,
     "widths": [
       640,
+      960,
       1280
     ],
     "blur": "data:image/webp;base64,UklGRmoAAABXRUJQVlA4IF4AAACwBACdASoQABUAPu1kqk4ppaQiMAgBMB2JYwCdMoJYBtgAHE63l5HS0QYRX8EAAPv5J2FekjminRKZHZEzBubgqWm73LoDCBjfn1C2V3yKajAYARgk77MSEBqBgAAA"
@@ -82,6 +90,7 @@
     "height": 2400,
     "widths": [
       640,
+      960,
       1280
     ],
     "blur": "data:image/webp;base64,UklGRlwAAABXRUJQVlA4IFAAAADQAwCdASoQABUAPu1mqk4ppaOiMAgBMB2JYwCdACGmZS/Nzy+AxMAA3ULuF6q28Yev5OCwaggPR4Cyyc8aK2RpV7pH3YEz53spnPx1JgAAAA=="
@@ -91,10 +100,35 @@
     "height": 1536,
     "widths": [
       640,
+      960,
       1280,
       1920,
       2560
     ],
     "blur": "data:image/webp;base64,UklGRkQAAABXRUJQVlA4IDgAAACwAQCdASoQAAkAA4BaJQBOgBZM+hcAAP7QwptpXbwJoFh3OMOn1Tqqjex2n1SIOh/5C5jE8IAAAA=="
+  },
+  "shadow-olive": {
+    "width": 2752,
+    "height": 1536,
+    "widths": [
+      960,
+      1920
+    ],
+    "formats": [
+      "webp"
+    ],
+    "blur": "data:image/webp;base64,UklGRjQAAABXRUJQVlA4ICgAAADQAQCdASoQAAkAA4BaJaQAAsb+QqewAAD+9hPNakR7tAy8qZ74tcAA"
+  },
+  "shadow-skylight": {
+    "width": 2752,
+    "height": 1536,
+    "widths": [
+      960,
+      1920
+    ],
+    "formats": [
+      "webp"
+    ],
+    "blur": "data:image/webp;base64,UklGRkAAAABXRUJQVlA4IDQAAACQAQCdASoQAAkAA4BaJaQAAfaOoWAA/tb5xoRV9LlnCa/ARIqWVV6Gjs0QovvcfAY2/QAA"
   }
 }

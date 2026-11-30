@@ -22,3 +22,4 @@ playwright-report/
 .lighthouse/
 reference/raw/*.js
 .next-dev/
+public/images/overlays/*.png

@@ -10,6 +10,7 @@ import { RevealImage } from '@/components/motion/RevealImage';
 import { RevealText } from '@/components/motion/RevealText';
 import { PageHero } from '@/components/page/PageHero';
 import { SectionLabel } from '@/components/ui/SectionLabel';
+import { SplitHeadline } from '@/components/ui/SplitHeadline';
 import { aboutPage } from '@/content/about';
 import { testimonials } from '@/content/testimonials';
 import { pageMetadata } from '@/lib/seo';
@@ -28,9 +29,9 @@ export default function AboutPage() {
   return (
     <main id="main">
       <PreloadImage name={story.image} sizes="(min-width: 768px) 42vw, 100vw" />
-      <PageHero label={aboutPage.label} headline={aboutPage.headline} intro={aboutPage.intro} />
+      <PageHero label={aboutPage.label} headline={aboutPage.headline} intro={aboutPage.intro} align="center" overlay="olive" />
 
-      <section aria-labelledby="story-title" className="relative overflow-clip bg-cream pb-section text-ink">
+      <section data-align="right" aria-labelledby="story-title" className="relative overflow-clip bg-cream pb-section text-ink">
         <LightDrift from={{ x: '40%', y: '-10%' }} to={{ x: '-15%', y: '50%' }} />
         <div className="grid-site relative gap-y-u-64">
           <div className="col-span-full md:col-span-5">
@@ -58,15 +59,20 @@ export default function AboutPage() {
         </div>
       </section>
 
-      <section aria-labelledby="values-title" className="bg-ink py-section text-cream">
+      <TrustStrip />
+
+      <section data-align="split" aria-labelledby="values-title" className="bg-ink-glow relative overflow-clip py-section text-cream">
         <div className="grid-site gap-y-u-64">
-          <div className="col-span-full md:col-span-6">
+          <div className="col-span-full">
             <SectionLabel>{values.label}</SectionLabel>
-            <RevealText as="h2" id="values-title" className="type-display-lg mt-u-24">
-              {values.headline[0]}
-              <br />
-              {values.headline[1]}
-            </RevealText>
+            <SplitHeadline
+              id="values-title"
+              className="type-display-lg mt-u-24"
+              lines={[
+                { text: values.headline[0], colStart: 1 },
+                { text: values.headline[1], colStart: 6, indent: 0.8 },
+              ]}
+            />
           </div>
           <ol className="col-span-full grid gap-y-u-48 md:grid-cols-3 md:gap-x-grid">
             {values.items.map((v) => (
@@ -80,9 +86,6 @@ export default function AboutPage() {
         </div>
       </section>
 
-      <div className="bg-cream py-u-64">
-        <TrustStrip />
-      </div>
       <Testimonials items={featured} label="IN THEIR WORDS" />
       <ClosingCTA />
     </main>
