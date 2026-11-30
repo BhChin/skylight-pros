@@ -84,7 +84,7 @@ export function Testimonials({ items = testimonials, startAt = 0, label = testim
   return (
     <section
       data-align="center"
-      data-bg="ink"
+     
       aria-roledescription="carousel"
       aria-label="Client testimonials"
       className="bg-ink-glow-c relative overflow-clip pb-u-64 pt-section text-cream"

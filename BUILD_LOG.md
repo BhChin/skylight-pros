@@ -494,3 +494,9 @@ Spec: `polish-pass-4.md` (overrides pass 3's button guidance). Reviewed at 1440Ã
 - Accessibility, best practices and SEO are 100 on every page.
 - Services was already 89 before this pass (same LCP). Its LCP is the first service photo; in a real throttled Chrome the LCP entry lands at ~120ms, so the 3.5s is Lantern's slow-4G estimate. It is the one page under 90, and it is not a regression.
 - The QA script's `scripts/lighthouse.sh` now takes `OUTDIR`.
+
+### Follow-up: colour scrub removed (client feedback)
+- The client didn't like the cream â†” ink switching, so section backgrounds are static again: each section keeps its own solid cream or ink fill with a normal edge.
+- Removed `BgScrub.tsx`, the `bg-scrub` / tone-flip CSS, the `data-bg` attributes and the `.tone-fixed` hooks. Those existed only for the scrub.
+- Kept: the ink glow is still drawn by `.bg-ink-glow*` (now via a `--glow` variable), with the same look as before.
+- `scripts/qa-pass4.mjs` no longer has the scrub-contrast section.

@@ -120,7 +120,7 @@ export function Process() {
   const step = processSteps[active];
 
   return (
-    <section ref={root} data-align="right" data-bg="cream" aria-labelledby="process-title" className="relative bg-cream text-ink">
+    <section ref={root} data-align="right" aria-labelledby="process-title" className="relative bg-cream text-ink">
       {/* ---------------------------------------------------------------- pinned (desktop) */}
       <div data-pinned className="relative hidden h-[100svh] min-h-[640px] overflow-clip md:block md:motion-reduce:hidden">
         <div className="grid-site relative h-full pb-u-48 pt-28">
@@ -156,7 +156,7 @@ export function Process() {
                       aria-current={i === active ? 'step' : undefined}
                       aria-label={`Step ${s.n}: ${s.title}`}
                       className={
-                        'tone-fixed type-button flex h-9 min-w-[3rem] items-center justify-center border px-3 tabular-nums transition-colors duration-500 ' +
+                        'type-button flex h-9 min-w-[3rem] items-center justify-center border px-3 tabular-nums transition-colors duration-500 ' +
                         (i === active ? 'border-daylight bg-daylight text-ink' : 'border-ink-10 bg-cream/85 text-ink hover:border-ink-50')
                       }
                     >

@@ -7,7 +7,7 @@ export const metadata: Metadata = { ...pageMetadata({ title: 'Privacy Policy', d
 
 export default function Page() {
   return (
-    <main id="main" data-bg="cream" className="relative grid-site min-h-[70vh] bg-cream pb-section pt-40 text-ink">
+    <main id="main" className="relative grid-site min-h-[70vh] bg-cream pb-section pt-40 text-ink">
       <div data-hero className="col-span-full md:col-span-8 md:col-start-3">
         <SectionLabel>LEGAL</SectionLabel>
         <h1 data-reveal="lines" className="type-display-lg mt-u-24">Privacy Policy</h1>

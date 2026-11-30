@@ -31,7 +31,7 @@ export default function AboutPage() {
       <PreloadImage name={story.image} sizes="(min-width: 768px) 42vw, 100vw" />
       <PageHero label={aboutPage.label} headline={aboutPage.headline} intro={aboutPage.intro} align="center" overlay="olive" />
 
-      <section data-align="right" data-bg="cream" aria-labelledby="story-title" className="relative overflow-clip bg-cream pb-section text-ink">
+      <section data-align="right" aria-labelledby="story-title" className="relative overflow-clip bg-cream pb-section text-ink">
         <LightDrift from={{ x: '40%', y: '-10%' }} to={{ x: '-15%', y: '50%' }} />
         <div className="grid-site relative gap-y-u-64">
           <div className="col-span-full md:col-span-5">
@@ -61,7 +61,7 @@ export default function AboutPage() {
 
       <TrustStrip />
 
-      <section data-align="split" data-bg="ink" aria-labelledby="values-title" className="bg-ink-glow relative overflow-clip py-section text-cream">
+      <section data-align="split" aria-labelledby="values-title" className="bg-ink-glow relative overflow-clip py-section text-cream">
         <div className="grid-site gap-y-u-64">
           <div className="col-span-full">
             <SectionLabel>{values.label}</SectionLabel>

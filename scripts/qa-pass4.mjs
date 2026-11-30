@@ -2,8 +2,7 @@
 //  - gutters, nav metrics + glass state, button hover fill, no bold-700 outside labels
 //  - every [data-reveal] ends visible after a full scroll, on every page
 //  - route changes: the ink wipe covers, the new page uncovers at the top, no console errors
-//  - cream/ink colour scrub: worst text contrast while a boundary is mid-transition
-//  - reduced motion: no wipe, no cursor, no bg scrub; mobile 390: no overflow, trust marquee
+//  - reduced motion: no wipe, no cursor; mobile 390: no overflow, trust marquee
 import { chromium } from 'playwright';
 import fs from 'node:fs/promises';
 import sharp from 'sharp';
@@ -89,94 +88,13 @@ log('## Desktop 1440×900');
   await wait(page, 1200);
   await jpg(await page.screenshot({ clip: { x: 0, y: 0, width: 1440, height: 120 } }), `${OUT}/desktop-nav-glass.jpg`);
 
-  // full scroll: every reveal visible, then colour-scrub contrast mid-boundary
+  // full scroll: every reveal visible
   await page.evaluate(() => window.scrollTo(0, 0));
   await wait(page, 800);
   await scrollThrough(page);
   const hidden = await page.evaluate(() => [...document.querySelectorAll('[data-reveal]')].filter((e) => e.getClientRects().length && parseFloat(getComputedStyle(e).opacity) < 0.99).map((e) => e.className.slice(0, 40)));
   check(hidden.length === 0, `home: all reveals visible after scrolling (${hidden.length} hidden ${hidden.join(' | ')})`);
   check(errors.length === 0, `home: no console errors (${errors.join(' | ')})`);
-  await ctx.close();
-}
-
-// ------------------------------------------------------------------ colour scrub contrast
-log('## Cream/ink scrub, worst contrast mid-transition');
-{
-  const { ctx, page } = await open('/', 1440, 900);
-  await scrollThrough(page); // fire every reveal first
-  const marks = await page.evaluate(() => {
-    const secs = [...document.querySelectorAll('main [data-bg]')].filter((el) => !el.parentElement.closest('[data-bg]'));
-    const out = [];
-    for (let i = 1; i < secs.length; i++) if (secs[i].dataset.bg !== secs[i - 1].dataset.bg) out.push({ y: secs[i].getBoundingClientRect().top + scrollY, to: secs[i].dataset.bg, id: secs[i].getAttribute('aria-labelledby') || secs[i].getAttribute('aria-label') });
-    return out;
-  });
-  let worst = { r: 99 };
-  for (const mk of marks) {
-    for (const f of [0.6, 0.55, 0.52, 0.5, 0.47, 0.44]) {
-      await page.evaluate((y) => window.scrollTo(0, y), mk.y - 900 * f);
-      await wait(page, 450);
-      const res = await page.evaluate(() => {
-        const bg = getComputedStyle(document.documentElement).getPropertyValue('--page-bg').trim();
-        const rgb = (s) => s.match(/[\d.]+/g).slice(0, 3).map(Number);
-        const hex = (h) => (h.startsWith('#') ? [1, 3, 5].map((i) => parseInt(h.slice(i, i + 2), 16)) : rgb(h));
-        const texts = [];
-        for (const el of document.querySelectorAll('main [data-bg] :is(p,h1,h2,h3,li,a,span,blockquote,dd,dt)')) {
-          if (el.closest('[data-bg]').querySelector(':scope > [data-hero-media]')) continue;
-          if ([...el.childNodes].every((n) => n.nodeType !== 3 || !n.textContent.trim())) continue;
-          const r = el.getBoundingClientRect();
-          if (r.bottom < 0 || r.top > innerHeight || !r.width) continue;
-          const cs = getComputedStyle(el);
-          if (parseFloat(cs.opacity) < 0.5) continue;
-          // only text painted straight on the page colour (skip text over images / panels)
-          let n = el, skip = false;
-          while (n && !n.hasAttribute('data-bg')) {
-            const b = getComputedStyle(n).backgroundColor;
-            if (b !== 'rgba(0, 0, 0, 0)' || n.tagName === 'IMG' || n.querySelector?.(':scope > picture, :scope > img')) skip = true;
-            n = n.parentElement;
-          }
-          if (skip || el.closest('a picture, [data-cursor]')) continue;
-          texts.push({ c: rgb(cs.color), a: (cs.color.match(/[\d.]+/g)[3] ?? 1) * 1, t: el.textContent.trim().slice(0, 30), big: parseFloat(cs.fontSize) >= 24 });
-        }
-        return { bg: hex(bg), texts };
-      });
-      for (const t of res.texts) {
-        const c = t.c.map((v, i) => v * t.a + res.bg[i] * (1 - t.a));
-        const r = ratio(c, res.bg);
-        const need = t.big ? 3 : 4.5;
-        if (r / need < worst.r / (worst.need || 1)) worst = { r, need, t: t.t, at: `${mk.id} @${f}`, bg: res.bg.join(',') };
-      }
-    }
-  }
-  // dense sweep: page colour vs the flipped text colour every 2px through each boundary window
-  const sweep = await page.evaluate(async (marks) => {
-    const lum = (c) => c.map((v) => ((v /= 255) <= 0.03928 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4)).reduce((a, v, i) => a + v * [0.2126, 0.7152, 0.0722][i], 0);
-    const ratio = (a, b) => (Math.max(lum(a), lum(b)) + 0.05) / (Math.min(lum(a), lum(b)) + 0.05);
-    const rgbOf = (s) => (s.startsWith('#') ? [1, 3, 5].map((i) => parseInt(s.slice(i, i + 2), 16)) : s.match(/[\d.]+/g).slice(0, 3).map(Number));
-    const out = [];
-    for (const m of marks) {
-      let below45 = 0, below3 = 0, min = 99;
-      for (let y = m.y - innerHeight * 0.75; y < m.y - innerHeight * 0.45; y += 2) {
-        window.scrollTo(0, y);
-        await new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(r)));
-        const cs = getComputedStyle(document.documentElement);
-        const bg = rgbOf(cs.getPropertyValue('--page-bg').trim());
-        const fg = rgbOf(cs.getPropertyValue('--fg').trim());
-        const r = ratio(fg, bg);
-        min = Math.min(min, r);
-        if (r < 4.5) below45 += 2;
-        if (r < 3) below3 += 2;
-      }
-      out.push(`${m.id}: min ${min.toFixed(2)}:1, <4.5 for ${below45}px of scroll, <3 for ${below3}px`);
-    }
-    return out;
-  }, marks);
-  sweep.forEach((l) => log('      ' + l));
-  check(worst.r >= worst.need, `worst text on the scrubbed colour: ${worst.r.toFixed(2)}:1 (needs ${worst.need}) "${worst.t}" at ${worst.at}, bg ${worst.bg}`);
-  // mid-boundary screenshot (Featured projects entering)
-  const fp = marks.find((m) => m.to === 'ink');
-  await page.evaluate((y) => window.scrollTo(0, y), fp.y - 900 * 0.52);
-  await wait(page, 600);
-  await jpg(await page.screenshot(), `${OUT}/desktop-scrub-mid.jpg`);
   await ctx.close();
 }
 
@@ -249,11 +167,11 @@ log('## Reduced motion');
   const { ctx, page, errors } = await open('/', 1440, 900, { reducedMotion: 'reduce' });
   await page.click('.site-header nav a[href="/services"]');
   await wait(page, 200);
-  const r = await page.evaluate(() => ({ wipe: getComputedStyle(document.querySelector('.page-wipe')).visibility, scrub: document.documentElement.classList.contains('bg-scrub') }));
+  const r = await page.evaluate(() => ({ wipe: getComputedStyle(document.querySelector('.page-wipe')).visibility }));
   await page.waitForURL('**/services');
   await wait(page, 1500);
   const cur = await page.evaluate(() => getComputedStyle(document.querySelector('.view-cursor')).visibility);
-  check(r.wipe === 'hidden' && !r.scrub && cur === 'hidden', `no wipe (${r.wipe}), no colour scrub, no cursor (${cur})`);
+  check(r.wipe === 'hidden' && cur === 'hidden', `no wipe (${r.wipe}), no cursor (${cur})`);
   await scrollThrough(page);
   const hidden = await page.evaluate(() => [...document.querySelectorAll('[data-reveal]')].filter((e) => e.getClientRects().length && parseFloat(getComputedStyle(e).opacity) < 0.99).length);
   check(hidden === 0 && errors.length === 0, `reveals become fades and all end visible (${hidden} hidden), no errors`);

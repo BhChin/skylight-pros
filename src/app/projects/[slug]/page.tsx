@@ -59,7 +59,7 @@ export default function ProjectPage({ params }: Params) {
       </section>
 
       {/* spec + story */}
-      <section data-align="split" data-bg="cream" aria-label="Project details" className="relative bg-cream py-section text-ink">
+      <section data-align="split" aria-label="Project details" className="relative bg-cream py-section text-ink">
         <div className="grid-site gap-y-u-64">
           <dl data-reveal="stagger" className="col-span-full md:col-span-4">
             {[{ label: 'Location', value: p.location.charAt(0) + p.location.slice(1).toLowerCase() }, ...p.spec].map((row) => (
@@ -85,7 +85,7 @@ export default function ProjectPage({ params }: Params) {
       <Gallery images={p.gallery} label="GALLERY" />
 
       {/* next project */}
-      <section data-align="left" data-bg="cream" aria-label="Next project" className="relative bg-cream text-ink">
+      <section data-align="left" aria-label="Next project" className="relative bg-cream text-ink">
         <Link href={'/projects/' + next.slug} className="roll-trigger group grid-site items-end gap-y-u-32 py-u-128">
           <div className="col-span-full md:col-span-8">
             <p data-reveal="fade-up" className="type-label text-ink-60">Next project · {next.location}</p>

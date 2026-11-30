@@ -72,7 +72,7 @@ export function PageHero({ label, headline, intro, align = 'left', drift = false
   }
 
   return (
-    <section data-hero data-bg="cream" data-align={align} aria-labelledby="page-title" className="relative flex min-h-[60svh] flex-col justify-end overflow-clip bg-cream pb-u-96 pt-40 text-ink">
+    <section data-hero data-align={align} aria-labelledby="page-title" className="relative flex min-h-[60svh] flex-col justify-end overflow-clip bg-cream pb-u-96 pt-40 text-ink">
       {/* Pass 4: feathered bottom edge, so the shadow fades out instead of stopping at a hard line */}
       {overlay && <ShadowOverlay variant={overlay} opacity={0.38} className="[mask-image:linear-gradient(to_bottom,#000_55%,transparent)]" />}
       {drift && <LightDrift from={{ x: '-10%', y: '0%' }} to={{ x: '50%', y: '30%' }} />}

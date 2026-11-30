@@ -34,7 +34,7 @@ export function Gallery({ images, label = 'Gallery' }: { images: { image: string
   }, []);
 
   return (
-    <section data-align="center" data-bg="ink" aria-label={label} className="bg-ink-glow-c relative py-section text-cream">
+    <section data-align="center" aria-label={label} className="bg-ink-glow-c relative py-section text-cream">
       {/* Pass 2: centred header (the section before is split, the one after is left) */}
       <div data-reveal="fade-up" className="grid-site mb-u-48">
         <p className="type-label col-span-full text-center">{label}</p>

@@ -31,7 +31,7 @@ export default function ServicesPage() {
         </div>
       </PageHero>
 
-      <section aria-label="Our services" data-bg="cream" className="relative bg-cream pb-section text-ink">
+      <section aria-label="Our services" className="relative bg-cream pb-section text-ink">
         <ol>
           {services.map((s, i) => {
             const flip = i % 2 === 1;
@@ -69,7 +69,7 @@ export default function ServicesPage() {
       </section>
 
       {/* Pass 2: repair band CENTRED (the block before it is text-left, the CTA after it is right-half) */}
-      <section data-align="center" data-bg="ink" aria-labelledby="repair-title" className="bg-ink-glow-c relative overflow-clip py-section text-cream">
+      <section data-align="center" aria-labelledby="repair-title" className="bg-ink-glow-c relative overflow-clip py-section text-cream">
         <ShadowOverlay variant="skylight" tone="dark" opacity={0.07} />
         <div className="grid-site relative">
           <div className="col-span-full flex flex-col items-center text-center md:col-span-8 md:col-start-3">

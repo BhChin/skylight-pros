@@ -34,7 +34,7 @@ export function ProjectPanel({ project, titleAt = 'bottom-left', aspect = 'aspec
           </Parallax>
         </RevealImage>
         <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[rgba(0,0,0,0.62)] via-[rgba(0,0,0,0.12)] to-transparent" />
-        <div data-reveal="fade-up" className={'tone-fixed absolute bottom-0 flex max-w-[90%] flex-col gap-2 p-u-16 text-cream md:p-u-24 ' + (right ? 'right-0 items-end text-right' : 'left-0 items-start')}>
+        <div data-reveal="fade-up" className={'absolute bottom-0 flex max-w-[90%] flex-col gap-2 p-u-16 text-cream md:p-u-24 ' + (right ? 'right-0 items-end text-right' : 'left-0 items-start')}>
           <p className="type-label">{project.location}</p>
           <h3 className="type-display-md">{project.name}</h3>
           <span className="link-line type-button mt-1">{projectsSection.cardLink}</span>
