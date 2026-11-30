@@ -39,7 +39,7 @@ export function ProjectsGrid() {
       ease: 'luxInOut',
       absolute: true,
       scale: false,
-      onEnter: (els) => gsap.fromTo(els, { autoAlpha: 0, y: 40 }, { autoAlpha: 1, y: 0, duration: 0.8, delay: 0.3, ease: 'lux' }),
+      onEnter: (els) => gsap.fromTo(els, { autoAlpha: 0, y: 40 }, { autoAlpha: 1, y: 0, duration: 1.1, delay: 0.3, ease: 'power4.out' }),
       onLeave: (els) => gsap.to(els, { autoAlpha: 0, duration: 0.3, ease: 'none' }),
       onComplete: () => ScrollTrigger.refresh(),
     });
@@ -51,9 +51,9 @@ export function ProjectsGrid() {
   const visible = projects.filter((p) => filter === 'all' || p.type === filter);
 
   return (
-    <section data-align="split" aria-label="Projects" className="bg-cream pb-section text-ink">
+    <section data-align="split" data-bg="cream" aria-label="Projects" className="relative bg-cream pb-section text-ink">
       <div className="grid-site">
-        <div className="col-span-full flex flex-wrap items-center gap-x-u-32 gap-y-u-16 border-y border-ink-10 py-u-16" role="group" aria-label="Filter projects">
+        <div data-reveal="fade-up" className="col-span-full flex flex-wrap items-center gap-x-u-32 gap-y-u-16 border-y border-ink-10 py-u-16" role="group" aria-label="Filter projects">
           <span className="type-label-muted text-ink-60">Filter</span>
           {projectsPage.filters.map((f) => {
             const count = f.id === 'all' ? projects.length : projects.filter((p) => p.type === f.id).length;
@@ -63,7 +63,7 @@ export function ProjectsGrid() {
                 type="button"
                 aria-pressed={filter === f.id}
                 onClick={() => choose(f.id)}
-                className={'type-label relative py-2 transition-colors duration-300 ' + (filter === f.id ? 'text-ink after:absolute after:-bottom-1.5 after:left-0 after:h-px after:w-full after:bg-ink' : 'text-ink-60 hover:text-ink')}
+                className={'type-button relative py-2 transition-colors duration-300 ' + (filter === f.id ? 'text-ink after:absolute after:-bottom-1.5 after:left-0 after:h-px after:w-full after:bg-ink' : 'text-ink-60 hover:text-ink')}
               >
                 {f.label} <span className="tabular-nums">({count})</span>
               </button>

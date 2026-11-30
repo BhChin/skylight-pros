@@ -20,7 +20,7 @@ export default function ContactPage() {
   return (
     <main id="main">
       <JsonLd data={localBusinessJsonLd()} />
-      <section data-hero data-align="split" aria-labelledby="page-title" className="relative overflow-clip bg-cream pb-section pt-40 text-ink">
+      <section data-hero data-bg="cream" data-align="split" aria-labelledby="page-title" className="relative overflow-clip bg-cream pb-section pt-40 text-ink">
         <LightDrift from={{ x: '-15%', y: '5%' }} to={{ x: '20%', y: '45%' }} opacity={0.1} />
         <div className="grid-site relative gap-y-u-96">
           {/* left: details */}
@@ -31,9 +31,9 @@ export default function ContactPage() {
               <br />
               {contactPage.headline[1]}
             </RevealText>
-            <p className="type-body-lg mt-u-48 max-w-[40ch]">{contactPage.intro}</p>
+            <p data-reveal="fade-up" data-reveal-delay="0.3" className="type-body-lg mt-u-48 max-w-[40ch]">{contactPage.intro}</p>
 
-            <dl className="mt-u-64 grid grid-cols-1 gap-x-grid border-b border-ink-10 sm:grid-cols-2">
+            <dl data-reveal="stagger" data-reveal-delay="0.4" className="mt-u-64 grid grid-cols-1 gap-x-grid border-b border-ink-10 sm:grid-cols-2">
               <div className="border-t border-ink-10 py-u-16 sm:col-span-2">
                 <dt className="type-label-muted text-ink-60">{labels.phone}</dt>
                 <dd className="mt-2">
@@ -71,7 +71,7 @@ export default function ContactPage() {
           </div>
 
           {/* right: form */}
-          <div className="col-span-full md:col-span-6 md:col-start-7 md:pt-u-128">
+          <div data-reveal="fade-up" data-reveal-delay="0.5" className="col-span-full md:col-span-6 md:col-start-7 md:pt-u-128">
             <QuoteForm />
           </div>
         </div>

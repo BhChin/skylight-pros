@@ -31,8 +31,8 @@ export function PageHero({ label, headline, intro, align = 'left', drift = false
         <RevealText as="h1" id="page-title" immediate className="type-display-xl mt-u-24">
           {lines}
         </RevealText>
-        {intro && <p className="type-body-lg mt-u-48 max-w-[44ch]">{intro}</p>}
-        {children && <div className="flex flex-col items-center">{children}</div>}
+        {intro && <p data-reveal="fade-up" data-reveal-delay="0.3" className="type-body-lg mt-u-48 max-w-[44ch]">{intro}</p>}
+        {children && <div data-reveal="fade-up" data-reveal-delay="0.4" className="flex flex-col items-center">{children}</div>}
       </div>
     );
   } else if (align === 'right') {
@@ -40,8 +40,8 @@ export function PageHero({ label, headline, intro, align = 'left', drift = false
       <>
         {(intro || children) && (
           <div className="order-2 col-span-full md:order-1 md:col-span-4 md:col-start-1">
-            {intro && <p className="type-body-lg max-w-[40ch]">{intro}</p>}
-            {children}
+            {intro && <p data-reveal="fade-up" data-reveal-delay="0.3" className="type-body-lg max-w-[40ch]">{intro}</p>}
+            {children && <div data-reveal="fade-up" data-reveal-delay="0.4">{children}</div>}
           </div>
         )}
         <div className="order-1 col-span-full md:order-2 md:col-span-7 md:col-start-6 md:text-right">
@@ -63,8 +63,8 @@ export function PageHero({ label, headline, intro, align = 'left', drift = false
         </div>
         {(intro || children) && (
           <div className="col-span-full md:col-span-4 md:col-start-9">
-            {intro && <p className="type-body-lg max-w-[40ch]">{intro}</p>}
-            {children}
+            {intro && <p data-reveal="fade-up" data-reveal-delay="0.3" className="type-body-lg max-w-[40ch]">{intro}</p>}
+            {children && <div data-reveal="fade-up" data-reveal-delay="0.4">{children}</div>}
           </div>
         )}
       </>
@@ -72,8 +72,9 @@ export function PageHero({ label, headline, intro, align = 'left', drift = false
   }
 
   return (
-    <section data-hero data-align={align} aria-labelledby="page-title" className="relative flex min-h-[60svh] flex-col justify-end overflow-clip bg-cream pb-u-96 pt-40 text-ink">
-      {overlay && <ShadowOverlay variant={overlay} opacity={0.38} />}
+    <section data-hero data-bg="cream" data-align={align} aria-labelledby="page-title" className="relative flex min-h-[60svh] flex-col justify-end overflow-clip bg-cream pb-u-96 pt-40 text-ink">
+      {/* Pass 4: feathered bottom edge, so the shadow fades out instead of stopping at a hard line */}
+      {overlay && <ShadowOverlay variant={overlay} opacity={0.38} className="[mask-image:linear-gradient(to_bottom,#000_55%,transparent)]" />}
       {drift && <LightDrift from={{ x: '-10%', y: '0%' }} to={{ x: '50%', y: '30%' }} />}
       <div className="grid-site relative items-end gap-y-u-48">{layout}</div>
     </section>

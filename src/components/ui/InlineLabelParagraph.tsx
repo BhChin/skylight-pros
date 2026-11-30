@@ -43,7 +43,7 @@ export function InlineLabelParagraph({ label, children, as = 'p', id, indent = 4
             yPercent: motion.line.from,
             duration: motion.line.duration,
             stagger: motion.line.stagger,
-            ease: 'lux',
+            ease: motion.reveal,
             scrollTrigger: { trigger: el, start: motion.trigger.start, once: true },
           });
         },

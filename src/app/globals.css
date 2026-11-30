@@ -294,7 +294,7 @@
   }
 
   .skip-link {
-    @apply type-label fixed left-gutter top-3 z-[200] -translate-y-[calc(100%+24px)] bg-daylight px-4 py-3 text-ink transition-transform focus:translate-y-0;
+    @apply type-button fixed left-gutter top-3 z-[200] -translate-y-[calc(100%+24px)] bg-daylight px-4 py-3 text-ink transition-transform focus:translate-y-0;
   }
 }
 
@@ -403,16 +403,106 @@
 
 /* Design Pass 2 — dark sections get a faint lighter glow toward one corner instead of flat ink */
 .bg-ink-glow {
-  background-color: #211a19;
-  background-image: radial-gradient(120% 90% at 88% 8%, #2a2120 0%, rgba(42, 33, 32, 0) 62%);
+  --glow: radial-gradient(120% 90% at 88% 8%, #2a2120 0%, rgba(42, 33, 32, 0) 62%);
 }
 .bg-ink-glow-bl {
-  background-color: #211a19;
-  background-image: radial-gradient(120% 90% at 10% 95%, #2a2120 0%, rgba(42, 33, 32, 0) 62%);
+  --glow: radial-gradient(120% 90% at 10% 95%, #2a2120 0%, rgba(42, 33, 32, 0) 62%);
 }
 .bg-ink-glow-c {
+  --glow: radial-gradient(80% 70% at 50% 40%, #2a2120 0%, rgba(42, 33, 32, 0) 70%);
+}
+.bg-ink-glow,
+.bg-ink-glow-bl,
+.bg-ink-glow-c {
   background-color: #211a19;
-  background-image: radial-gradient(80% 70% at 50% 40%, #2a2120 0%, rgba(42, 33, 32, 0) 70%);
+  background-image: var(--glow);
+}
+
+/* Pass 4 — section-to-section colour (components/motion/BgScrub). Server HTML keeps solid section
+   fills; once scripts measure, every [data-bg] section paints the one scrubbed page colour. The
+   ink glow moves to a pseudo-element that fades in with the ink. */
+.bg-scrub body {
+  background-color: var(--page-bg);
+}
+.bg-scrub [data-bg] {
+  background-color: var(--page-bg) !important;
+  background-image: none !important;
+  isolation: isolate;
+}
+.bg-scrub [data-bg]::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background-image: var(--glow, none);
+  opacity: var(--page-ink, 1);
+  /* feather both ends so the glow never draws a seam where sections meet */
+  -webkit-mask-image: linear-gradient(to bottom, transparent, #000 min(40vh, 35%), #000 calc(100% - min(40vh, 35%)), transparent);
+  mask-image: linear-gradient(to bottom, transparent, #000 min(40vh, 35%), #000 calc(100% - min(40vh, 35%)), transparent);
+}
+
+/* Pass 4 — tone flip. While the scrub runs, text colours inside themed sections follow the page
+   tone instead of their section's: ink on the cream half of the scrub, cream on the ink half. */
+html[data-tone='cream'] {
+  --fg: #211a19;
+  --fg-muted: rgba(33, 26, 25, 0.68);
+  --fg-inv: #f9f4ee;
+  --rule: rgba(33, 26, 25, 0.1);
+  --line: rgba(33, 26, 25, 0.35);
+  --accent: #211a19;
+}
+html[data-tone='ink'] {
+  --fg: #f9f4ee;
+  --fg-muted: rgba(249, 244, 238, 0.7);
+  --fg-inv: #211a19;
+  --rule: rgba(249, 244, 238, 0.3);
+  --line: rgba(249, 244, 238, 0.45);
+  --accent: #e8c9a0;
+}
+.bg-scrub [data-bg] {
+  color: var(--fg);
+}
+.bg-scrub [data-bg] :is(.text-ink, .text-cream):not(.tone-fixed, .tone-fixed *) {
+  color: var(--fg);
+}
+.bg-scrub [data-bg] :is(.text-ink-60, .text-cream-70, .text-ink-50):not(.tone-fixed, .tone-fixed *) {
+  color: var(--fg-muted);
+}
+.bg-scrub [data-bg] .text-daylight:not(.tone-fixed, .tone-fixed *) {
+  color: var(--accent);
+}
+.bg-scrub [data-bg] :is(.border-ink-10, .border-cream-30):not(.tone-fixed, .tone-fixed *) {
+  border-color: var(--rule);
+}
+.bg-scrub [data-bg] .bg-ink:not(.tone-fixed, .tone-fixed *) {
+  background-color: var(--fg);
+}
+.bg-scrub [data-bg] :is(.bg-ink-60, .bg-cream-70):not(.tone-fixed, .tone-fixed *) {
+  background-color: var(--fg-muted);
+}
+.bg-scrub [data-bg] .btn:not(.tone-fixed, .tone-fixed *) {
+  --btn-fg: var(--fg);
+  --btn-fill: var(--fg);
+  --btn-fg-hover: var(--fg-inv);
+  --btn-line: var(--line);
+}
+
+/* Pass 4 — reveal targets stay hidden until useReveals wires them; if scripts never run they
+   fade in after 3s instead of staying invisible */
+.js [data-reveal]:not([data-reveal-on]) {
+  opacity: 0;
+  animation: reveal-fallback 0.6s 3s forwards;
+}
+@keyframes reveal-fallback {
+  to {
+    opacity: 1;
+  }
+}
+
+/* Pass 4 — route-change wipe panel (components/motion/PageTransition) */
+.page-wipe {
+  visibility: hidden; /* GSAP owns its transform (yPercent) */
 }
 
 /* SplitHeadline indents: half on mobile, full from md */
@@ -428,5 +518,20 @@
 @keyframes overlayIn {
   to {
     opacity: 1;
+  }
+}
+
+/* Pass 4 — mobile trust marquee: two identical runs, the track moves one run's width */
+.marquee {
+  animation: marquee 38s linear infinite;
+}
+@keyframes marquee {
+  to {
+    transform: translateX(-50%);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .marquee {
+    animation: none;
   }
 }

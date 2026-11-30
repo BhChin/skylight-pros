@@ -61,8 +61,8 @@ export function SunSection() {
             textAlign="center"
             lines={sunSection.headline.map((text) => ({ text, colStart: 1 }))}
           />
-          <p className="type-body-lg mt-u-48 max-w-[40ch]">{sunSection.text}</p>
-          <div className="mt-u-32">
+          <p data-reveal="fade-up" className="type-body-lg mt-u-48 max-w-[40ch]">{sunSection.text}</p>
+          <div data-reveal="fade-up" className="mt-u-32">
             <Button href={sunSection.link.href} label={sunSection.link.label} variant="text" tone="dark" arrow />
           </div>
         </div>

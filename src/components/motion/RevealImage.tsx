@@ -18,7 +18,7 @@ export function RevealImage({ children, className = '', delay = 0, clip = true }
     const ctx = gsap.context(() => {
       const tl = gsap.timeline({ delay, scrollTrigger: { trigger: el, start: motion.trigger.start, once: true } });
       if (clip) tl.fromTo(el, { clipPath: 'inset(100% 0% 0% 0%)' }, { clipPath: 'inset(0% 0% 0% 0%)', duration: motion.image.duration, ease: 'luxInOut' });
-      if (inner) tl.fromTo(inner, { scale: motion.image.scaleFrom }, { scale: 1, duration: motion.image.duration + 0.4, ease: 'lux' }, 0);
+      if (inner) tl.fromTo(inner, { scale: motion.image.scaleFrom }, { scale: 1, duration: motion.image.duration + 0.4, ease: motion.reveal }, 0);
     }, el);
     return () => ctx.revert();
   }, [delay, clip]);

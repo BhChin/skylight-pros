@@ -50,7 +50,7 @@ export default function ProjectPage({ params }: Params) {
         <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-shade-60 via-[rgba(0,0,0,0.2)] to-[rgba(0,0,0,0.3)]" />
         <div className="grid-site relative pb-u-96 pt-40">
           <div className="col-span-full md:col-span-9">
-            <p className="type-label">{p.location}</p>
+            <p data-reveal="fade-up" data-reveal-delay="0.5" className="type-label">{p.location}</p>
             <RevealText as="h1" id="project-title" immediate className="type-display-xl mt-u-24">
               {p.name}
             </RevealText>
@@ -59,9 +59,9 @@ export default function ProjectPage({ params }: Params) {
       </section>
 
       {/* spec + story */}
-      <section data-align="split" aria-label="Project details" className="bg-cream py-section text-ink">
+      <section data-align="split" data-bg="cream" aria-label="Project details" className="relative bg-cream py-section text-ink">
         <div className="grid-site gap-y-u-64">
-          <dl className="col-span-full md:col-span-4">
+          <dl data-reveal="stagger" className="col-span-full md:col-span-4">
             {[{ label: 'Location', value: p.location.charAt(0) + p.location.slice(1).toLowerCase() }, ...p.spec].map((row) => (
               <div key={row.label} className="grid grid-cols-2 gap-x-grid border-t border-ink-10 py-3 last:border-b">
                 <dt className="type-label-muted text-ink-60">{row.label}</dt>
@@ -73,8 +73,8 @@ export default function ProjectPage({ params }: Params) {
             <RevealText as="p" className="type-display-md">
               {p.summary}
             </RevealText>
-            <p className="type-body-lg mt-u-48 max-w-[52ch]">{p.story}</p>
-            <div className="mt-u-48 flex flex-wrap items-center gap-x-u-32 gap-y-u-16">
+            <p data-reveal="fade-up" className="type-body-lg mt-u-48 max-w-[52ch]">{p.story}</p>
+            <div data-reveal="stagger" className="mt-u-48 flex flex-wrap items-center gap-x-u-32 gap-y-u-16">
               <Button href={cta.quote.href} label="Plan a project like this" tone="dark" arrow />
               <Button href={site.phone.href} label={'Call ' + site.phone.display} variant="text" tone="dark" />
             </div>
@@ -85,16 +85,16 @@ export default function ProjectPage({ params }: Params) {
       <Gallery images={p.gallery} label="GALLERY" />
 
       {/* next project */}
-      <section data-align="left" aria-label="Next project" className="bg-cream text-ink">
+      <section data-align="left" data-bg="cream" aria-label="Next project" className="relative bg-cream text-ink">
         <Link href={'/projects/' + next.slug} className="roll-trigger group grid-site items-end gap-y-u-32 py-u-128">
           <div className="col-span-full md:col-span-8">
-            <p className="type-label text-ink-60">Next project · {next.location}</p>
-            <p className="type-display-xl mt-u-24">
+            <p data-reveal="fade-up" className="type-label text-ink-60">Next project · {next.location}</p>
+            <p data-reveal="fade-up" className="type-display-xl mt-u-24">
               <TextRoll>{next.name}</TextRoll>
             </p>
           </div>
           <div className="col-span-full md:col-span-3 md:col-start-10">
-            <div className="aspect-[4/3] w-full overflow-hidden">
+            <div data-reveal="image" data-cursor="view" className="aspect-[4/3] w-full overflow-hidden">
               <Picture name={next.image} alt="" sizes="(min-width: 768px) 25vw, 100vw" className="block h-full w-full" imgClassName="h-full w-full object-cover transition-transform duration-[1.2s] ease-lux group-hover:scale-105" />
             </div>
           </div>

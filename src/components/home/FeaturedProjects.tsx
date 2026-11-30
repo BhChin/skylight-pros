@@ -29,7 +29,7 @@ export function FeaturedProjects() {
         />
       </div>
       <div className="grid-site mt-u-48">
-        <div className="col-span-full md:col-span-4 md:col-start-1">
+        <div data-reveal="fade-up" className="col-span-full md:col-span-4 md:col-start-1">
           <Button href="/projects" label={projectsSection.allLabel} variant="text" tone="light" arrow />
         </div>
       </div>

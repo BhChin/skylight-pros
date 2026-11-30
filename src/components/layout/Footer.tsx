@@ -1,14 +1,38 @@
+'use client';
 import Link from 'next/link';
+import { useRef } from 'react';
 import { TextRoll } from '@/components/ui/TextRoll';
 import { footer, nav, site, trust } from '@/content/site';
+import { gsap, prefersReducedMotion } from '@/lib/gsap';
+import { useIsoLayoutEffect } from '@/lib/useIsoLayoutEffect';
+import { useReveals } from '@/lib/useReveals';
 
+/**
+ * Pass 4: a fixed "curtain" footer was tried on paper and rejected (it is taller than a phone
+ * screen, and the scrubbed page colour would show it through cream sections), so instead the
+ * content staggers in (global reveal system) and drifts up into place with a scrubbed parallax.
+ */
 export function Footer() {
   const year = new Date().getFullYear();
+  const root = useRef<HTMLElement>(null);
+  const inner = useRef<HTMLDivElement>(null);
+  useReveals(root);
+  useIsoLayoutEffect(() => {
+    const el = root.current;
+    if (!el || prefersReducedMotion()) return;
+    const ctx = gsap.context(() => {
+      gsap.fromTo(inner.current, { yPercent: -10 }, { yPercent: 0, ease: 'none', scrollTrigger: { trigger: el, start: 'top bottom', end: 'bottom bottom', scrub: true } });
+    }, el);
+    return () => ctx.revert();
+  }, []);
   return (
-    <footer className="bg-ink-glow-bl pb-24 text-cream md:pb-u-32" aria-label="Site footer">
+    <footer ref={root} className="bg-ink-glow-bl relative overflow-clip pb-24 text-cream md:pb-u-32" aria-label="Site footer">
+      <div ref={inner}>
       <div className="grid-site pt-u-128">
-        <p className="type-label-muted col-span-full text-cream-70">{footer.lead}</p>
+        <p data-reveal="fade-up" className="type-label-muted col-span-full text-cream-70">{footer.lead}</p>
         <a
+          data-reveal="fade-up"
+          data-reveal-delay="0.1"
           href={site.phone.href}
           className="roll-trigger col-span-full mt-u-24 justify-self-start font-display text-[clamp(44px,8.4vw,128px)] leading-none tracking-[-0.032em] tabular-nums hover:text-daylight"
           aria-label={'Call ' + site.phone.display}
@@ -17,7 +41,7 @@ export function Footer() {
         </a>
       </div>
 
-      <div className="grid-site mt-u-96 gap-y-u-48 border-t border-cream-30 pt-u-32">
+      <div data-reveal="stagger" className="grid-site mt-u-96 gap-y-u-48 border-t border-cream-30 pt-u-32">
         <nav aria-label="Footer" className="col-span-2 md:col-span-3">
           <p className="type-label-muted text-cream-70">Explore</p>
           <ul className="mt-u-16 space-y-1">
@@ -58,7 +82,7 @@ export function Footer() {
           {/* TODO(replace): text badges until real VELUX / BBB logo files exist */}
           <ul className="mt-u-16 flex flex-wrap gap-2">
             {trust.footerBadges.map((b) => (
-              <li key={b} className="type-label border border-cream-30 px-2.5 py-1.5">
+              <li key={b} className="type-label-muted border border-cream-30 px-2.5 py-1.5">
                 {b}
               </li>
             ))}
@@ -66,7 +90,7 @@ export function Footer() {
         </div>
       </div>
 
-      <div className="grid-site mt-u-96 items-end">
+      <div data-reveal="fade-up" className="grid-site mt-u-96 items-end">
         <p className="type-label-muted col-span-2 text-cream-70 md:col-span-6">
           © {year} {site.name}. All rights reserved.
         </p>
@@ -79,6 +103,7 @@ export function Footer() {
             </li>
           ))}
         </ul>
+      </div>
       </div>
     </footer>
   );

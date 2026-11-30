@@ -96,7 +96,7 @@ export function Process() {
           linesClass: 'rt-line',
           aria: 'none',
           onSplit(self) {
-            return gsap.from(self.lines, { yPercent: 110, duration: 1, stagger: 0.08, delay: k * 0.08, ease: 'lux' });
+            return gsap.from(self.lines, { yPercent: 110, duration: 1, stagger: 0.08, delay: k * 0.08, ease: 'power4.out' });
           },
         });
       });
@@ -120,7 +120,7 @@ export function Process() {
   const step = processSteps[active];
 
   return (
-    <section ref={root} data-align="right" aria-labelledby="process-title" className="relative bg-cream text-ink">
+    <section ref={root} data-align="right" data-bg="cream" aria-labelledby="process-title" className="relative bg-cream text-ink">
       {/* ---------------------------------------------------------------- pinned (desktop) */}
       <div data-pinned className="relative hidden h-[100svh] min-h-[640px] overflow-clip md:block md:motion-reduce:hidden">
         <div className="grid-site relative h-full pb-u-48 pt-28">
@@ -147,7 +147,7 @@ export function Process() {
             </div>
 
             <div>
-              <ol className="flex gap-2" aria-label="Process steps">
+              <ol data-reveal="stagger" className="flex gap-2" aria-label="Process steps">
                 {processSteps.map((s, i) => (
                   <li key={s.n}>
                     <button
@@ -156,7 +156,7 @@ export function Process() {
                       aria-current={i === active ? 'step' : undefined}
                       aria-label={`Step ${s.n}: ${s.title}`}
                       className={
-                        'type-button flex h-9 min-w-[3rem] items-center justify-center border px-3 tabular-nums transition-colors duration-500 ' +
+                        'tone-fixed type-button flex h-9 min-w-[3rem] items-center justify-center border px-3 tabular-nums transition-colors duration-500 ' +
                         (i === active ? 'border-daylight bg-daylight text-ink' : 'border-ink-10 bg-cream/85 text-ink hover:border-ink-50')
                       }
                     >
@@ -191,7 +191,7 @@ export function Process() {
                   </li>
                 ))}
               </ol>
-              <div className="mt-u-32">
+              <div data-reveal="fade-up" className="mt-u-32">
                 <Button href={processSection.linkHref} label={processSection.linkLabel} variant="text" tone="dark" arrow />
               </div>
             </div>
@@ -204,7 +204,7 @@ export function Process() {
         <div className="grid-site relative">
           <div className="col-span-full md:col-span-8 md:col-start-5 md:text-right">
             <SectionLabel>{processSection.label}</SectionLabel>
-            <h2 className="type-display-lg mt-u-24">
+            <h2 data-reveal="lines" className="type-display-lg mt-u-24">
               {processSection.headline[0]}
               <br />
               {processSection.headline[1]}
@@ -217,7 +217,7 @@ export function Process() {
               <RevealImage className="aspect-[3/4] w-full">
                 <Picture name={s.image} alt={s.alt} sizes="(min-width: 768px) 20vw, 40vw" className="block h-full w-full" imgClassName="h-full w-full object-cover" />
               </RevealImage>
-              <div>
+              <div data-reveal="stagger">
                 <p className="font-display text-[56px] leading-[0.8] tracking-[-0.032em] tabular-nums">{s.n}</p>
                 <h3 className="type-display-md mt-u-16">{s.title}</h3>
                 <p className="type-body mt-u-16">{s.text}</p>
@@ -226,7 +226,7 @@ export function Process() {
           ))}
         </ol>
         <div className="grid-site relative mt-u-64">
-          <div className="col-span-full">
+          <div data-reveal="fade-up" className="col-span-full">
             <Button href={processSection.linkHref} label={processSection.linkLabel} variant="text" tone="dark" arrow />
           </div>
         </div>

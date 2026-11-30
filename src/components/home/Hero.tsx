@@ -6,6 +6,8 @@ import { Button } from '@/components/ui/Button';
 import { hero } from '@/content/home';
 import { cta, site } from '@/content/site';
 import { gsap, prefersReducedMotion } from '@/lib/gsap';
+import { motion } from '@/lib/motion';
+import { whenPageReady } from '@/lib/pageReady';
 import { useIsoLayoutEffect } from '@/lib/useIsoLayoutEffect';
 
 type HeroProps = {
@@ -21,6 +23,7 @@ export function Hero({ posterImage = hero.posterImage, videoSrc = hero.videoSrc 
   const shade = useRef<HTMLDivElement>(null);
   const content = useRef<HTMLDivElement>(null);
   const fade = useRef<HTMLDivElement>(null);
+  const label = useRef<HTMLParagraphElement>(null);
   // the video is mounted after hydration (never in the server HTML), so the priority still image is
   // always the first paint and the LCP element; skipped for reduced motion and Save-Data
   const [playVideo, setPlayVideo] = useState(false);
@@ -30,13 +33,27 @@ export function Hero({ posterImage = hero.posterImage, videoSrc = hero.videoSrc 
     setPlayVideo(!!videoSrc && !prefersReducedMotion() && !conn?.saveData);
   }, [videoSrc]);
 
+  // Pass 4 entrance: the media settles (1.08 → 1 over 2.5s) while the headline does a masked,
+  // blur → sharp line reveal (RevealText blur); then label, paragraph and CTAs fade up in sequence.
+  // Held until a route-change wipe has uncovered the page.
   useIsoLayoutEffect(() => {
+    let cancel = () => {};
     const ctx = gsap.context(() => {
       if (prefersReducedMotion()) return;
-      gsap.fromTo(media.current, { scale: 1.08 }, { scale: 1, duration: 2.5, ease: 'lux' });
-      gsap.fromTo(fade.current?.children ?? [], { autoAlpha: 0, y: 16 }, { autoAlpha: 1, y: 0, duration: 1.2, stagger: 0.1, delay: 0.6, ease: 'lux' });
+      const seq = [label.current, ...Array.from(fade.current?.children ?? [])];
+      const tl = gsap.timeline({ paused: true });
+      tl.fromTo(media.current, { scale: 1.08 }, { scale: 1, duration: 2.5, ease: 'power3.out' }, 0).fromTo(
+        seq,
+        { autoAlpha: 0, y: motion.fade.y },
+        { autoAlpha: 1, y: 0, duration: motion.fade.duration, stagger: motion.fade.stagger, ease: motion.reveal },
+        0.55,
+      );
+      cancel = whenPageReady(() => tl.play());
     });
-    return () => ctx.revert();
+    return () => {
+      cancel();
+      ctx.revert();
+    };
   }, []);
 
   // Lenval-style hand-off: the hero isn't frozen, it scrolls at roughly half speed (the section
@@ -56,7 +73,10 @@ export function Hero({ posterImage = hero.posterImage, videoSrc = hero.videoSrc 
 
   return (
     <section ref={root} data-hero data-align="right" aria-labelledby="hero-title" className="relative flex min-h-[100svh] flex-col justify-end overflow-hidden bg-ink text-cream">
-      <div ref={media} data-hero-media className="absolute inset-0 will-change-transform">
+      {/* Pass 4 mobile crop: a full-height cover crop on a phone only shows the middle of the
+          opening, cut by the frame bars. Below md the media fills the top 52svh instead (the
+          whole opening fits, in the upper half of the screen) and fades into ink under the text. */}
+      <div ref={media} data-hero-media className="absolute inset-x-0 top-0 h-[52svh] will-change-transform [mask-image:linear-gradient(to_bottom,#000_70%,transparent)] md:inset-0 md:h-auto md:[mask-image:none]">
         <Picture name={posterImage} alt={hero.alt} priority sizes="100vw" className="block h-full w-full" imgClassName="h-full w-full object-cover" />
         {playVideo && videoSrc && (
           <video
@@ -91,8 +111,8 @@ export function Hero({ posterImage = hero.posterImage, videoSrc = hero.videoSrc 
           </div>
         </div>
         <div className="order-1 col-span-full md:order-2 md:col-span-6 md:col-start-7 md:text-right">
-          <p className="type-label">{hero.label}</p>
-          <RevealText as="h1" id="hero-title" immediate className="type-display-xl mt-u-24">
+          <p ref={label} className="type-label">{hero.label}</p>
+          <RevealText as="h1" id="hero-title" immediate blur className="type-display-xl mt-u-24">
             {hero.headline[0]}
             <br />
             {hero.headline[1]}

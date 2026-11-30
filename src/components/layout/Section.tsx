@@ -23,7 +23,7 @@ const GLOW = { tr: 'bg-ink-glow', bl: 'bg-ink-glow-bl', c: 'bg-ink-glow-c' } as 
 export function Section({ align, tone = 'cream', glow = 'tr', as: Tag = 'section', className = '', children, ...rest }: Props) {
   const toneCls = tone === 'ink' ? GLOW[glow] + ' text-cream' : 'bg-cream text-ink';
   return (
-    <Tag data-align={align} className={'relative overflow-clip ' + toneCls + ' ' + className} {...rest}>
+    <Tag data-align={align} data-bg={tone} className={'relative overflow-clip ' + toneCls + ' ' + className} {...rest}>
       {children}
     </Tag>
   );

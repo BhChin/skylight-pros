@@ -31,7 +31,7 @@ export default function AboutPage() {
       <PreloadImage name={story.image} sizes="(min-width: 768px) 42vw, 100vw" />
       <PageHero label={aboutPage.label} headline={aboutPage.headline} intro={aboutPage.intro} align="center" overlay="olive" />
 
-      <section data-align="right" aria-labelledby="story-title" className="relative overflow-clip bg-cream pb-section text-ink">
+      <section data-align="right" data-bg="cream" aria-labelledby="story-title" className="relative overflow-clip bg-cream pb-section text-ink">
         <LightDrift from={{ x: '40%', y: '-10%' }} to={{ x: '-15%', y: '50%' }} />
         <div className="grid-site relative gap-y-u-64">
           <div className="col-span-full md:col-span-5">
@@ -48,7 +48,7 @@ export default function AboutPage() {
               <br />
               {story.headline[1]}
             </RevealText>
-            <div className="mt-u-48 space-y-u-24">
+            <div data-reveal="stagger" className="mt-u-48 space-y-u-24">
               {story.paragraphs.map((t) => (
                 <p key={t} className="type-body-lg max-w-[46ch]">
                   {t}
@@ -61,7 +61,7 @@ export default function AboutPage() {
 
       <TrustStrip />
 
-      <section data-align="split" aria-labelledby="values-title" className="bg-ink-glow relative overflow-clip py-section text-cream">
+      <section data-align="split" data-bg="ink" aria-labelledby="values-title" className="bg-ink-glow relative overflow-clip py-section text-cream">
         <div className="grid-site gap-y-u-64">
           <div className="col-span-full">
             <SectionLabel>{values.label}</SectionLabel>
@@ -74,7 +74,7 @@ export default function AboutPage() {
               ]}
             />
           </div>
-          <ol className="col-span-full grid gap-y-u-48 md:grid-cols-3 md:gap-x-grid">
+          <ol data-reveal="stagger" className="col-span-full grid gap-y-u-48 md:grid-cols-3 md:gap-x-grid">
             {values.items.map((v) => (
               <li key={v.n} className="border-t border-cream-30 pt-u-24">
                 <p className="type-label tabular-nums text-cream-70">{v.n}</p>

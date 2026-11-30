@@ -2,6 +2,7 @@
 import { createElement, useRef } from 'react';
 import { gsap, prefersReducedMotion, SplitText, isRendered } from '@/lib/gsap';
 import { motion } from '@/lib/motion';
+import { whenPageReady } from '@/lib/pageReady';
 import { useIsoLayoutEffect } from '@/lib/useIsoLayoutEffect';
 
 type Props = {
@@ -12,21 +13,31 @@ type Props = {
   immediate?: boolean;
   delay?: number;
   id?: string;
+  /** hero headlines: lines also sharpen from a 6px blur */
+  blur?: boolean;
 };
 
 /**
  * Splits into lines (each in a mask) and slides them up from yPercent 110, staggered.
  * Fires once at `top 85%`. Reduced motion → simple fade, no splitting.
  */
-export function RevealText({ as = 'h2', className, children, immediate = false, delay = 0, id }: Props) {
+export function RevealText({ as = 'h2', className, children, immediate = false, delay = 0, id, blur = false }: Props) {
   const ref = useRef<HTMLElement>(null);
 
   useIsoLayoutEffect(() => {
     const el = ref.current;
     if (!el || !isRendered(el)) return;
+    let cancel = () => {};
+    // entrance reveals (immediate) wait for the route-change wipe to uncover the page
+    const hold = (t: gsap.core.Animation) => {
+      if (!immediate) return t;
+      t.pause();
+      cancel = whenPageReady(() => t.play());
+      return t;
+    };
     const ctx = gsap.context(() => {
       if (prefersReducedMotion()) {
-        gsap.from(el, { autoAlpha: 0, duration: 0.6, delay, ease: 'none', scrollTrigger: immediate ? undefined : { trigger: el, start: motion.trigger.start, once: true } });
+        hold(gsap.from(el, { autoAlpha: 0, duration: 0.6, delay, ease: 'none', scrollTrigger: immediate ? undefined : { trigger: el, start: motion.trigger.start, once: true } }));
         return;
       }
       SplitText.create(el, {
@@ -38,19 +49,25 @@ export function RevealText({ as = 'h2', className, children, immediate = false, 
         aria: 'none',
         autoSplit: true,
         onSplit(self) {
-          return gsap.from(self.lines, {
-            yPercent: motion.line.from,
-            duration: motion.line.duration,
-            stagger: motion.line.stagger,
-            ease: 'lux',
-            delay,
-            scrollTrigger: immediate ? undefined : { trigger: el, start: motion.trigger.start, once: true },
-          });
+          return hold(
+            gsap.from(self.lines, {
+              yPercent: motion.line.from,
+              ...(blur ? { filter: 'blur(6px)', clearProps: 'filter' } : {}),
+              duration: motion.line.duration,
+              stagger: motion.line.stagger,
+              ease: motion.reveal,
+              delay,
+              scrollTrigger: immediate ? undefined : { trigger: el, start: motion.trigger.start, once: true },
+            }),
+          );
         },
       });
     }, el);
-    return () => ctx.revert();
-  }, [immediate, delay]);
+    return () => {
+      cancel();
+      ctx.revert();
+    };
+  }, [immediate, delay, blur]);
 
   return createElement(as, { ref, className, id }, children);
 }

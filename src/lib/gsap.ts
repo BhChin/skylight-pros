@@ -16,6 +16,8 @@ export function registerGsap() {
   CustomEase.create('luxInOut', motion.ease.inOut);
   CustomEase.create('luxIn', motion.ease.in);
   gsap.defaults({ ease: 'lux' });
+  // Pass 4: re-measure once webfonts have swapped in (line splits and trigger starts depend on them)
+  document.fonts?.ready.then(() => ScrollTrigger.refresh());
   registered = true;
 }
 

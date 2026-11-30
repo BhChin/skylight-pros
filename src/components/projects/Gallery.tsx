@@ -34,9 +34,9 @@ export function Gallery({ images, label = 'Gallery' }: { images: { image: string
   }, []);
 
   return (
-    <section data-align="center" aria-label={label} className="bg-ink-glow-c py-section text-cream">
+    <section data-align="center" data-bg="ink" aria-label={label} className="bg-ink-glow-c relative py-section text-cream">
       {/* Pass 2: centred header (the section before is split, the one after is left) */}
-      <div className="grid-site mb-u-48">
+      <div data-reveal="fade-up" className="grid-site mb-u-48">
         <p className="type-label col-span-full text-center">{label}</p>
         <div className="col-span-full mt-u-16 flex items-center justify-center gap-u-32">
           <p className="type-label tabular-nums" aria-live="polite">
@@ -51,6 +51,7 @@ export function Gallery({ images, label = 'Gallery' }: { images: { image: string
           </button>
         </div>
       </div>
+      <div data-reveal="fade-up" data-reveal-delay="0.15">
       <div ref={el} className="swiper !px-gutter">
         <div className="swiper-wrapper">
           {images.map((g, i) => (
@@ -61,6 +62,7 @@ export function Gallery({ images, label = 'Gallery' }: { images: { image: string
             </div>
           ))}
         </div>
+      </div>
       </div>
     </section>
   );

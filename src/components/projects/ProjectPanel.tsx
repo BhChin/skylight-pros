@@ -21,7 +21,7 @@ export function ProjectPanel({ project, titleAt = 'bottom-left', aspect = 'aspec
   const right = titleAt === 'bottom-right';
   return (
     <article className="group relative">
-      <Link href={'/projects/' + project.slug} className="relative block">
+      <Link href={'/projects/' + project.slug} data-cursor="view" className="relative block">
         <RevealImage className={aspect + ' w-full'}>
           <Parallax>
             <Picture
@@ -29,12 +29,12 @@ export function ProjectPanel({ project, titleAt = 'bottom-left', aspect = 'aspec
               alt={project.imageAlt}
               sizes={sizes}
               className="block h-full w-full"
-              imgClassName="h-full w-full object-cover transition-transform duration-[1.2s] ease-lux group-hover:scale-[1.03]"
+              imgClassName="h-full w-full object-cover transition-transform duration-[1.2s] ease-lux group-hover:scale-105"
             />
           </Parallax>
         </RevealImage>
         <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[rgba(0,0,0,0.62)] via-[rgba(0,0,0,0.12)] to-transparent" />
-        <div className={'absolute bottom-0 flex max-w-[90%] flex-col gap-2 p-u-16 text-cream md:p-u-24 ' + (right ? 'right-0 items-end text-right' : 'left-0 items-start')}>
+        <div data-reveal="fade-up" className={'tone-fixed absolute bottom-0 flex max-w-[90%] flex-col gap-2 p-u-16 text-cream md:p-u-24 ' + (right ? 'right-0 items-end text-right' : 'left-0 items-start')}>
           <p className="type-label">{project.location}</p>
           <h3 className="type-display-md">{project.name}</h3>
           <span className="link-line type-button mt-1">{projectsSection.cardLink}</span>

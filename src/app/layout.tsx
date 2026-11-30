@@ -3,8 +3,10 @@ import { Footer } from '@/components/layout/Footer';
 import { Header } from '@/components/layout/Header';
 import { StickyCallBar } from '@/components/layout/StickyCallBar';
 import { UIProvider } from '@/components/layout/UIContext';
+import { PageTransition } from '@/components/motion/PageTransition';
 import { SmoothScroll } from '@/components/motion/SmoothScroll';
 import { ScrollReset } from '@/components/motion/ScrollReset';
+import { ViewCursor } from '@/components/motion/ViewCursor';
 import { site } from '@/content/site';
 import { fontVariables } from '@/lib/fonts';
 import { siteUrl } from '@/lib/seo';
@@ -27,6 +29,10 @@ export const viewport: Viewport = { themeColor: '#211A19', width: 'device-width'
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
     <html lang="en" className={fontVariables} suppressHydrationWarning>
+      <head>
+        {/* reveal targets start hidden only when scripts run (CSS fallback shows them after 3s) */}
+        <script dangerouslySetInnerHTML={{ __html: "document.documentElement.classList.add('js')" }} />
+      </head>
       <body>
         <a href="#main" className="skip-link">
           Skip to content
@@ -38,6 +44,8 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
             {children}
             <Footer />
             <StickyCallBar />
+            <ViewCursor />
+            <PageTransition />
             <div className="grain" aria-hidden="true" />
           </UIProvider>
         </SmoothScroll>

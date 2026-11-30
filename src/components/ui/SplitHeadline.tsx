@@ -43,7 +43,7 @@ export function SplitHeadline({ lines, as = 'h2', id, className = '', textAlign 
         yPercent: motion.line.from,
         duration: motion.line.duration,
         stagger: motion.line.stagger,
-        ease: 'lux',
+        ease: motion.reveal,
         scrollTrigger: immediate ? undefined : { trigger: el, start: motion.trigger.start, once: true },
       });
     }, el);

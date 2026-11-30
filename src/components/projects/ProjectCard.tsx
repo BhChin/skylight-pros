@@ -1,5 +1,6 @@
 import Link from 'next/link';
 import { Picture } from '@/components/media/Picture';
+import { Parallax } from '@/components/motion/Parallax';
 import { RevealImage } from '@/components/motion/RevealImage';
 import type { Project } from '@/content/projects';
 import { projectsSection } from '@/content/projects';
@@ -19,17 +20,22 @@ export function ProjectCard({ project, aspect = 'aspect-[4/3]', sizes = '(min-wi
   return (
     <article className="group">
       <Link href={'/projects/' + project.slug} className="block">
-        <RevealImage className={aspect + ' w-full'} clip={!priority}>
-          <Picture
-            name={project.image}
-            alt={project.imageAlt}
-            sizes={sizes}
-            priority={priority}
-            className="block h-full w-full"
-            imgClassName="h-full w-full object-cover transition-transform duration-[1.2s] ease-lux group-hover:scale-[1.03]"
-          />
-        </RevealImage>
-        <div className="mt-u-16 flex items-start justify-between gap-u-16">
+        {/* Pass 4: inner parallax, 1.05 hover scale (1.2s lux), desktop VIEW cursor */}
+        <div data-cursor="view">
+          <RevealImage className={aspect + ' w-full'} clip={!priority}>
+            <Parallax>
+              <Picture
+                name={project.image}
+                alt={project.imageAlt}
+                sizes={sizes}
+                priority={priority}
+                className="block h-full w-full"
+                imgClassName="h-full w-full object-cover transition-transform duration-[1.2s] ease-lux group-hover:scale-105"
+              />
+            </Parallax>
+          </RevealImage>
+        </div>
+        <div data-reveal="fade-up" className="mt-u-16 flex items-start justify-between gap-u-16">
           <div>
             <p className={'type-label ' + (tone === 'light' ? 'text-cream-70' : 'text-ink-60')}>{project.location}</p>
             <H className="type-display-md mt-2">{project.name}</H>

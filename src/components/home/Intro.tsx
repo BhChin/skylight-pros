@@ -14,7 +14,7 @@ import { intro } from '@/content/home';
  */
 export function Intro() {
   return (
-    <Section align="inline-label" aria-labelledby="intro-title" className="z-10 py-section shadow-[0_-16px_40px_rgba(0,0,0,0.12)]">
+    <Section align="inline-label" aria-labelledby="intro-title" className="z-10 pt-section pb-u-64 md:pb-section shadow-[0_-16px_40px_rgba(0,0,0,0.12)]">
       {/* Pass 3: a radial mask clears the shadow behind the statement + paragraphs (cols 6–12);
           the leaves stay dense in the margins and the empty lower-left */}
       <ShadowOverlay
@@ -36,7 +36,7 @@ export function Intro() {
           {intro.statement}
         </InlineLabelParagraph>
 
-        <div className="col-span-full grid grid-cols-4 gap-x-grid gap-y-u-24 md:col-span-6 md:col-start-6 md:grid-cols-6">
+        <div data-reveal="stagger" className="col-span-full grid grid-cols-4 gap-x-grid gap-y-u-24 md:col-span-6 md:col-start-6 md:grid-cols-6">
           <p className="type-body col-span-4 sm:col-span-2 md:col-span-3">{intro.paragraphs[0]}</p>
           <div className="col-span-4 sm:col-span-2 md:col-span-3">
             <p className="type-body">{intro.paragraphs[1]}</p>

@@ -22,8 +22,8 @@ export function ClosingCTA() {
                   <br />
                   {closingCta.headline[1]}
                 </RevealText>
-                <p className="type-body-lg mt-u-48">{closingCta.subline}</p>
-                <div className="mt-u-32 flex flex-wrap items-center gap-x-u-32 gap-y-u-16">
+                <p data-reveal="fade-up" className="type-body-lg mt-u-48">{closingCta.subline}</p>
+                <div data-reveal="stagger" className="mt-u-32 flex flex-wrap items-center gap-x-u-32 gap-y-u-16">
                   <Button href={cta.quote.href} label={cta.quote.label} tone="light" arrow />
                   <Button href={site.phone.href} label={'Call ' + site.phone.display} variant="text" tone="light" />
                 </div>
