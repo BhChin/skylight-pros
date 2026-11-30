@@ -20,6 +20,7 @@ export function Intro() {
       <ShadowOverlay
         variant="olive"
         opacity={0.35}
+        videoSrc={intro.shadowVideo}
         className="[mask-image:radial-gradient(ellipse_48%_46%_at_72%_42%,transparent_45%,#000_100%)] max-md:[mask-image:linear-gradient(to_bottom,#000,transparent_30%,transparent_100%)]"
       />
       <div className="grid-site relative gap-y-u-64">

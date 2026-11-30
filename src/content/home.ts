@@ -24,6 +24,9 @@ export const intro = {
   ],
   link: { label: 'About us', href: '/about' },
   image: '02-about',
+  // Pass 3: Runway loop of the olive shadows (10s, first frame = last frame). Add
+  // `webm: '/videos/shadow-olive.webm'` once a WebM encode exists (see BUILD_LOG → Pass 3).
+  shadowVideo: { mp4: '/videos/shadow-olive.mp4' },
   alt: 'A soft rectangle of daylight falling across a plaster wall and an oak bench',
   // kept for reference / other pages
   headline: ['Daylight,', 'designed around', 'how you live.'],
