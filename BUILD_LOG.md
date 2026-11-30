@@ -198,3 +198,41 @@ HTML reports are in `qa/lighthouse/*.report.html`. Services/Projects/About sit r
 7. While re-checking the preloader frames, found that the hero headline was visible through the opening aperture. `RevealText immediate` now parks its lines below the masks until the preloader completes.
 
 **Preloader timing** (`node scripts/qa-preloader.mjs`): progress 1.2 s min / 1.8 s max (hero image is cached locally, so 1.2 s), then a 0.2 s fade + 0.9 s aperture exit. The overlay is removed ≈2.5 s after navigation. Same-session reload: skipped (no paint). Reduced motion: removed ≈0.5 s after navigation (300 ms fade).
+
+---
+
+## Phase 8 — QA + morning report
+
+**Section 14 checklist**
+
+| Item | Result | Evidence |
+|---|---|---|
+| Preloader once per session, 1.2–1.8s, smooth aperture; reduced motion → fade | ✅ progress 1.2s (local) then 0.2s fade + 0.9s aperture exit; same-session reload skips with no paint; inner-page landings skip; reduced motion = 300ms fade | `qa/preloader/results.txt`, frame sequences `qa/preloader/1440-*.png`, `390-*.png`, `reduced-*.png` |
+| Hero placeholder image + dev badge; `videoSrc` renders the video | ✅ | `qa/interactions/results.txt` (dev-only route `/dev/hero-video`, 404 in production) |
+| Header hide/show + solid on scroll; mobile menu open/close, focus trap, Escape | ✅ | `qa/interactions/results.txt`, `qa/interactions/mobile-menu-open.png` |
+| Sticky call bar after hero, hidden with menu open | ✅ | `qa/interactions/mobile-sticky-bar.png` |
+| Every page has tap-to-call + quote CTA | ✅ all 6 | `qa/interactions/results.txt` |
+| Reveals fire once; no ScrollTrigger errors after navigating between pages | ✅ zero console errors across client-side navigation of all pages | `qa/interactions/results.txt`, `qa/screens/console-errors.txt` |
+| Projects filter animates with Flip; gallery swipes on mobile | ✅ (`01 / 03 → 02 / 03` via touch swipe) | `qa/interactions/projects-filter-commercial.png`, `mobile-gallery-after-swipe.png` |
+| Form validates, all states, honeypot | ✅ 11/11 | `qa/form/results.txt`, `qa/form/*.png` |
+| `npm run build` with no TS/ESLint errors | ✅ | — |
+| Lighthouse targets | ✅ all pages ≥ 90 / 100 / 100 / 100 (three pages exactly 90) | `qa/lighthouse/*.report.html`, Phase 7 table |
+| Placeholder grep copied into MORNING_REPORT | ✅ | `MORNING_REPORT.md` |
+| Lenval vs ours side by side | ✅ | `qa/compare/home-desktop.jpg`, `home-mobile.jpg` |
+
+Screenshots at 1440 / 1024 / 768 / 390 for all six pages: `qa/screens/<width>/<page>-NN.jpg` (dev server, so dev badges and banners are visible).
+
+**Where ours deliberately differs from Lenval** (see `qa/compare/`)
+- **Hero:** Lenval puts a 3-line title bottom-right over a video with corner metadata. Ours is bottom-left headline + bottom-right subline and two CTAs (quote + phone), because the site has to convert.
+- **Header:** Lenval centres a logo with nav links left and "Let's talk" right. Ours is wordmark left, nav, then **phone + Get a Quote** right.
+- **Preloader:** Lenval runs ~6s with a 12-column grid, a staggered title and "Loading 31%". Ours is a 1.2–1.8s skylight aperture with daylight glow, then the opening grows onto the page.
+- **About/intro:** Lenval puts an inline label inside a big serif paragraph. Ours is a sticky headline left and a tall offset image right, with LightDrift.
+- **Projects:** Lenval uses full-bleed video project panels with scrub. Ours is a magazine spread (wide lead, then two offset cards) and a Flip-filtered editorial grid.
+- **Services/process:** Lenval uses tabs (1.0–4.0) with a sketch scene. Ours is a sticky step panel with daylight counter chips and scrolling portrait images.
+- **Closing CTA:** Lenval's CTA is a quote over imagery. Ours is the dusk image opening through the aperture, with quote + phone CTAs.
+- **Mobile:** we add a sticky Call / Free Quote bar. Lenval has none.
+- **Shared with Lenval (by design, per brief):** colour tokens, type scale and line-heights, 12/4-column grid and gutters, eases and durations, line-mask reveals, per-character text-roll hovers, square corners, solid-ink menu.
+
+**Decisions**
+- QA screenshots are JPEG (q72) to keep the repo small; Lenval references stay PNG.
+- `scripts/qa-*.mjs` are kept in the repo so the client's dev can re-run the checklist.

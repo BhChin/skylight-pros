@@ -1,0 +1,26 @@
+PASS  hero shows placeholder image + dev badge
+PASS  header transparent over hero — rgba(0, 0, 0, 0)
+PASS  header hides on scroll down
+PASS  header reappears on scroll up and is solid — rgba(33, 26, 25, 0.95)
+PASS  no console errors after client navigation across all pages
+PASS  /: tap-to-call + quote CTA present — tel=3 quote=9
+PASS  /services: tap-to-call + quote CTA present — tel=4 quote=10
+PASS  /projects: tap-to-call + quote CTA present — tel=2 quote=3
+PASS  /projects/kitchen-skylights: tap-to-call + quote CTA present — tel=3 quote=4
+PASS  /about: tap-to-call + quote CTA present — tel=2 quote=3
+PASS  /contact: tap-to-call + quote CTA present — tel=2 quote=3
+PASS  revealed lines stay revealed after scrolling back up (fire once) — still-offset lines=0
+PASS  projects filter animates with Flip and filters to 1 commercial card — animating=true visible=1
+PASS  filter back to All shows 3 cards
+PASS  project detail shows dev placeholder banner
+PASS  passing videoSrc renders <video autoplay muted loop playsInline preload=metadata poster> — {"muted":true,"loop":true,"playsInline":true,"autoplay":true,"poster":true,"preload":"metadata"}
+PASS  first Tab focuses "Skip to content"
+PASS  focus ring visible (daylight outline) — solid rgb(232, 201, 160)
+PASS  sticky call bar hidden over hero, shown after it
+PASS  mobile header reappears on scroll up
+PASS  mobile menu opens
+PASS  sticky call bar hides while menu is open
+PASS  focus is trapped inside the menu
+PASS  Escape closes the menu (and it becomes inert)
+PASS  CLOSE button closes the menu
+PASS  gallery swipes on mobile — 01 / 03 → 02 / 03

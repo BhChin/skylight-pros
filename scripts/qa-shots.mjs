@@ -32,7 +32,7 @@ for (const w of widths) {
     for (let y = 0; y < total; y += Math.round(h * 0.85)) {
       await page.mouse.wheel(0, i === 0 ? 0 : Math.round(h * 0.85));
       await sleep(1500);
-      await page.screenshot({ path: `${dir}/${slug}-${String(i++).padStart(2, '0')}.png` });
+      await page.screenshot({ path: `${dir}/${slug}-${String(i++).padStart(2, '0')}.jpg`, type: 'jpeg', quality: 72 });
       if (i > 30) break;
     }
   }

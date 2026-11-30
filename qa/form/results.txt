@@ -1,0 +1,11 @@
+PASS  empty submit focuses first invalid field — focused=name
+PASS  invalid fields flagged with aria-invalid — name,phone,location,service
+PASS  error text linked by aria-describedby
+PASS  bad phone rejected
+PASS  bad email rejected
+PASS  loading state shows "Sending…" — Sending…Sending…Sending…
+PASS  success replaces the form — REQUEST A QUOTEThank you.We’ll be in touch shortly.
+PASS  error state shows call-us message — Something went wrong. Please call us at (619) 339-9850.
+PASS  honeypot: shows success but sends nothing
+PASS  server rejects invalid payload (422) — 422
+PASS  server honeypot returns 200 without delivery

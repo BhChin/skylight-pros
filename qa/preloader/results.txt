@@ -1,0 +1,6 @@
+[1440] first visit: overlay seen=true, removed at 2621ms after nav (≈2496ms after DOM interactive), h1 in HTML="Bringing LightInto Every Space"
+[1440] reload in same session: skip class=true, overlay present=false
+[390] first visit: overlay seen=true, removed at 2530ms after nav (≈2486ms after DOM interactive), h1 in HTML="Bringing LightInto Every Space"
+[390] reload in same session: skip class=true, overlay present=false
+[inner landing /services] overlay seen=true, skip class=true
+[reduced motion] removed at 565ms after nav (fade ≈300ms after hydration)
