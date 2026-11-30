@@ -49,9 +49,9 @@ const config: Config = {
         'display-lg': ['clamp(34.82px, 26.36px + 2.169vw, 57.6px)', { lineHeight: '0.8', letterSpacing: '-0.032em' }],
         'display-md': ['clamp(24.38px, 20.06px + 1.107vw, 36px)', { lineHeight: '1', letterSpacing: '-0.024em' }],
         'serif-sm': ['clamp(13.93px, 13.75px + 0.045vw, 14.4px)', { lineHeight: '1', letterSpacing: '0' }],
-        // Pass 3: body copy raised to 16–17px desktop / 15–16px mobile (was 13–16px)
+        // Pass 4: all body copy 16–17px (pass 3 had 15–16px on mobile)
         'body-lg': ['clamp(16px, 15.63px + 0.0952vw, 17px)', { lineHeight: '1.3333', letterSpacing: '-0.016em' }],
-        body: ['clamp(15px, 14.63px + 0.0952vw, 16px)', { lineHeight: '1.3333', letterSpacing: '-0.016em' }],
+        body: ['clamp(16px, 15.63px + 0.0952vw, 17px)', { lineHeight: '1.3333', letterSpacing: '-0.016em' }],
         // Pass 4: button / link labels, 11–12px, weight 500, 0.16em tracked caps (was 12–13px bold)
         button: ['clamp(11px, 10.63px + 0.0952vw, 12px)', { lineHeight: '1.2', letterSpacing: '0.16em' }],
         // Pass 4: nav links, 11–12px, 0.14em
