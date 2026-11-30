@@ -58,7 +58,9 @@ export const trust = {
 };
 
 export const footer = {
-  line: 'Let the light in.',
+  // Pass 3: the closing CTA directly above already says "Let the Light In", so the footer leads
+  // with the phone number alone, large
+  lead: 'Talk to the team',
   legal: [
     // TODO(replace): placeholder legal pages, need real policy text
     { label: 'Privacy', href: '/privacy' },

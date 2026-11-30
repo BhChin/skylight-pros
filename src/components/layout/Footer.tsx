@@ -1,6 +1,5 @@
 import Link from 'next/link';
 import { TextRoll } from '@/components/ui/TextRoll';
-import { RevealText } from '@/components/motion/RevealText';
 import { footer, nav, site, trust } from '@/content/site';
 
 export function Footer() {
@@ -8,12 +7,10 @@ export function Footer() {
   return (
     <footer className="bg-ink-glow-bl pb-24 text-cream md:pb-u-32" aria-label="Site footer">
       <div className="grid-site pt-u-128">
-        <RevealText as="p" className="type-display-xl col-span-full md:col-span-8">
-          {footer.line}
-        </RevealText>
+        <p className="type-label-muted col-span-full text-cream-70">{footer.lead}</p>
         <a
           href={site.phone.href}
-          className="roll-trigger type-display-md col-span-full mt-u-48 justify-self-start tabular-nums md:col-span-4 md:col-start-9 md:mt-0 md:self-end md:justify-self-end"
+          className="roll-trigger col-span-full mt-u-24 justify-self-start font-display text-[clamp(44px,8.4vw,128px)] leading-none tracking-[-0.032em] tabular-nums hover:text-daylight"
           aria-label={'Call ' + site.phone.display}
         >
           <TextRoll>{site.phone.display}</TextRoll>
