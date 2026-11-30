@@ -2,13 +2,23 @@
 //  - frames at 0.3 / 1.2 / 2.0 / 2.9 / 3.5 s from the prototype (Window, stage made full-viewport so
 //    its cqw = vw) and from the site, with Playwright's fake clock so the times are exact; plus
 //    side-by-side comparison sheets
-//  - real-time recordings of both (webm)
+//  - recordings of both (webm, built from the same fake-clock frames)
 //  - 1440×900 + 390×844, Chromium and WebKit (Safari): no console errors, scroll locked while
 //    covered, hero entrance after it, once per session, inner-page landing skips it, reduced motion
-import { chromium, webkit } from 'playwright';
+import { chromium } from 'playwright';
+import { spawn } from 'node:child_process';
+import { existsSync } from 'node:fs';
 import fs from 'node:fs/promises';
+import { createRequire } from 'node:module';
+import os from 'node:os';
 import path from 'node:path';
 import sharp from 'sharp';
+
+// This Playwright release ships no WebKit or ffmpeg for macOS 13. On that OS, point these at an
+// older playwright-core whose cached WebKit build runs there, and at any ffmpeg with libvpx.
+const WEBKIT_CORE = process.env.PW_WEBKIT_CORE || path.resolve('../norvix-templates/node_modules/playwright-core');
+const { webkit } = existsSync(WEBKIT_CORE) ? createRequire(import.meta.url)(WEBKIT_CORE) : await import('playwright');
+const FFMPEG = process.env.FFMPEG || path.join(os.homedir(), 'Library/Caches/ms-playwright/ffmpeg-1011/ffmpeg-mac');
 
 const base = process.argv[2] || 'http://localhost:3110';
 const OUT = 'qa/preloader';
@@ -22,47 +32,66 @@ let fails = 0;
 const check = (ok, msg) => (ok || fails++, log(`${ok ? 'PASS' : 'FAIL'}  ${msg}`));
 const ms = (t) => String(Math.round(t * 1000)).padStart(4, '0');
 
-/** prototype: Window variant, stage pinned to the full viewport */
-async function protoPage(browser, w, h, opts = {}) {
-  const ctx = await browser.newContext({ viewport: { width: w, height: h }, ...opts });
+const STEP = 20; // ms of fake time per step; 0.3 / 1.2 / 2.0 / 2.9 / 3.5 s all land on a step
+const FPS = 25;
+const END = 5.0; // s captured per run
+
+/** a fake clock is installed BEFORE load: GSAP captures Date.now and requestAnimationFrame at load */
+async function openClocked(browser, w, h, url) {
+  const ctx = await browser.newContext({ viewport: { width: w, height: h } });
   const page = await ctx.newPage();
-  await page.goto(PROTO, { waitUntil: 'networkidle' });
-  await page.addStyleTag({ content: '.stage{position:fixed!important;inset:0!important;width:100vw!important;height:100vh!important;aspect-ratio:auto!important;z-index:9}' });
+  await page.clock.install({ time: new Date('2026-12-01T00:00:00Z') });
+  await page.clock.pauseAt(new Date('2026-12-01T00:00:01Z'));
+  await page.goto(url, { waitUntil: 'load' }); // not networkidle: it never settles on a paused clock
+  if (url.startsWith('file:')) await page.evaluate(() => document.fonts.ready);
   return { ctx, page };
 }
 
-/** site page with a fake clock: the preloader starts, then time only moves when we say */
+/** steps the fake clock from t=0 to END: stills at TIMES, every 1/FPS a frame into a VP8 webm */
+async function capture(page, file) {
+  // this ffmpeg build has no pipe protocol and only decodes MJPEG here: concatenate JPEG frames into one file and read
+  // it with the image2pipe demuxer
+  const stream = `${OUT}/.${file}.frames`;
+  const fh = existsSync(FFMPEG) ? await fs.open(stream, 'w') : null;
+  const per = 1000 / FPS / STEP;
+  const stills = new Set(TIMES.map((t) => Math.round((t * 1000) / STEP)));
+  for (let i = 0; i <= (END * 1000) / STEP; i++) {
+    if (i) await page.clock.runFor(STEP);
+    const still = stills.has(i);
+    const frame = fh && i % per === 0;
+    if (!still && !frame) continue;
+    await page.waitForTimeout(still ? 120 : 30);
+    if (still) await page.screenshot({ path: `${OUT}/${file}-${ms((i * STEP) / 1000)}.png` });
+    if (frame) await fh.write(await page.screenshot({ type: 'jpeg', quality: 85 }));
+  }
+  if (!fh) return;
+  await fh.close();
+  await new Promise((resolve, reject) =>
+    spawn(FFMPEG, ['-y', '-loglevel', 'error', '-f', 'image2pipe', '-c:v', 'mjpeg', '-framerate', String(FPS), '-i', 'file:' + stream, '-c:v', 'vp8', '-b:v', '3M', `${OUT}/${file}.webm`], { stdio: 'inherit' }).on('close', (c) =>
+      c ? reject(new Error('ffmpeg exited ' + c)) : resolve(),
+    ),
+  );
+  await fs.rm(stream);
+}
+
+/** site: t=0 is the moment the preloader's timeline starts playing */
 async function framesSite(browser, w, h, tag) {
-  const ctx = await browser.newContext({ viewport: { width: w, height: h } });
-  const page = await ctx.newPage();
-  await page.clock.install();
-  await page.clock.pauseAt(new Date('2026-12-01T00:00:00Z'));
-  await page.goto(base + '/', { waitUntil: 'load' });
+  const { ctx, page } = await openClocked(browser, w, h, base + '/');
   // play() runs on fonts.ready (real promise) or an 800 ms cap (fake timer): nudge until it starts
   for (let i = 0; i < 60 && !(await page.evaluate(() => document.querySelector('.preloader')?.hasAttribute('data-playing'))); i++) {
     await page.waitForTimeout(50);
-    await page.clock.runFor(20);
+    await page.clock.runFor(STEP);
   }
-  let t = 0;
-  for (const T of TIMES) {
-    while (t < T - 1e-6) await page.clock.runFor(16), (t += 0.016);
-    await page.waitForTimeout(120);
-    await page.screenshot({ path: `${OUT}/site-${tag}-${ms(T)}.png` });
-  }
+  await capture(page, `site-${tag}`);
   await ctx.close();
 }
 
+/** prototype: Window variant, stage pinned to the full viewport (its cqw = vw); t=0 is the click */
 async function framesProto(browser, w, h, tag) {
-  const { ctx, page } = await protoPage(browser, w, h);
-  await page.clock.install();
-  await page.clock.pauseAt(new Date('2026-12-01T00:00:00Z'));
-  await page.evaluate(() => (window.gsap.ticker.lagSmoothing(0), document.querySelector('.pick[data-i="0"]').click())); // Window: builds the timeline now, at fake t=0
-  let t = 0;
-  for (const T of TIMES) {
-    while (t < T - 1e-6) await page.clock.runFor(16), (t += 0.016);
-    await page.waitForTimeout(120);
-    await page.screenshot({ path: `${OUT}/proto-${tag}-${ms(T)}.png` });
-  }
+  const { ctx, page } = await openClocked(browser, w, h, PROTO);
+  await page.addStyleTag({ content: '.stage{position:fixed!important;inset:0!important;width:100vw!important;height:100vh!important;aspect-ratio:auto!important;z-index:9}' });
+  await page.evaluate(() => document.querySelector('.pick[data-i="0"]').click());
+  await capture(page, `proto-${tag}`);
   await ctx.close();
 }
 
@@ -80,30 +109,6 @@ async function sheet(tag, w, h) {
     .jpeg({ quality: 80 })
     .toFile(`${OUT}/compare-${tag}.jpg`);
   log(`      sheet ${OUT}/compare-${tag}.jpg (left: prototype Window, right: site; rows ${TIMES.join(' / ')} s)`);
-}
-
-async function record(browser, tag, w, h) {
-  const dir = `${OUT}/video-tmp`;
-  for (const [kind, open] of [
-    ['proto', async () => protoPage(browser, w, h, { recordVideo: { dir, size: { width: w, height: h } } })],
-    [
-      'site',
-      async () => {
-        const ctx = await browser.newContext({ viewport: { width: w, height: h }, recordVideo: { dir, size: { width: w, height: h } } });
-        const page = await ctx.newPage();
-        await page.goto(base + '/', { waitUntil: 'commit' });
-        return { ctx, page };
-      },
-    ],
-  ]) {
-    const { ctx, page } = await open();
-    if (kind === 'proto') await page.evaluate(() => document.querySelector('#replay').click());
-    await page.waitForTimeout(5200);
-    const v = page.video();
-    await ctx.close();
-    await fs.rename(await v.path(), `${OUT}/${kind}-${tag}.webm`);
-  }
-  await fs.rm(dir, { recursive: true, force: true });
 }
 
 /** behaviour on the real site, real time */
@@ -197,7 +202,7 @@ log('## Frames: prototype (Window) vs site, fake clock');
     await framesSite(browser, w, h, tag);
     await sheet(tag, w, h);
   }
-  // TODO recordings: Playwright's ffmpeg-1013 isn't installed (npx playwright install ffmpeg)
+  log(`      recordings: ${OUT}/proto-<size>.webm, ${OUT}/site-<size>.webm (${FPS} fps, from the same fake clock)`);
   await browser.close();
 }
 const hasWebkit = await webkit.launch().then((b) => (b.close(), true), () => false);
