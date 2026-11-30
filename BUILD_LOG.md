@@ -78,3 +78,25 @@ All ten matched by filename prefix; every pixel size matches Section 2a. No grad
 - `body-lg` has no Lenval counterpart; derived as 18 design units on the same scale (16.2px at 1440).
 - Added AA helper tints `ink-60` / `cream-70` for small muted text (Lenval's 50% tints fall below 4.5:1 at 9.9px on cream).
 - Header breakpoints: `md` 768, `lg` 1024, `xl` 1440 (Webflow-like).
+
+---
+
+## Phase 3 — Global components
+
+**Built**
+- `Preloader` + `PreloaderContext` (`usePreloader()` exposes `done` and `onComplete(cb)`). Aperture (120×80 desktop / 90×60 mobile, 1px `cream-30`), daylight glow tied to progress, zero-padded tabular `000 → 100` counter, "LET THE LIGHT IN" / "SAN DIEGO COUNTY" corners. Progress follows the real hero `<img>` load with a 1.2s minimum and a hard 1.8s maximum. Exit: text fades (0.2s), then a layer holding the hero photo grows from the aperture rect to full-screen via `clip-path` (0.9s, Lenval `InOut`), then the overlay unmounts and the hero headline reveals.
+  - Server-rendered on top of fully rendered content (nothing hidden from the HTML). An inline `<head>` script adds `html.sp-skip-preloader` before first paint when `sessionStorage` says this session has already seen it. `<noscript>` hides it, and a CSS failsafe fades it out after 4s if JS fails.
+  - Scroll locked with `lenis.stop()` + `html.sp-preloading { overflow: hidden }` (touch devices don't use Lenis).
+  - Reduced motion: no counter animation, 300ms fade.
+- `Header`: transparent → solid after 80px (ink on dark-hero pages `/` and `/projects/[slug]`, cream on the rest), hides on scroll down past 240px, shows on scroll up. Desktop: wordmark, 4 links (active link gets a daylight hairline), phone, "Get a Quote". Mobile: wordmark + MENU text-roll.
+- `MobileMenu`: full-screen solid ink (matches Lenval's computed menu: solid panel, no blur), clip-path wipe in, serif links staggered, quote CTA, phone + email at the bottom, CLOSE text-roll. Focus trap, Escape closes, `inert` when closed, focus returns to the trigger.
+- `StickyCallBar` (<768px): Call + Free Quote, slides in once `[data-hero]` leaves the viewport (IntersectionObserver), hidden while the menu is open.
+- `Footer`: "Let the light in." line reveal, large phone, nav / contact / service area / credential text badges, © year, Privacy + Terms (stub pages at `/privacy`, `/terms`, `noindex`, marked TODO).
+- `Button` + `TextRoll`: per-character roll (0.8s, 0.02s stagger, Lenval `Out`) in pure CSS, triggered by hover or keyboard focus. Solid (cream/ink) and text-with-hairline variants. Reduced motion: no roll; solid buttons change fill, text links dim.
+- Motion: `SmoothScroll` (Lenis duration 1.2 + expo easing, ticker-driven, `ScrollTrigger.update` on scroll, refresh after fonts), `RevealText` (SplitText lines + masks, yPercent 110, 1.2s, stagger 0.1, once at `top 85%`; `immediate` mode waits for the preloader), `RevealImage`, `Parallax`, `LightDrift`, `Aperture`, `ScrollReset` (top + refresh on route change). Every effect uses `gsap.context()` and reverts on unmount.
+- Skip-to-content link, daylight focus ring.
+
+**Decisions**
+- Preloader on non-home first visits reveals a cream fill (not the home hero photo), so inner pages don't flash an unrelated image and don't download the hero.
+- Header "solid" colour is decided by route (dark-hero routes listed in `isDarkHeroPath`), simpler and more reliable than sampling the section under the header.
+- Text roll is done in CSS rather than GSAP SplitText, so nav links and buttons cost zero JS and work before hydration. Timings match Lenval's GSAP values.

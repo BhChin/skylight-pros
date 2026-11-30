@@ -42,8 +42,7 @@ export function Picture({ name, alt, sizes = '100vw', priority = false, classNam
         sizes={sizes}
         loading={priority ? 'eager' : 'lazy'}
         decoding={priority ? 'sync' : 'async'}
-        // React 18 doesn't know fetchPriority as a camelCase prop yet; lowercase passes through
-        {...({ fetchpriority: priority ? 'high' : 'auto' } as Record<string, string>)}
+        fetchPriority={priority ? 'high' : 'auto'}
         className={imgClassName}
         style={blur ? { backgroundImage: `url(${img.blur})`, backgroundSize: 'cover', backgroundPosition: 'center' } : undefined}
       />

@@ -1,0 +1,20 @@
+import type { Metadata } from 'next';
+import { SectionLabel } from '@/components/ui/SectionLabel';
+import { pageMetadata } from '@/lib/seo';
+
+// TODO(replace): placeholder legal page — needs the client's real policy text before launch
+export const metadata: Metadata = { ...pageMetadata({ title: 'Terms of Use', description: 'Terms of Use for Skylight Pros.', path: '/terms' }), robots: { index: false } };
+
+export default function Page() {
+  return (
+    <main id="main" className="grid-site min-h-[70vh] bg-cream pb-section pt-40 text-ink">
+      <div data-hero className="col-span-full md:col-span-8 md:col-start-3">
+        <SectionLabel>LEGAL</SectionLabel>
+        <h1 className="type-display-lg mt-u-24">Terms of Use</h1>
+        <p className="type-body-lg mt-u-64 max-w-copy">
+          Placeholder. The full Terms of Use text will be published here before launch. Questions in the meantime? Call (619) 339-9850.
+        </p>
+      </div>
+    </main>
+  );
+}
