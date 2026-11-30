@@ -6,11 +6,14 @@ import { Inter_Tight, Newsreader } from 'next/font/google';
 export const fontDisplay = Newsreader({
   subsets: ['latin'],
   // variable font (wght + opsz) so the display optical size axis can be used
-  style: ['normal', 'italic'],
+  style: ['normal'],
   // display optical size, closest to Financier Display's sharp high-contrast cut
   axes: ['opsz'],
   variable: '--font-display',
   display: 'swap',
+  // not preloaded: the 129 KB variable file would compete with the LCP image on slow mobile.
+  // It still loads as soon as the CSS is parsed; the size-adjusted fallback prevents layout shift.
+  preload: false,
   // Next 14 has no capsize metrics for Newsreader, so the size-adjusted fallback is
   // declared by hand in globals.css ("Newsreader Fallback", computed from the font file).
   adjustFontFallback: false,

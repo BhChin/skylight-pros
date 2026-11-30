@@ -63,7 +63,7 @@ export function ProjectsGrid() {
                 type="button"
                 aria-pressed={filter === f.id}
                 onClick={() => choose(f.id)}
-                className={'type-label relative transition-opacity duration-300 ' + (filter === f.id ? 'opacity-100 after:absolute after:-bottom-1.5 after:left-0 after:h-px after:w-full after:bg-ink' : 'opacity-60 hover:opacity-100')}
+                className={'type-label relative py-2 transition-colors duration-300 ' + (filter === f.id ? 'text-ink after:absolute after:-bottom-1.5 after:left-0 after:h-px after:w-full after:bg-ink' : 'text-ink-60 hover:text-ink')}
               >
                 {f.label} <span className="tabular-nums">({count})</span>
               </button>
@@ -77,7 +77,7 @@ export function ProjectsGrid() {
           const hidden = pos === -1;
           return (
             <li key={p.slug} data-flip data-flip-id={p.slug} className={hidden ? 'hidden' : 'col-span-full ' + slots[pos % slots.length]}>
-              <ProjectCard project={p} tone="dark" aspect={aspects[pos % aspects.length] || 'aspect-[4/3]'} headingLevel="h2" />
+              <ProjectCard project={p} tone="dark" aspect={aspects[pos % aspects.length] || 'aspect-[4/3]'} headingLevel="h2" priority={pos === 0} />
             </li>
           );
         })}

@@ -28,7 +28,8 @@ export const metadata: Metadata = {
 export const viewport: Viewport = { themeColor: '#211A19', width: 'device-width', initialScale: 1 };
 
 // Runs before first paint: a session that already saw the preloader never paints it again.
-const preloaderSkipScript = `try{if(sessionStorage.getItem('${SESSION_KEY}'))document.documentElement.classList.add('sp-skip-preloader')}catch(e){}`;
+// The preloader only plays when a session starts on Home; landing on an inner page skips it (and marks the session).
+const preloaderSkipScript = `try{if(location.pathname!=='/'){sessionStorage.setItem('${SESSION_KEY}','1')}if(sessionStorage.getItem('${SESSION_KEY}'))document.documentElement.classList.add('sp-skip-preloader')}catch(e){}`;
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (

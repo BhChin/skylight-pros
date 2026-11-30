@@ -3,6 +3,7 @@ import { ClosingCTA } from '@/components/home/ClosingCTA';
 import { Testimonials } from '@/components/home/Testimonials';
 import { TrustStrip } from '@/components/home/TrustStrip';
 import { Picture } from '@/components/media/Picture';
+import { PreloadImage } from '@/components/media/PreloadImage';
 import { LightDrift } from '@/components/motion/LightDrift';
 import { Parallax } from '@/components/motion/Parallax';
 import { RevealImage } from '@/components/motion/RevealImage';
@@ -26,15 +27,16 @@ export default function AboutPage() {
   const { story, values } = aboutPage;
   return (
     <main id="main">
+      <PreloadImage name={story.image} sizes="(min-width: 768px) 42vw, 100vw" />
       <PageHero label={aboutPage.label} headline={aboutPage.headline} intro={aboutPage.intro} />
 
       <section aria-labelledby="story-title" className="relative overflow-clip bg-cream pb-section text-ink">
         <LightDrift from={{ x: '40%', y: '-10%' }} to={{ x: '-15%', y: '50%' }} />
         <div className="grid-site relative gap-y-u-64">
           <div className="col-span-full md:col-span-5">
-            <RevealImage className="aspect-[3/4] w-full">
+            <RevealImage className="aspect-[3/4] w-full" clip={false}>
               <Parallax>
-                <Picture name={story.image} alt={story.alt} sizes="(min-width: 768px) 42vw, 100vw" className="block h-full w-full" imgClassName="h-full w-full object-cover" />
+                <Picture name={story.image} alt={story.alt} priority sizes="(min-width: 768px) 42vw, 100vw" className="block h-full w-full" imgClassName="h-full w-full object-cover" />
               </Parallax>
             </RevealImage>
           </div>

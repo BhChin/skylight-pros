@@ -33,6 +33,9 @@ export function Testimonials({ items = testimonials, startAt = 0, label = testim
         type: 'lines',
         mask: 'lines',
         linesClass: 'rt-line',
+        // line-only splits keep words intact, so the text reads naturally; 'auto' would put
+        // aria-label on <p>/<div>, which is a prohibited ARIA attribute there
+        aria: 'none',
         autoSplit: true,
         onSplit(self) {
           const tl = gsap.timeline({

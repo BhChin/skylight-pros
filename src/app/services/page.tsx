@@ -1,6 +1,7 @@
 import type { Metadata } from 'next';
 import { ClosingCTA } from '@/components/home/ClosingCTA';
 import { Picture } from '@/components/media/Picture';
+import { PreloadImage } from '@/components/media/PreloadImage';
 import { RevealImage } from '@/components/motion/RevealImage';
 import { RevealText } from '@/components/motion/RevealText';
 import { PageHero } from '@/components/page/PageHero';
@@ -20,6 +21,7 @@ export const metadata: Metadata = pageMetadata({
 export default function ServicesPage() {
   return (
     <main id="main">
+      <PreloadImage name={services[0].image} sizes="(min-width: 768px) 42vw, 100vw" />
       <PageHero label={servicesPage.label} headline={servicesPage.headline} intro={servicesPage.intro} drift>
         <div className="mt-u-32 flex flex-wrap items-center gap-x-u-32 gap-y-u-16">
           <Button href={cta.quote.href} label={cta.quote.label} tone="dark" />
@@ -34,8 +36,8 @@ export default function ServicesPage() {
             return (
               <li key={s.slug} id={s.slug} className="grid-site scroll-mt-24 gap-y-u-48 border-t border-ink-10 py-u-96 first:border-t-0 md:first:border-t">
                 <div className={'col-span-full md:col-span-5 ' + (flip ? 'md:order-2 md:col-start-8' : '')}>
-                  <RevealImage className="aspect-[4/5] w-full">
-                    <Picture name={s.image} alt={s.alt} sizes="(min-width: 768px) 42vw, 100vw" className="block h-full w-full" imgClassName="h-full w-full object-cover" />
+                  <RevealImage className="aspect-[4/5] w-full" clip={i !== 0}>
+                    <Picture name={s.image} alt={s.alt} priority={i === 0} sizes="(min-width: 768px) 42vw, 100vw" className="block h-full w-full" imgClassName="h-full w-full object-cover" />
                   </RevealImage>
                 </div>
                 <div className={'col-span-full flex flex-col md:col-span-5 md:self-center ' + (flip ? 'md:order-1 md:col-start-2' : 'md:col-start-8')}>

@@ -44,7 +44,7 @@ export function Gallery({ images, label = 'Gallery' }: { images: { image: string
             <span className="text-cream-70"> / {pad(images.length)}</span>
           </p>
           <button type="button" className="roll-trigger type-label disabled:opacity-40" onClick={() => swiper.current?.slidePrev()} disabled={index === 0} aria-label="Previous image">
-            <TextRoll>Prev</TextRoll>
+            <TextRoll>Previous</TextRoll>
           </button>
           <button type="button" className="roll-trigger type-label disabled:opacity-40" onClick={() => swiper.current?.slideNext()} disabled={index === images.length - 1} aria-label="Next image">
             <TextRoll>Next</TextRoll>

@@ -22,4 +22,4 @@ export const intro = {
   alt: 'A soft rectangle of daylight falling across a plaster wall and an oak bench',
 };
 
-export const testimonialsSection = { label: 'CLIENT WORDS', prev: 'Prev', next: 'Next' };
+export const testimonialsSection = { label: 'CLIENT WORDS', prev: 'Previous', next: 'Next' };

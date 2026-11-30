@@ -23,10 +23,10 @@ export function Footer() {
       <div className="grid-site mt-u-96 gap-y-u-48 border-t border-cream-30 pt-u-32">
         <nav aria-label="Footer" className="col-span-2 md:col-span-3">
           <p className="type-label-muted text-cream-70">Explore</p>
-          <ul className="mt-u-16 space-y-2">
+          <ul className="mt-u-16 space-y-1">
             {[{ label: 'Home', href: '/' }, ...nav].map((item) => (
               <li key={item.href}>
-                <Link href={item.href} className="roll-trigger type-label">
+                <Link href={item.href} className="roll-trigger type-label inline-block py-1.5">
                   <TextRoll>{item.label}</TextRoll>
                 </Link>
               </li>
@@ -36,11 +36,11 @@ export function Footer() {
 
         <div className="col-span-2 md:col-span-3">
           <p className="type-label-muted text-cream-70">Contact</p>
-          <address className="type-body mt-u-16 space-y-1 not-italic">
-            <a href={site.phone.href} className="block tabular-nums hover:text-daylight">
+          <address className="type-body mt-u-16 flex flex-col items-start not-italic">
+            <a href={site.phone.href} className="inline-block min-h-[24px] py-1 tabular-nums hover:text-daylight">
               {site.phone.display}
             </a>
-            <a href={'mailto:' + site.email} className="block break-all hover:text-daylight">
+            <a href={'mailto:' + site.email} className="inline-block min-h-[24px] break-all py-1 hover:text-daylight">
               {site.email}
             </a>
             <span className="block pt-2 text-cream-70">
@@ -76,7 +76,7 @@ export function Footer() {
         <ul className="col-span-2 flex justify-end gap-u-24 md:col-span-6">
           {footer.legal.map((l) => (
             <li key={l.href}>
-              <Link href={l.href} className="roll-trigger type-label-muted text-cream-70 hover:text-cream">
+              <Link href={l.href} className="roll-trigger type-label-muted inline-block py-1.5 text-cream-70 hover:text-cream">
                 <TextRoll>{l.label}</TextRoll>
               </Link>
             </li>

@@ -26,12 +26,10 @@ export function RevealText({ as = 'h2', className, children, immediate = false, 
   useIsoLayoutEffect(() => {
     const el = ref.current;
     if (!el) return;
-    if (immediate && !done) {
-      // hold hidden lines until the preloader finishes (overlay covers the page meanwhile)
-      return;
-    }
+    const waiting = immediate && !done;
     const ctx = gsap.context(() => {
       if (prefersReducedMotion()) {
+        if (waiting) return;
         gsap.from(el, { autoAlpha: 0, duration: 0.6, delay, ease: 'none', scrollTrigger: immediate ? undefined : { trigger: el, start: motion.trigger.start, once: true } });
         return;
       }
@@ -39,8 +37,14 @@ export function RevealText({ as = 'h2', className, children, immediate = false, 
         type: 'lines',
         mask: 'lines',
         linesClass: 'rt-line',
+        // line-only splits keep words intact, so the text reads naturally; 'auto' would put
+        // aria-label on <p>/<div>, which is a prohibited ARIA attribute there
+        aria: 'none',
         autoSplit: true,
         onSplit(self) {
+          // under the preloader: park the lines below their masks so nothing shows through
+          // the opening aperture; the effect re-runs (same commit, no flash) once it's done
+          if (waiting) return gsap.set(self.lines, { yPercent: motion.line.from });
           return gsap.from(self.lines, {
             yPercent: motion.line.from,
             duration: motion.line.duration,

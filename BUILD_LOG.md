@@ -168,3 +168,33 @@ All ten matched by filename prefix; every pixel size matches Section 2a. No grad
 - Success copy uses the neutral "We'll be in touch shortly." The "within one business day" promise isn't confirmed (open question 7).
 - In production with no keys set, the API still returns success (so the UI never breaks) but logs a warning. **Before launch, set the two env vars**, or leads only end up in server logs.
 - A filled honeypot shows a normal success message, so bots learn nothing.
+
+---
+
+## Phase 7 — Image pipeline + performance pass
+
+**Image pipeline** (built in Phase 2, see there): `npm run images` → AVIF + WebP at 640/1280/1920/2560 (+3200 for the hero), capped at each source's width, into `public/images/optimized/` (56 files, 3.0 MB). Blur placeholders + intrinsic sizes in `src/content/image-manifest.json`. Skips existing outputs; a missing source prints a warning and keeps the existing outputs; `GENERATE_PLACEHOLDERS=1` writes a cream→sand gradient for a missing source. `npm run build` never touches the raw PNGs. `next.config` `images.unoptimized: true`; `<Picture>` emits `<picture>` + `srcset`/`sizes`, width/height, blur background; hero has `fetchPriority="high"` + `<link rel=preload imagesrcset>`; everything else is lazy.
+
+**Lighthouse (mobile, `npm run build && npm start`, `bash scripts/lighthouse.sh`)**
+
+| Page | Perf | A11y | Best Pr. | SEO | LCP | CLS |
+|---|---|---|---|---|---|---|
+| / | 98 | 100 | 100 | 100 | 0.9 s | 0.01 |
+| /services | 90 | 100 | 100 | 100 | 3.6 s | 0.005 |
+| /projects | 90 | 100 | 100 | 100 | 3.7 s | 0.004 |
+| /projects/kitchen-skylights | 100 | 100 | 100 | 100 | 0.9 s | 0 |
+| /about | 90 | 100 | 100 | 100 | 3.6 s | 0.004 |
+| /contact | 100 | 100 | 100 | 100 | 0.8 s | 0.005 |
+
+HTML reports are in `qa/lighthouse/*.report.html`. Services/Projects/About sit right at 90: their LCP is a portrait image below a cream text hero, and Lantern's simulated slow-4G timing is what's left (observed LCP unthrottled is ~0.1–0.2 s). Expect ±2 run-to-run variance.
+
+**First run was Home 72 / A11y 92.** Fixes, in order:
+1. **Preloader rebuilt to stop hurting LCP.** It held a duplicate hero `<img>` that only became visible on exit, so it became the LCP element (+1.6 s render delay, 5.4 s simulated). Now the overlay is the box-shadow of the aperture itself; on exit the aperture scales to the viewport and the *real* page shows through. No duplicate image; inner pages reveal themselves the same way. Home LCP 5.4 s → 0.9 s.
+2. **Preloader only plays when a session starts on Home.** Landing directly on an inner page (e.g. from search) skips it and marks the session. A contractor visitor arriving on /services shouldn't wait 2.5 s; the brand moment belongs to the homepage. (Logged as a decision; easy to revert in `layout.tsx`'s inline script.)
+3. Above-the-fold images on Services/Projects/About: `priority` (eager + high fetch priority), preloaded in `<head>`, and **no clip-path reveal** (they keep the 1.15 → 1 scale-in), so they paint from HTML instead of waiting for JS.
+4. Dropped the unused Newsreader italic (−140 KB) and stopped preloading the 129 KB variable serif, so it doesn't compete with the LCP image. The size-adjusted fallback keeps CLS at ~0.
+5. LightDrift animated `left`/`top`, which caused a 0.12 CLS on Contact. It's now transform-only.
+6. A11y: SplitText `aria: 'none'` (its default put `aria-label` on `<p>`, which isn't allowed); project-card links no longer override their visible text with `aria-label`; Prev → "Previous" so labels contain the visible text; Contact `<dl>` restructured (dt/dd pairs as direct `div` children); footer contact links got ≥24 px tap targets; project filter buttons use `ink-60` instead of 60% opacity (was 4.39:1).
+7. While re-checking the preloader frames, found that the hero headline was visible through the opening aperture. `RevealText immediate` now parks its lines below the masks until the preloader completes.
+
+**Preloader timing** (`node scripts/qa-preloader.mjs`): progress 1.2 s min / 1.8 s max (hero image is cached locally, so 1.2 s), then a 0.2 s fade + 0.9 s aperture exit. The overlay is removed ≈2.5 s after navigation. Same-session reload: skipped (no paint). Reduced motion: removed ≈0.5 s after navigation (300 ms fade).

@@ -11,18 +11,21 @@ type Props = {
   sizes?: string;
   tone?: 'light' | 'dark';
   headingLevel?: 'h2' | 'h3';
+  /** above-the-fold card: load eagerly with high priority (LCP) */
+  priority?: boolean;
 };
 
 /** Large-format card: image, serif name, location label and a "View project" roll link. Whole card is one link. */
-export function ProjectCard({ project, aspect = 'aspect-[4/3]', sizes = '(min-width: 768px) 50vw, 100vw', tone = 'light', headingLevel: H = 'h3' }: Props) {
+export function ProjectCard({ project, aspect = 'aspect-[4/3]', sizes = '(min-width: 768px) 50vw, 100vw', tone = 'light', headingLevel: H = 'h3', priority = false }: Props) {
   return (
     <article className="group">
-      <Link href={'/projects/' + project.slug} className="roll-trigger block" aria-label={project.name + ', ' + project.location + ' — view project'}>
-        <RevealImage className={aspect + ' w-full'}>
+      <Link href={'/projects/' + project.slug} className="roll-trigger block">
+        <RevealImage className={aspect + ' w-full'} clip={!priority}>
           <Picture
             name={project.image}
             alt={project.imageAlt}
             sizes={sizes}
+            priority={priority}
             className="block h-full w-full"
             imgClassName="h-full w-full object-cover transition-transform duration-[1.2s] ease-lux group-hover:scale-[1.03]"
           />
@@ -32,7 +35,7 @@ export function ProjectCard({ project, aspect = 'aspect-[4/3]', sizes = '(min-wi
             <p className={'type-label ' + (tone === 'light' ? 'text-cream-70' : 'text-ink-60')}>{project.location}</p>
             <H className="type-display-md mt-2">{project.name}</H>
           </div>
-          <span className={'type-label btn-text mt-1 shrink-0 ' + (tone === 'light' ? 'text-cream' : 'text-ink')} aria-hidden="true">
+          <span className={'type-label btn-text mt-1 shrink-0 ' + (tone === 'light' ? 'text-cream' : 'text-ink')}>
             <TextRoll>{projectsSection.cardLink}</TextRoll>
           </span>
         </div>

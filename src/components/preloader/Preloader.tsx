@@ -1,32 +1,33 @@
 'use client';
-import { usePathname } from 'next/navigation';
 import { useEffect, useRef, useState } from 'react';
-import { Picture } from '@/components/media/Picture';
-import { hero } from '@/content/home';
 import { gsap, prefersReducedMotion } from '@/lib/gsap';
 import { motion } from '@/lib/motion';
 import { useLenis } from '@/components/motion/SmoothScroll';
 import { SESSION_KEY, usePreloader } from './PreloaderContext';
 
 /**
- * First-visit-per-session preloader. The overlay is server-rendered on top of the fully
- * rendered page (content is never removed from the HTML). An inline head script adds
- * `html.sp-skip-preloader` when the session already saw it, so repeat views never flash it,
- * and a CSS failsafe hides it after 4s if JS fails.
+ * First-visit-per-session preloader.
+ *
+ * The overlay is a transparent layer whose "ink" is the huge box-shadow of the aperture
+ * rectangle. On exit the aperture's inner fill fades and the rectangle scales up to the
+ * viewport, so the real, already-rendered page (the hero photo on Home) appears through
+ * a growing skylight. No duplicate image: the hero <img> underneath stays the LCP element.
+ *
+ * Server-rendered over the fully rendered page (nothing is removed from the HTML). An inline
+ * head script adds `html.sp-skip-preloader` when this session already saw it, `<noscript>`
+ * hides it, and a CSS failsafe fades it out after 4s if JS fails.
  */
 export function Preloader() {
   const { done, complete } = usePreloader();
-  // only the home page reveals its hero photo through the aperture; other pages reveal a cream fill
-  const isHome = usePathname() === '/';
-  const [showHero] = useState(isHome);
   const lenis = useLenis();
   const [gone, setGone] = useState(false);
   const root = useRef<HTMLDivElement>(null);
+  const frame = useRef<HTMLDivElement>(null);
+  const fill = useRef<HTMLDivElement>(null);
   const counter = useRef<HTMLSpanElement>(null);
   const glow = useRef<HTMLDivElement>(null);
-  const reveal = useRef<HTMLDivElement>(null);
 
-  // keep page locked while visible
+  // keep the page locked while visible
   useEffect(() => {
     if (done || gone) {
       lenis?.start();
@@ -61,7 +62,7 @@ export function Preloader() {
       complete();
     };
 
-    // ----- reduced motion: no counter, 300ms fade -----
+    // ----- reduced motion: no counter animation, 300ms fade -----
     if (prefersReducedMotion()) {
       const tw = gsap.to(el, { autoAlpha: 0, duration: motion.preloader.reducedFade, delay: 0.1, ease: 'none', onComplete: finish });
       return () => {
@@ -81,6 +82,22 @@ export function Preloader() {
     let shown = 0;
     let raf = 0;
     let exiting = false;
+    let exitTl: gsap.core.Timeline | null = null;
+
+    const exit = () => {
+      const f = frame.current!;
+      const r = f.getBoundingClientRect();
+      // overshoot slightly so the opening fully clears the viewport edges
+      const sx = (window.innerWidth / r.width) * 1.04;
+      const sy = (window.innerHeight / r.height) * 1.04;
+      exitTl = gsap
+        .timeline({ onComplete: finish })
+        .to(el.querySelectorAll('[data-fade]'), { autoAlpha: 0, duration: motion.preloader.fade, ease: 'none' })
+        .to([fill.current, glow.current], { autoAlpha: 0, duration: 0.25, ease: 'none' }, '>-0.05')
+        .to(f, { borderColor: 'rgba(249,244,238,0)', duration: 0.3, ease: 'none' }, '<')
+        .to(f, { scaleX: sx, scaleY: sy, duration: motion.preloader.exit, ease: motion.ease.preloaderExit }, '<0.1');
+    };
+
     const loop = (now: number) => {
       const elapsed = now - t0;
       const linear = Math.min(1, elapsed / motion.preloader.min) * 100;
@@ -100,25 +117,6 @@ export function Preloader() {
     };
     raf = requestAnimationFrame(loop);
 
-    let exitTl: gsap.core.Timeline | null = null;
-    const exit = () => {
-      const r = reveal.current!;
-      const ap = el.querySelector<HTMLElement>('[data-aperture]')!;
-      const a = ap.getBoundingClientRect();
-      const vw = window.innerWidth;
-      const vh = window.innerHeight;
-      const inset = (t: number, rgt: number, b: number, l: number) => `inset(${t}px ${rgt}px ${b}px ${l}px)`;
-      const revealImg = r.querySelector('img');
-      exitTl = gsap
-        .timeline({ onComplete: finish })
-        .to(el.querySelectorAll('[data-fade]'), { autoAlpha: 0, duration: motion.preloader.fade, ease: 'none' })
-        .set(r, { autoAlpha: 1, clipPath: inset(a.top, vw - a.right, vh - a.bottom, a.left) })
-        .to(ap, { autoAlpha: 0, duration: 0.2 }, '<')
-        .to(r, { clipPath: inset(0, 0, 0, 0), duration: motion.preloader.exit, ease: motion.ease.preloaderExit }, '<')
-        .to(revealImg ?? {}, { scale: 1.08, duration: motion.preloader.exit, ease: motion.ease.preloaderExit }, '<')
-        .to(r, { autoAlpha: revealImg ? 1 : 0, duration: revealImg ? 0 : 0.3, ease: 'none' });
-    };
-
     return () => {
       // StrictMode / fast refresh: stop everything; the next run starts fresh
       cancelled = true;
@@ -132,29 +130,23 @@ export function Preloader() {
   if (gone) return null;
 
   return (
-    <div ref={root} className="preloader fixed inset-0 z-[100] bg-ink text-cream" aria-hidden="true">
-      {/* the hero, revealed through the growing aperture */}
-      <div ref={reveal} className={'invisible absolute inset-0 overflow-hidden ' + (showHero ? '' : 'bg-cream')} style={{ clipPath: 'inset(50% 50% 50% 50%)' }}>
-        {showHero && (
-          <>
-            <Picture name={hero.posterImage} alt="" className="block h-full w-full" imgClassName="h-full w-full scale-[1.12] object-cover" sizes="100vw" blur={false} priority />
-            <div className="absolute inset-0 bg-gradient-to-t from-shade-60 via-transparent to-transparent" />
-          </>
-        )}
+    <div ref={root} className="preloader fixed inset-0 z-[100] overflow-hidden text-cream" aria-hidden="true">
+      {/* the aperture: its box-shadow is the ink screen; scaling it up opens the skylight */}
+      <div
+        ref={frame}
+        className="absolute left-1/2 top-1/2 -ml-[45px] -mt-[30px] h-[60px] w-[90px] border border-cream-30 md:-ml-[60px] md:-mt-[40px] md:h-[80px] md:w-[120px]"
+        style={{ boxShadow: '0 0 0 200vmax #211A19', willChange: 'transform' }}
+      >
+        <div ref={fill} className="absolute inset-0 bg-ink" />
+        <div ref={glow} className="preloader-glow absolute inset-[6px] opacity-[0.15]" />
       </div>
-
-      <div className="absolute inset-0 flex flex-col items-center justify-center gap-6">
-        <div data-aperture className="relative h-[60px] w-[90px] border border-cream-30 md:h-[80px] md:w-[120px]">
-          <div ref={glow} className="absolute inset-[6px] opacity-[0.15] preloader-glow" />
-        </div>
-        <span data-fade className="type-label tabular-nums">
-          <span ref={counter}>000</span>
-        </span>
-      </div>
-      <p data-fade className="type-label-muted absolute bottom-gutter left-gutter text-cream-50">
+      <span data-fade className="type-label absolute left-1/2 top-1/2 mt-[54px] -translate-x-1/2 tabular-nums md:mt-[64px]">
+        <span ref={counter}>000</span>
+      </span>
+      <p data-fade className="type-label-muted absolute bottom-u-24 left-gutter text-cream-70">
         LET THE LIGHT IN
       </p>
-      <p data-fade className="type-label-muted absolute bottom-gutter right-gutter text-cream-50">
+      <p data-fade className="type-label-muted absolute bottom-u-24 right-gutter text-cream-70">
         SAN DIEGO COUNTY
       </p>
     </div>

@@ -33,8 +33,8 @@ export default function ContactPage() {
             </RevealText>
             <p className="type-body-lg mt-u-48 max-w-[40ch]">{contactPage.intro}</p>
 
-            <dl className="mt-u-64">
-              <div className="border-t border-ink-10 py-u-16">
+            <dl className="mt-u-64 grid grid-cols-1 gap-x-grid border-b border-ink-10 sm:grid-cols-2">
+              <div className="border-t border-ink-10 py-u-16 sm:col-span-2">
                 <dt className="type-label-muted text-ink-60">{labels.phone}</dt>
                 <dd className="mt-2">
                   <a href={site.phone.href} className="roll-trigger type-display-lg tabular-nums" aria-label={'Call ' + site.phone.display}>
@@ -42,34 +42,30 @@ export default function ContactPage() {
                   </a>
                 </dd>
               </div>
-              <div className="grid grid-cols-1 gap-x-grid border-t border-ink-10 py-u-16 sm:grid-cols-2">
-                <div>
-                  <dt className="type-label-muted text-ink-60">{labels.email}</dt>
-                  <dd className="type-body-lg mt-2">
-                    <a href={'mailto:' + site.email} className="break-all underline decoration-ink-10 underline-offset-4 hover:decoration-ink">
-                      {site.email}
-                    </a>
-                  </dd>
-                </div>
-                <div className="mt-u-16 sm:mt-0">
-                  <dt className="type-label-muted text-ink-60">{labels.address}</dt>
-                  <dd className="type-body-lg mt-2 not-italic">
-                    {site.address.street}
-                    <br />
-                    {site.address.city}, {site.address.region} {site.address.postalCode}
-                  </dd>
-                </div>
+              <div className="border-t border-ink-10 py-u-16">
+                <dt className="type-label-muted text-ink-60">{labels.email}</dt>
+                <dd className="type-body-lg mt-2">
+                  <a href={'mailto:' + site.email} className="inline-block break-all py-1 underline decoration-ink-10 underline-offset-4 hover:decoration-ink">
+                    {site.email}
+                  </a>
+                </dd>
               </div>
-              <div className="grid grid-cols-1 gap-x-grid border-y border-ink-10 py-u-16 sm:grid-cols-2">
-                <div>
-                  <dt className="type-label-muted text-ink-60">{labels.area}</dt>
-                  <dd className="type-body-lg mt-2">{site.serviceArea}</dd>
-                </div>
-                <div className="mt-u-16 sm:mt-0">
-                  <dt className="type-label-muted text-ink-60">{labels.hours}</dt>
-                  {/* TODO(client): business hours (open question 4) */}
-                  <dd className="type-body-lg mt-2">{site.hours}</dd>
-                </div>
+              <div className="border-t border-ink-10 py-u-16">
+                <dt className="type-label-muted text-ink-60">{labels.address}</dt>
+                <dd className="type-body-lg mt-2">
+                  {site.address.street}
+                  <br />
+                  {site.address.city}, {site.address.region} {site.address.postalCode}
+                </dd>
+              </div>
+              <div className="border-t border-ink-10 py-u-16">
+                <dt className="type-label-muted text-ink-60">{labels.area}</dt>
+                <dd className="type-body-lg mt-2">{site.serviceArea}</dd>
+              </div>
+              <div className="border-t border-ink-10 py-u-16">
+                <dt className="type-label-muted text-ink-60">{labels.hours}</dt>
+                {/* TODO(client): business hours (open question 4) */}
+                <dd className="type-body-lg mt-2">{site.hours}</dd>
               </div>
             </dl>
           </div>
