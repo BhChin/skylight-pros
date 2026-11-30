@@ -1,7 +1,7 @@
 'use client';
 import { useEffect, useRef, useState } from 'react';
 import { getImage, imageSrc } from '@/components/media/Picture';
-import { gsap, prefersReducedMotion, ScrollTrigger } from '@/lib/gsap';
+import { gsap, prefersReducedMotion, ScrollTrigger, isRendered } from '@/lib/gsap';
 import { useIsoLayoutEffect } from '@/lib/useIsoLayoutEffect';
 
 type Props = {
@@ -84,7 +84,7 @@ export function ShadowOverlay({ variant, tone = 'light', opacity, flip = false, 
   useIsoLayoutEffect(() => {
     const el = root.current;
     const s = sway.current;
-    if (!el || !s || prefersReducedMotion()) return;
+    if (!el || !s || prefersReducedMotion() || !isRendered(el)) return;
     const section = el.parentElement ?? el;
     const ctx = gsap.context(() => {
       // parallax on the outer layer

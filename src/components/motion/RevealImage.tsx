@@ -1,6 +1,6 @@
 'use client';
 import { useRef } from 'react';
-import { gsap, prefersReducedMotion } from '@/lib/gsap';
+import { gsap, prefersReducedMotion, isRendered } from '@/lib/gsap';
 import { motion } from '@/lib/motion';
 import { useIsoLayoutEffect } from '@/lib/useIsoLayoutEffect';
 
@@ -13,7 +13,7 @@ export function RevealImage({ children, className = '', delay = 0, clip = true }
   const ref = useRef<HTMLDivElement>(null);
   useIsoLayoutEffect(() => {
     const el = ref.current;
-    if (!el || prefersReducedMotion()) return;
+    if (!el || prefersReducedMotion() || !isRendered(el)) return;
     const inner = el.firstElementChild as HTMLElement | null;
     const ctx = gsap.context(() => {
       const tl = gsap.timeline({ delay, scrollTrigger: { trigger: el, start: motion.trigger.start, once: true } });

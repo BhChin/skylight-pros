@@ -1,6 +1,6 @@
 'use client';
 import { useRef } from 'react';
-import { gsap, prefersReducedMotion } from '@/lib/gsap';
+import { gsap, prefersReducedMotion, isRendered } from '@/lib/gsap';
 import { motion } from '@/lib/motion';
 import { useIsoLayoutEffect } from '@/lib/useIsoLayoutEffect';
 
@@ -13,7 +13,7 @@ export function Parallax({ children, className = '' }: { children: React.ReactNo
   const ref = useRef<HTMLDivElement>(null);
   useIsoLayoutEffect(() => {
     const el = ref.current;
-    if (!el || prefersReducedMotion()) return;
+    if (!el || prefersReducedMotion() || !isRendered(el)) return;
     const ctx = gsap.context(() => {
       gsap.fromTo(
         el,

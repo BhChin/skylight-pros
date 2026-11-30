@@ -25,3 +25,10 @@ export const prefersReducedMotion = () =>
   typeof window !== 'undefined' && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
 export { gsap, ScrollTrigger, SplitText, CustomEase, Flip };
+
+/**
+ * false for elements inside a display:none branch (e.g. the desktop-only or mobile-only variant
+ * of a section). Never create ScrollTriggers for those: they measure 0, `once` triggers fire and
+ * kill themselves during another trigger's refresh, and GSAP throws "reading 'end' of undefined".
+ */
+export const isRendered = (el: Element) => el.getClientRects().length > 0;

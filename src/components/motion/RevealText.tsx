@@ -1,6 +1,6 @@
 'use client';
 import { createElement, useRef } from 'react';
-import { gsap, prefersReducedMotion, SplitText } from '@/lib/gsap';
+import { gsap, prefersReducedMotion, SplitText, isRendered } from '@/lib/gsap';
 import { motion } from '@/lib/motion';
 import { useIsoLayoutEffect } from '@/lib/useIsoLayoutEffect';
 import { usePreloader } from '@/components/preloader/PreloaderContext';
@@ -25,7 +25,7 @@ export function RevealText({ as = 'h2', className, children, immediate = false, 
 
   useIsoLayoutEffect(() => {
     const el = ref.current;
-    if (!el) return;
+    if (!el || !isRendered(el)) return;
     const waiting = immediate && !done;
     const ctx = gsap.context(() => {
       if (prefersReducedMotion()) {
