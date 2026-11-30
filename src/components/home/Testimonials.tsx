@@ -99,14 +99,14 @@ export function Testimonials({ items = testimonials, startAt = 0, label = testim
 
           {!single && (
             <div className="mx-auto mt-u-64 flex max-w-md items-center justify-between border-t border-cream-30 pt-u-16">
-              <button type="button" className="roll-trigger type-label" onClick={() => go(-1)} aria-label="Previous testimonial">
+              <button type="button" className="roll-trigger type-button" onClick={() => go(-1)} aria-label="Previous testimonial">
                 <TextRoll>{testimonialsSection.prev}</TextRoll>
               </button>
               <p className="type-label tabular-nums" aria-label={`Testimonial ${index + 1} of ${items.length}`}>
                 <span className="text-daylight">{pad(index + 1)}</span>
                 <span className="text-cream-70"> / {pad(items.length)}</span>
               </p>
-              <button type="button" className="roll-trigger type-label" onClick={() => go(1)} aria-label="Next testimonial">
+              <button type="button" className="roll-trigger type-button" onClick={() => go(1)} aria-label="Next testimonial">
                 <TextRoll>{testimonialsSection.next}</TextRoll>
               </button>
             </div>

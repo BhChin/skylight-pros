@@ -49,8 +49,11 @@ const config: Config = {
         'display-lg': ['clamp(34.82px, 26.36px + 2.169vw, 57.6px)', { lineHeight: '0.8', letterSpacing: '-0.032em' }],
         'display-md': ['clamp(24.38px, 20.06px + 1.107vw, 36px)', { lineHeight: '1', letterSpacing: '-0.024em' }],
         'serif-sm': ['clamp(13.93px, 13.75px + 0.045vw, 14.4px)', { lineHeight: '1', letterSpacing: '0' }],
-        'body-lg': ['clamp(15.67px, 15.47px + 0.0505vw, 16.2px)', { lineHeight: '1.3333', letterSpacing: '-0.016em' }],
-        body: ['clamp(13.06px, 12.89px + 0.0421vw, 13.5px)', { lineHeight: '1.3333', letterSpacing: '-0.016em' }],
+        // Pass 3: body copy raised to 16–17px desktop / 15–16px mobile (was 13–16px)
+        'body-lg': ['clamp(16px, 15.63px + 0.0952vw, 17px)', { lineHeight: '1.3333', letterSpacing: '-0.016em' }],
+        body: ['clamp(15px, 14.63px + 0.0952vw, 16px)', { lineHeight: '1.3333', letterSpacing: '-0.016em' }],
+        // Pass 3: button / link labels, 12–13px tracked caps
+        button: ['clamp(12px, 11.63px + 0.0952vw, 13px)', { lineHeight: '1.2', letterSpacing: '0.08em' }],
         label: ['clamp(9.58px, 9.456px + 0.0309vw, 9.9px)', { lineHeight: '1.45', letterSpacing: '-0.008em' }],
       },
       spacing: {

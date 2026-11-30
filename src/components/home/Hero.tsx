@@ -59,7 +59,7 @@ export function Hero({ posterImage = hero.posterImage, videoSrc = hero.videoSrc 
         <div ref={fade} className="order-2 col-span-full flex flex-col items-start gap-u-24 md:order-1 md:col-span-4 md:col-start-1">
           <p className="type-body max-w-[34ch] text-cream">{hero.subline}</p>
           <div className="flex flex-wrap items-center gap-x-u-24 gap-y-u-16">
-            <Button href={cta.quote.href} label={cta.quote.label} tone="light" className="!h-10 !px-5" />
+            <Button href={cta.quote.href} label={cta.quote.label} tone="light" className="!px-7" />
             <Button href={site.phone.href} label={site.phone.display} variant="text" tone="light" ariaLabel={'Call ' + site.phone.display} />
           </div>
         </div>

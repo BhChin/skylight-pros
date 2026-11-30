@@ -34,13 +34,13 @@ export function StickyCallBar() {
       }`}
       aria-hidden={!show}
     >
-      <a href={site.phone.href} tabIndex={show ? 0 : -1} className="type-label flex h-14 items-center justify-center gap-2 bg-ink text-cream" aria-label={'Call ' + site.phone.display}>
+      <a href={site.phone.href} tabIndex={show ? 0 : -1} className="type-button flex h-14 items-center justify-center gap-2 bg-ink text-cream" aria-label={'Call ' + site.phone.display}>
         <svg aria-hidden="true" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6">
           <path d="M5 3h4l2 5-2.5 1.5a11 11 0 0 0 6 6L16 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 5a2 2 0 0 1 2-2Z" />
         </svg>
         {cta.stickyCall.label}
       </a>
-      <Link href={cta.stickyQuote.href} tabIndex={show ? 0 : -1} className="type-label flex h-14 items-center justify-center bg-cream text-ink">
+      <Link href={cta.stickyQuote.href} tabIndex={show ? 0 : -1} className="type-button flex h-14 items-center justify-center bg-cream text-ink">
         {cta.stickyQuote.label}
       </Link>
     </div>

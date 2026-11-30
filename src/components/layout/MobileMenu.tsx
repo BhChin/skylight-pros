@@ -104,7 +104,7 @@ export function MobileMenu() {
     >
       <div className="grid-site h-14 items-center">
         <span className="type-label col-span-2">{site.wordmark}</span>
-        <button type="button" data-menu-close className="roll-trigger type-label col-span-2 justify-self-end" onClick={close}>
+        <button type="button" data-menu-close className="roll-trigger type-button col-span-2 justify-self-end" onClick={close}>
           <TextRoll>CLOSE</TextRoll>
         </button>
       </div>

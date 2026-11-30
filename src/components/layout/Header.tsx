@@ -65,7 +65,7 @@ export function Header() {
                 const active = pathname === item.href || pathname.startsWith(item.href + '/');
                 return (
                   <li key={item.href}>
-                    <Link href={item.href} className={`roll-trigger type-label relative ${active ? 'after:absolute after:-bottom-1.5 after:left-0 after:h-px after:w-full after:bg-daylight' : ''}`} aria-current={active ? 'page' : undefined}>
+                    <Link href={item.href} className={`roll-trigger type-button relative ${active ? 'after:absolute after:-bottom-1.5 after:left-0 after:h-px after:w-full after:bg-daylight' : ''}`} aria-current={active ? 'page' : undefined}>
                       <TextRoll>{item.label}</TextRoll>
                     </Link>
                   </li>
@@ -84,13 +84,13 @@ export function Header() {
           </Link>
 
           <div className="col-span-2 flex items-center justify-end gap-u-24 md:col-span-5 md:col-start-8">
-            <a href={site.phone.href} className="roll-trigger type-label hidden tabular-nums md:inline-flex" aria-label={'Call ' + site.phone.display}>
+            <a href={site.phone.href} className="roll-trigger type-button hidden tabular-nums md:inline-flex" aria-label={'Call ' + site.phone.display}>
               <TextRoll>{site.phone.display}</TextRoll>
             </a>
             <Button href={cta.quoteShort.href} label={cta.quoteShort.label} tone={darkScheme ? 'dark' : 'light'} className="!hidden !h-10 md:!inline-flex" />
             <button
               type="button"
-              className="roll-trigger type-label md:hidden"
+              className="roll-trigger type-button md:hidden"
               aria-expanded={menuOpen}
               aria-controls="mobile-menu"
               onClick={() => setMenuOpen(true)}

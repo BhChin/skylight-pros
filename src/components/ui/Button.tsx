@@ -11,7 +11,7 @@ type AsButton = Common & { href?: undefined; onClick?: () => void; type?: 'butto
 
 export function Button(props: AsLink | AsButton) {
   const { label, variant = 'solid', tone = 'light', className = '', arrow = false, ariaLabel } = props;
-  const base = 'roll-trigger group inline-flex items-center gap-3 type-label transition-colors duration-300';
+  const base = 'roll-trigger group inline-flex items-center gap-3 type-button transition-colors duration-300';
   const styles =
     variant === 'solid'
       ? `btn-solid justify-center h-12 px-6 ${tone === 'light' ? 'bg-cream text-ink hover:bg-daylight' : 'bg-ink text-cream hover:bg-ink-hover'}`

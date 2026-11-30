@@ -79,6 +79,9 @@
   .type-label {
     @apply font-sans text-label font-bold uppercase;
   }
+  .type-button {
+    @apply font-sans text-button font-bold uppercase;
+  }
   .type-label-muted {
     @apply font-sans text-label font-medium uppercase;
   }
