@@ -52,8 +52,10 @@ const config: Config = {
         // Pass 3: body copy raised to 16–17px desktop / 15–16px mobile (was 13–16px)
         'body-lg': ['clamp(16px, 15.63px + 0.0952vw, 17px)', { lineHeight: '1.3333', letterSpacing: '-0.016em' }],
         body: ['clamp(15px, 14.63px + 0.0952vw, 16px)', { lineHeight: '1.3333', letterSpacing: '-0.016em' }],
-        // Pass 3: button / link labels, 12–13px tracked caps
-        button: ['clamp(12px, 11.63px + 0.0952vw, 13px)', { lineHeight: '1.2', letterSpacing: '0.08em' }],
+        // Pass 4: button / link labels, 11–12px, weight 500, 0.16em tracked caps (was 12–13px bold)
+        button: ['clamp(11px, 10.63px + 0.0952vw, 12px)', { lineHeight: '1.2', letterSpacing: '0.16em' }],
+        // Pass 4: nav links, 11–12px, 0.14em
+        nav: ['clamp(11px, 10.63px + 0.0952vw, 12px)', { lineHeight: '1.2', letterSpacing: '0.14em' }],
         label: ['clamp(9.58px, 9.456px + 0.0309vw, 9.9px)', { lineHeight: '1.45', letterSpacing: '-0.008em' }],
       },
       spacing: {
@@ -73,7 +75,10 @@ const config: Config = {
       },
       gap: { grid: fluid.u16 },
       transitionTimingFunction: {
-        lux: 'cubic-bezier(0.25, 1, 0.5, 1)',
+        // Pass 4: "lux" is the site's main in-out ease; out3 = GSAP power3.out (underline / fill wipes)
+        lux: 'cubic-bezier(0.65, 0, 0.35, 1)',
+        out3: 'cubic-bezier(0.215, 0.61, 0.355, 1)',
+        out4: 'cubic-bezier(0.165, 0.84, 0.44, 1)',
         'lux-in-out': 'cubic-bezier(0.75, 0, 0.25, 1)',
       },
       maxWidth: { copy: '40ch' },

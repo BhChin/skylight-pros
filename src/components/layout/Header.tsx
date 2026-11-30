@@ -3,19 +3,21 @@ import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { useEffect, useState } from 'react';
 import { Button } from '@/components/ui/Button';
-import { TextRoll } from '@/components/ui/TextRoll';
+import { Logo } from '@/components/ui/Logo';
 import { cta, nav, site } from '@/content/site';
 import { MobileMenu } from './MobileMenu';
 import { isDarkHeroPath, useUI } from './UIContext';
 
 /**
- * Transparent over the first section, solid after ~80px (ink on dark-hero pages,
- * cream on light ones). Hides on scroll down, reappears on scroll up.
+ * Pass 4. `1fr auto 1fr` grid so the logo is truly centred whatever the side widths:
+ * links left · serif logo centre · phone + outline quote button right. Mobile: logo left, MENU right.
+ * Transparent (88px) at the top; past 80px it eases to 68px of ink glass. Hides on scroll down,
+ * shows on scroll up, both eased (see globals.css → .site-header).
  */
 export function Header() {
   const pathname = usePathname();
   const { menuOpen, setMenuOpen } = useUI();
-  const [solid, setSolid] = useState(false);
+  const [glass, setGlass] = useState(false);
   const [hidden, setHidden] = useState(false);
   const darkHero = isDarkHeroPath(pathname);
 
@@ -25,7 +27,7 @@ export function Header() {
     const update = () => {
       raf = 0;
       const y = window.scrollY;
-      setSolid(y > 80);
+      setGlass(y > 80);
       if (Math.abs(y - last) > 6) {
         setHidden(y > last && y > 240);
         last = y;
@@ -45,28 +47,25 @@ export function Header() {
   // close the menu on navigation
   useEffect(() => setMenuOpen(false), [pathname, setMenuOpen]);
 
-  // colour scheme: dark text only on light pages while transparent or solid-cream
-  const darkScheme = !darkHero; // light pages → ink text on cream
-  const bg = solid ? (darkScheme ? 'bg-cream/95 border-ink-10' : 'bg-ink/95 border-cream-30') : 'bg-transparent border-transparent';
-  const fg = darkScheme ? 'text-ink' : 'text-cream';
+  // ink text only while transparent over a light (cream) page top; the glass is always dark
+  const inkText = !darkHero && !glass;
 
   return (
     <>
       <header
-        className={`fixed inset-x-0 top-0 z-50 border-b backdrop-blur-[2px] transition-[transform,background-color,border-color] duration-500 ease-lux ${bg} ${fg} ${
-          hidden && !menuOpen ? '-translate-y-full' : 'translate-y-0'
-        }`}
+        data-glass={glass}
+        data-hidden={hidden && !menuOpen}
+        className={'site-header fixed inset-x-0 top-0 z-50 ' + (inkText ? 'text-ink' : 'text-cream')}
       >
-        {/* Lenval-style: links left · wordmark centred · actions right. Mobile: wordmark left, MENU right. */}
-        <div className="grid-site h-14 items-center md:h-16">
-          <nav aria-label="Main" className="hidden md:col-span-5 md:block">
+        <div className="site-header-row grid grid-cols-[1fr_auto] items-center px-gutter md:grid-cols-[1fr_auto_1fr]">
+          <nav aria-label="Main" className="hidden md:block">
             <ul className="flex gap-u-32">
               {nav.map((item) => {
                 const active = pathname === item.href || pathname.startsWith(item.href + '/');
                 return (
                   <li key={item.href}>
-                    <Link href={item.href} className={`roll-trigger type-button relative ${active ? 'after:absolute after:-bottom-1.5 after:left-0 after:h-px after:w-full after:bg-daylight' : ''}`} aria-current={active ? 'page' : undefined}>
-                      <TextRoll>{item.label}</TextRoll>
+                    <Link href={item.href} className="nav-link link-draw type-nav pt-1.5" aria-current={active ? 'page' : undefined}>
+                      {item.label}
                     </Link>
                   </li>
                 );
@@ -74,28 +73,23 @@ export function Header() {
             </ul>
           </nav>
 
-          <Link
-            href="/"
-            className="wordmark col-span-2 justify-self-start md:col-span-2 md:col-start-6 md:justify-self-center"
-            aria-label={site.name + ' home'}
-          >
-            {/* TODO(replace): real logo SVG — letter-spaced wordmark until then */}
-            {site.wordmark}
+          <Link href="/" className="justify-self-start transition-opacity duration-500 hover:opacity-80 md:justify-self-center" aria-label={site.name + ' home'}>
+            <Logo />
           </Link>
 
-          <div className="col-span-2 flex items-center justify-end gap-u-24 md:col-span-5 md:col-start-8">
-            <a href={site.phone.href} className="roll-trigger type-button hidden tabular-nums md:inline-flex" aria-label={'Call ' + site.phone.display}>
-              <TextRoll>{site.phone.display}</TextRoll>
+          <div className="flex items-center justify-end gap-u-32">
+            <a href={site.phone.href} className="nav-link link-draw type-nav hidden pt-1.5 tabular-nums md:inline-flex" aria-label={'Call ' + site.phone.display}>
+              {site.phone.display}
             </a>
-            <Button href={cta.quoteShort.href} label={cta.quoteShort.label} tone={darkScheme ? 'dark' : 'light'} className="!hidden !h-10 md:!inline-flex" />
+            <Button href={cta.quoteShort.href} label={cta.quoteShort.label} tone={inkText ? 'dark' : 'light'} size="nav" className="!hidden md:!inline-flex" />
             <button
               type="button"
-              className="roll-trigger type-button md:hidden"
+              className="nav-link link-draw type-nav pt-1.5 md:hidden"
               aria-expanded={menuOpen}
               aria-controls="mobile-menu"
               onClick={() => setMenuOpen(true)}
             >
-              <TextRoll>MENU</TextRoll>
+              Menu
             </button>
           </div>
         </div>

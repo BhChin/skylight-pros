@@ -25,8 +25,8 @@ export default function ServicesPage() {
       <PreloadImage name={services[0].image} sizes="(min-width: 768px) 42vw, 100vw" />
       <PageHero label={servicesPage.label} headline={servicesPage.headline} intro={servicesPage.intro} align="left" overlay="olive">
         <div className="mt-u-32 flex flex-wrap items-center gap-x-u-32 gap-y-u-16">
-          <Button href={cta.quote.href} label={cta.quote.label} tone="dark" />
-          <Button href={site.phone.href} label={site.phone.display} variant="text" tone="dark" ariaLabel={'Call ' + site.phone.display} />
+          <Button href={cta.quote.href} label={cta.quote.label} tone="dark" arrow />
+          <Button href={site.phone.href} label={'Call ' + site.phone.display} variant="text" tone="dark" />
         </div>
       </PageHero>
 

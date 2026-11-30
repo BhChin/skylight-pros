@@ -75,8 +75,8 @@ export default function ProjectPage({ params }: Params) {
             </RevealText>
             <p className="type-body-lg mt-u-48 max-w-[52ch]">{p.story}</p>
             <div className="mt-u-48 flex flex-wrap items-center gap-x-u-32 gap-y-u-16">
-              <Button href={cta.quote.href} label="Plan a project like this" tone="dark" />
-              <Button href={site.phone.href} label={site.phone.display} variant="text" tone="dark" ariaLabel={'Call ' + site.phone.display} />
+              <Button href={cta.quote.href} label="Plan a project like this" tone="dark" arrow />
+              <Button href={site.phone.href} label={'Call ' + site.phone.display} variant="text" tone="dark" />
             </div>
           </div>
         </div>

@@ -84,9 +84,10 @@ export function Hero({ posterImage = hero.posterImage, videoSrc = hero.videoSrc 
       <div ref={content} className="grid-site relative items-end gap-y-u-48 pb-u-96 pt-40 md:pb-u-64">
         <div ref={fade} className="order-2 col-span-full flex flex-col items-start gap-u-24 md:order-1 md:col-span-4 md:col-start-1">
           <p className="type-body max-w-[34ch] text-cream">{hero.subline}</p>
+          {/* Pass 4: outline primary + text link, spaced like the label → headline gap (u-24) */}
           <div className="flex flex-wrap items-center gap-x-u-24 gap-y-u-16">
-            <Button href={cta.quote.href} label={cta.quote.label} tone="light" className="!px-7" />
-            <Button href={site.phone.href} label={site.phone.display} variant="text" tone="light" ariaLabel={'Call ' + site.phone.display} />
+            <Button href={cta.quote.href} label={cta.quote.label} tone="light" arrow />
+            <Button href={site.phone.href} label={'Call ' + site.phone.display} variant="text" tone="light" />
           </div>
         </div>
         <div className="order-1 col-span-full md:order-2 md:col-span-6 md:col-start-7 md:text-right">
@@ -97,13 +98,6 @@ export function Hero({ posterImage = hero.posterImage, videoSrc = hero.videoSrc 
             {hero.headline[1]}
           </RevealText>
         </div>
-      </div>
-
-      <div className="pointer-events-none absolute bottom-u-24 left-1/2 hidden -translate-x-1/2 flex-col items-center gap-3 md:flex" aria-hidden="true">
-        <span className="type-label">{hero.scrollCue}</span>
-        <span className="relative block h-10 w-px overflow-hidden bg-cream-30">
-          <span className="absolute inset-x-0 top-0 h-1/2 animate-[scrollcue_2.2s_cubic-bezier(0.75,0,0.25,1)_infinite] bg-cream" />
-        </span>
       </div>
 
       {process.env.NODE_ENV === 'development' && !videoSrc && (

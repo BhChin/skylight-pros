@@ -24,8 +24,8 @@ export function ClosingCTA() {
                 </RevealText>
                 <p className="type-body-lg mt-u-48">{closingCta.subline}</p>
                 <div className="mt-u-32 flex flex-wrap items-center gap-x-u-32 gap-y-u-16">
-                  <Button href={cta.quote.href} label={cta.quote.label} tone="light" />
-                  <Button href={site.phone.href} label={site.phone.display} variant="text" tone="light" ariaLabel={'Call ' + site.phone.display} />
+                  <Button href={cta.quote.href} label={cta.quote.label} tone="light" arrow />
+                  <Button href={site.phone.href} label={'Call ' + site.phone.display} variant="text" tone="light" />
                 </div>
               </div>
             </div>

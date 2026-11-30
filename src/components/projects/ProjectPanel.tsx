@@ -2,7 +2,6 @@ import Link from 'next/link';
 import { Picture } from '@/components/media/Picture';
 import { Parallax } from '@/components/motion/Parallax';
 import { RevealImage } from '@/components/motion/RevealImage';
-import { TextRoll } from '@/components/ui/TextRoll';
 import type { Project } from '@/content/projects';
 import { projectsSection } from '@/content/projects';
 
@@ -22,7 +21,7 @@ export function ProjectPanel({ project, titleAt = 'bottom-left', aspect = 'aspec
   const right = titleAt === 'bottom-right';
   return (
     <article className="group relative">
-      <Link href={'/projects/' + project.slug} className="roll-trigger relative block">
+      <Link href={'/projects/' + project.slug} className="relative block">
         <RevealImage className={aspect + ' w-full'}>
           <Parallax>
             <Picture
@@ -38,9 +37,7 @@ export function ProjectPanel({ project, titleAt = 'bottom-left', aspect = 'aspec
         <div className={'absolute bottom-0 flex max-w-[90%] flex-col gap-2 p-u-16 text-cream md:p-u-24 ' + (right ? 'right-0 items-end text-right' : 'left-0 items-start')}>
           <p className="type-label">{project.location}</p>
           <h3 className="type-display-md">{project.name}</h3>
-          <span className="type-label btn-text mt-1">
-            <TextRoll>{projectsSection.cardLink}</TextRoll>
-          </span>
+          <span className="link-line type-button mt-1">{projectsSection.cardLink}</span>
         </div>
       </Link>
     </article>

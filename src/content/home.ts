@@ -11,7 +11,6 @@ export const hero = {
   // for reduced motion and Save-Data; the video fades in over it once it is playing.
   videoSrc: '/videos/hero.mp4' as string | undefined,
   alt: 'Looking up through a deep plaster light well to a timber-framed skylight, palm fronds against a pale sky',
-  scrollCue: 'SCROLL TO EXPLORE',
 };
 
 export const intro = {

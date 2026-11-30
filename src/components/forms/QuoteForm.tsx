@@ -162,7 +162,7 @@ export function QuoteForm() {
       </div>
 
       <div className="mt-u-48 flex flex-wrap items-center gap-u-24">
-        <Button type="submit" label={status === 'loading' ? copy.sending : copy.submit} tone="dark" disabled={status === 'loading'} className="min-w-[12rem] disabled:cursor-wait disabled:opacity-80" />
+        <Button type="submit" label={status === 'loading' ? copy.sending : copy.submit} tone="dark" arrow disabled={status === 'loading'} className="min-w-[12rem] disabled:cursor-wait disabled:opacity-80" />
         <p className="sr-only" aria-live="polite">
           {status === 'loading' ? copy.sending : ''}
         </p>

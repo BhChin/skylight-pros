@@ -1,47 +1,69 @@
+'use client';
 import Link from 'next/link';
-import { TextRoll } from './TextRoll';
+import { useRef } from 'react';
+import { useMagnetic } from '@/lib/useMagnetic';
 
-type Variant = 'solid' | 'text';
-/** light = cream button / cream text (for dark sections), dark = ink (for cream sections) */
+/**
+ * Pass 4 button system (see globals.css → "Pass 4 button system").
+ * - primary: square 1px outline (cream 45% on dark / ink 35% on cream), fill wipes up on hover,
+ *   label crossfades, arrow nudges 4px; magnetic pull (≤6px) on fine pointers only.
+ * - text: tracked caps with a 30% hairline; a full line draws over it on hover.
+ * `solid` is kept as an alias of `primary` so older call sites keep working.
+ */
+type Variant = 'primary' | 'solid' | 'text';
+/** light = cream (for dark sections), dark = ink (for cream sections) */
 type Tone = 'light' | 'dark';
 
-type Common = { label: string; variant?: Variant; tone?: Tone; className?: string; arrow?: boolean; ariaLabel?: string };
+type Common = {
+  label: string;
+  variant?: Variant;
+  tone?: Tone;
+  size?: 'md' | 'nav';
+  className?: string;
+  arrow?: boolean;
+  ariaLabel?: string;
+};
 type AsLink = Common & { href: string; onClick?: () => void; type?: never; disabled?: never };
 type AsButton = Common & { href?: undefined; onClick?: () => void; type?: 'button' | 'submit'; disabled?: boolean };
 
+export function Arrow() {
+  return (
+    <svg aria-hidden="true" width="13" height="9" viewBox="0 0 13 9" className="btn-arrow" fill="none" stroke="currentColor" strokeWidth="1">
+      <path d="M0 4.5h12M8 .5l4 4-4 4" />
+    </svg>
+  );
+}
+
 export function Button(props: AsLink | AsButton) {
-  const { label, variant = 'solid', tone = 'light', className = '', arrow = false, ariaLabel } = props;
-  const base = 'roll-trigger group inline-flex items-center gap-3 type-button transition-colors duration-300';
-  const styles =
-    variant === 'solid'
-      ? `btn-solid justify-center h-12 px-6 ${tone === 'light' ? 'bg-cream text-ink hover:bg-daylight' : 'bg-ink text-cream hover:bg-ink-hover'}`
-      : `btn-text ${tone === 'light' ? 'text-cream' : 'text-ink'}`;
+  const { label, variant = 'primary', tone = 'light', size = 'md', className = '', arrow = false, ariaLabel } = props;
+  const primary = variant !== 'text';
+  const ref = useRef<HTMLElement>(null);
+  useMagnetic(ref, primary);
+
+  const cls = primary
+    ? `btn type-button ${tone === 'dark' ? 'btn--dark' : ''} ${size === 'nav' ? 'btn--nav' : ''} ${className}`
+    : `link-line type-button ${tone === 'dark' ? 'text-ink' : 'text-cream'} ${className}`;
   const content = (
     <>
-      <TextRoll>{label}</TextRoll>
-      {arrow && (
-        <svg aria-hidden="true" width="10" height="10" viewBox="0 0 10 10" className="shrink-0 transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5">
-          <path d="M1 9 9 1M3 1h6v6" stroke="currentColor" strokeWidth="1.2" fill="none" />
-        </svg>
-      )}
+      <span>{label}</span>
+      {arrow && <Arrow />}
     </>
   );
-  const cls = `${base} ${styles} ${className}`;
 
   if (props.href !== undefined) {
     const external = /^(tel:|mailto:|https?:)/.test(props.href);
     return external ? (
-      <a href={props.href} className={cls} onClick={props.onClick} aria-label={ariaLabel}>
+      <a ref={ref as React.Ref<HTMLAnchorElement>} href={props.href} className={cls} onClick={props.onClick} aria-label={ariaLabel}>
         {content}
       </a>
     ) : (
-      <Link href={props.href} className={cls} onClick={props.onClick} aria-label={ariaLabel}>
+      <Link ref={ref as React.Ref<HTMLAnchorElement>} href={props.href} className={cls} onClick={props.onClick} aria-label={ariaLabel}>
         {content}
       </Link>
     );
   }
   return (
-    <button type={props.type ?? 'button'} className={cls} onClick={props.onClick} disabled={props.disabled} aria-label={ariaLabel}>
+    <button ref={ref as React.Ref<HTMLButtonElement>} type={props.type ?? 'button'} className={cls} onClick={props.onClick} disabled={props.disabled} aria-label={ariaLabel}>
       {content}
     </button>
   );

@@ -2,11 +2,14 @@
 import Link from 'next/link';
 import { useEffect, useRef, useState } from 'react';
 import { Button } from '@/components/ui/Button';
-import { TextRoll } from '@/components/ui/TextRoll';
+import { Logo } from '@/components/ui/Logo';
 import { useLenis } from '@/components/motion/SmoothScroll';
 import { cta, nav, site } from '@/content/site';
 import { gsap, prefersReducedMotion } from '@/lib/gsap';
 import { useUI } from './UIContext';
+
+const CLOSED = 'circle(0% at calc(100% - 44px) 36px)';
+const OPEN = 'circle(150% at calc(100% - 44px) 36px)';
 
 /**
  * Full-screen solid-ink overlay (Lenval's computed menu: solid ink panel + 60% black dimmer,
@@ -34,8 +37,9 @@ export function MobileMenu() {
       if (reduced) {
         tl.from(el, { autoAlpha: 0, duration: 0.2, ease: 'none' });
       } else {
-        tl.fromTo(el, { clipPath: 'inset(0% 0% 100% 0%)' }, { clipPath: 'inset(0% 0% 0% 0%)', duration: 0.8, ease: 'luxInOut' })
-          .fromTo(el.querySelectorAll('[data-menu-link]'), { yPercent: 110 }, { yPercent: 0, duration: 1.2, stagger: 0.08, ease: 'lux' }, 0.35)
+        // Pass 4: a slow circle reveal from the MENU button (top-right)
+        tl.fromTo(el, { clipPath: CLOSED }, { clipPath: OPEN, duration: 0.8, ease: 'lux' })
+          .fromTo(el.querySelectorAll('[data-menu-link]'), { yPercent: 110 }, { yPercent: 0, duration: 1.2, stagger: 0.08, ease: 'power4.out' }, 0.3)
           .fromTo(el.querySelectorAll('[data-menu-fade]'), { autoAlpha: 0 }, { autoAlpha: 1, duration: 0.6, ease: 'none' }, 0.6);
       }
       // focus first link
@@ -48,7 +52,7 @@ export function MobileMenu() {
       document.documentElement.style.overflow = '';
       const tween = reduced
         ? gsap.to(el, { autoAlpha: 0, duration: 0.2, ease: 'none' })
-        : gsap.to(el, { clipPath: 'inset(0% 0% 100% 0%)', duration: 0.6, ease: 'luxInOut', onComplete: () => void gsap.set(el, { autoAlpha: 0 }) });
+        : gsap.to(el, { clipPath: CLOSED, duration: 0.7, ease: 'lux', onComplete: () => void gsap.set(el, { autoAlpha: 0 }) });
       returnFocus.current?.focus?.();
       return () => {
         tween.kill();
@@ -102,10 +106,10 @@ export function MobileMenu() {
       aria-hidden={!menuOpen}
       className="invisible fixed inset-0 z-[60] flex flex-col bg-ink text-cream opacity-0 md:hidden"
     >
-      <div className="grid-site h-14 items-center">
-        <span className="type-label col-span-2">{site.wordmark}</span>
-        <button type="button" data-menu-close className="roll-trigger type-button col-span-2 justify-self-end" onClick={close}>
-          <TextRoll>CLOSE</TextRoll>
+      <div className="flex h-[72px] items-center justify-between px-gutter">
+        <Logo />
+        <button type="button" data-menu-close className="link-draw type-nav pt-1.5" onClick={close}>
+          Close
         </button>
       </div>
 
@@ -122,7 +126,7 @@ export function MobileMenu() {
       </nav>
 
       <div data-menu-fade className="mt-auto px-gutter pb-u-32">
-        <Button href={cta.quote.href} label={cta.quote.label} tone="light" className="mb-u-48 w-full" onClick={close} />
+        <Button href={cta.quote.href} label={cta.quote.label} tone="light" arrow className="mb-u-48 w-full" onClick={close} />
         <div className="grid grid-cols-2 gap-x-grid border-t border-cream-30 pt-u-16">
           <div>
             <p className="type-label-muted text-cream-70">Call</p>

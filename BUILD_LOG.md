@@ -389,3 +389,28 @@ Spec: `polish-pass-4.md` (overrides pass 3's button guidance). Reviewed at 1440�
 - One token, `--gutter: clamp(20px, 3.5vw, 56px)` on `:root` (20px at 390, 50.4px at 1440). Tailwind's `gutter` spacing now resolves to `var(--gutter)`, so `grid-site`, `px-site`, the header, every section container, the footer, the mobile menu, the gallery's Swiper padding and the skip link all pick it up from one place. It was the measured Lenval `u8` (~7px).
 - Full-bleed media is untouched: project panels, the hero, the closing CTA and the gallery slides never used the gutter.
 - Dependencies checked: the Sun drawing's bleed (`-ml-[11vw]` / `-ml-[6vw]`) still clears the larger gutter, so it still bleeds off the left edge. Nothing else positioned itself against the old padding.
+
+## 2. Navigation
+- `1fr auto 1fr` grid (`site-header-row`, gutter padding), so the logo is centred whatever the side widths. Left: Services, Projects, About, Contact. Right: phone, then the quote button.
+- Links: new `type-nav` (11–12px, weight 500, caps, 0.14em), cream/ink at 85% opacity → 100% on hover. Hover is a 1px underline drawn from the left (`scaleX` 0 → 1, 0.5s power3.out) that retracts to the right on leave (`.link-draw`: the transform-origin flips between left and right). The text roll is gone from the nav: the underline replaces it, we don't do both. The current page keeps a permanent daylight underline.
+- Logo: `components/ui/Logo.tsx` (the only place to swap in a real logo). "SKYLIGHT PROS" in Newsreader, regular, 18–22px, tracked 0.18em, plus "SAN DIEGO" in the sans at 9px, 0.42em, centred under it. It's now the heaviest thing in the bar.
+- Quote: the outline button at the `nav` size (38px). Phone: weight 500, no underline at rest, draws on hover.
+- Scroll states (`.site-header`, CSS transitions, 0.6s power3.out): transparent and 88px (72 on mobile) at the top. Past 80px it's 68px (60 on mobile) of `rgba(33,26,25,0.55)` + `blur(18px) saturate(1.1)` with a hairline `rgba(249,244,238,0.08)` border. Hide-on-down / show-on-up uses the same eased transform, so it doesn't snap.
+- On cream-topped pages the bar starts with ink text and an ink-outline button, and switches to cream once the dark glass appears.
+- Mobile: serif logo left, "MENU" (500) right. The overlay opens with a circle `clip-path` growing from the MENU button (top-right, 0.8s lux) and closes the same way. The staggered serif links stay (now `power4.out`).
+- Animating the header row's height is the one layout-property transition on the site. It's a fixed 1-row element, so it has no reflow cost on the page.
+
+## 3. Buttons
+- `components/ui/Button.tsx` is now the single system (`variant: 'primary' | 'text'`; `solid` is kept as an alias so nothing breaks). CSS in `globals.css` → "Pass 4 button system".
+- **Primary:** transparent, square, 1px border, cream 45% (tone `light`, on dark) or ink 35% (tone `dark`, on cream). 11–12px / 500 / 0.16em caps, 16×30px padding (46px tall). Optional 1px-stroke → arrow, 8px from the label.
+  - Hover: a `::before` fill wipes up from the bottom (`scaleY`, origin bottom, 0.6s power3.out). The label crossfades to ink (or to cream on the ink variant), and the arrow moves 4px right.
+  - Leave: the origin flips to the top, so the fill exits through the top.
+  - Magnetic pull: `lib/useMagnetic.ts`, ≤6px toward the cursor via `gsap.quickTo`. It only runs with `(hover: hover) and (pointer: fine)` and no reduced motion.
+  - On cream sections the fill is ink and the label turns cream, the mirror of the spec's on-dark behaviour.
+- **Text link** (`.link-line`): the same type with a 30% hairline at rest; a full-opacity line draws over it left → right on hover. Used for the phone links, "View project", "Ask about…", "All projects", testimonial and gallery Previous / Next.
+- Hero: "Get a Free Quote →" (primary) + "Call (619) 339-9850" (text link), `gap-x-u-24`, the same gap as label → headline. The closing CTA, Services hero, project pages and the quote form's submit use the same pair or the primary.
+- All bold-700 button labels are gone. `type-button` is now `font-medium`, and the footer and legal links moved to it from the bold `type-label`. Focus: global daylight outline kept; the primary also shows its fill on `:focus-visible`.
+
+## 4. Scroll cue
+- "SCROLL TO EXPLORE", its line, the `scrollcue` keyframes and `hero.scrollCue` are deleted.
+- Side fix: with the bigger gutter, the skip link's `-200%` offset no longer hid it fully (a daylight sliver showed top-left). It now sits at `top-3` and is moved off by `100% + 24px`.

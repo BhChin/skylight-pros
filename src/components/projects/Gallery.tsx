@@ -4,7 +4,6 @@ import Swiper from 'swiper';
 import { A11y, Keyboard } from 'swiper/modules';
 import 'swiper/css';
 import { Picture } from '@/components/media/Picture';
-import { TextRoll } from '@/components/ui/TextRoll';
 
 const pad = (n: number) => String(n).padStart(2, '0');
 
@@ -44,11 +43,11 @@ export function Gallery({ images, label = 'Gallery' }: { images: { image: string
             <span className="text-daylight">{pad(index + 1)}</span>
             <span className="text-cream-70"> / {pad(images.length)}</span>
           </p>
-          <button type="button" className="roll-trigger type-label disabled:opacity-40" onClick={() => swiper.current?.slidePrev()} disabled={index === 0} aria-label="Previous image">
-            <TextRoll>Previous</TextRoll>
+          <button type="button" className="link-line type-button disabled:opacity-40" onClick={() => swiper.current?.slidePrev()} disabled={index === 0} aria-label="Previous image">
+            Previous
           </button>
-          <button type="button" className="roll-trigger type-label disabled:opacity-40" onClick={() => swiper.current?.slideNext()} disabled={index === images.length - 1} aria-label="Next image">
-            <TextRoll>Next</TextRoll>
+          <button type="button" className="link-line type-button disabled:opacity-40" onClick={() => swiper.current?.slideNext()} disabled={index === images.length - 1} aria-label="Next image">
+            Next
           </button>
         </div>
       </div>

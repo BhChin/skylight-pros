@@ -1,7 +1,6 @@
 import Link from 'next/link';
 import { Picture } from '@/components/media/Picture';
 import { RevealImage } from '@/components/motion/RevealImage';
-import { TextRoll } from '@/components/ui/TextRoll';
 import type { Project } from '@/content/projects';
 import { projectsSection } from '@/content/projects';
 
@@ -19,7 +18,7 @@ type Props = {
 export function ProjectCard({ project, aspect = 'aspect-[4/3]', sizes = '(min-width: 768px) 50vw, 100vw', tone = 'light', headingLevel: H = 'h3', priority = false }: Props) {
   return (
     <article className="group">
-      <Link href={'/projects/' + project.slug} className="roll-trigger block">
+      <Link href={'/projects/' + project.slug} className="block">
         <RevealImage className={aspect + ' w-full'} clip={!priority}>
           <Picture
             name={project.image}
@@ -35,9 +34,7 @@ export function ProjectCard({ project, aspect = 'aspect-[4/3]', sizes = '(min-wi
             <p className={'type-label ' + (tone === 'light' ? 'text-cream-70' : 'text-ink-60')}>{project.location}</p>
             <H className="type-display-md mt-2">{project.name}</H>
           </div>
-          <span className={'type-label btn-text mt-1 shrink-0 ' + (tone === 'light' ? 'text-cream' : 'text-ink')}>
-            <TextRoll>{projectsSection.cardLink}</TextRoll>
-          </span>
+          <span className={'link-line type-button mt-1 shrink-0 ' + (tone === 'light' ? 'text-cream' : 'text-ink')}>{projectsSection.cardLink}</span>
         </div>
       </Link>
     </article>

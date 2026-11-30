@@ -23,8 +23,8 @@ export function Footer() {
           <ul className="mt-u-16 space-y-1">
             {[{ label: 'Home', href: '/' }, ...nav].map((item) => (
               <li key={item.href}>
-                <Link href={item.href} className="roll-trigger type-label inline-block py-1.5">
-                  <TextRoll>{item.label}</TextRoll>
+                <Link href={item.href} className="link-draw type-button py-1.5">
+                  {item.label}
                 </Link>
               </li>
             ))}
@@ -73,8 +73,8 @@ export function Footer() {
         <ul className="col-span-2 flex justify-end gap-u-24 md:col-span-6">
           {footer.legal.map((l) => (
             <li key={l.href}>
-              <Link href={l.href} className="roll-trigger type-label-muted inline-block py-1.5 text-cream-70 hover:text-cream">
-                <TextRoll>{l.label}</TextRoll>
+              <Link href={l.href} className="link-draw type-button py-1.5 text-cream-70 transition-colors duration-500 hover:text-cream">
+                {l.label}
               </Link>
             </li>
           ))}
