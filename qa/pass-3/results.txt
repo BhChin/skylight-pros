@@ -1,0 +1,35 @@
+## Desktop 1440×900
+PASS  Process pinned for ~300vh (spacer 3600px = viewport + 300vh)
+PASS  no horizontal overflow (0px)
+PASS  Intro uses the shadow video on desktop
+  00-right-hero-title
+  01-inline-label-intro-title
+  02-center-credentials
+  03-split-work-title
+  04-center-right-sun-title
+PASS  Process step 1: active tab 01
+PASS  Process step 2: active tab 02
+PASS  Process step 3: active tab 03
+PASS  Process step 4: active tab 04
+PASS  clicking tab 03 scrolls to step 03 (active 03)
+PASS  pinned Process content fits in one viewport
+  05-right-process-title
+  06-center-client-testimonials
+  07-right-half-closing-title
+PASS  reduced motion (desktop): Process stacked, no pin
+PASS  reduced motion: still image instead of the shadow video
+
+## Mobile 390×844
+PASS  Process does not pin on mobile
+PASS  no horizontal overflow (0px)
+PASS  Intro uses the still (no video) on mobile
+  stacked Process height: 1365px (1.6 screens)
+PASS  inline label on the statement baseline (Δ 0.00px)
+PASS  sticky call bar clears the footer's last line (748 ≤ 787)
+
+## Contrast over shadow overlays (worst pixel under each text box)
+desktop: 31 text boxes over overlays checked
+mobile: 32 text boxes over overlays checked
+
+## Placement audit
+PASS  homepage: right → inline-label → center → split → center-right → right → center → right-half

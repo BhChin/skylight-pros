@@ -121,9 +121,9 @@ export function Process() {
   const step = processSteps[active];
 
   return (
-    <section ref={root} aria-labelledby="process-title" className="relative bg-cream text-ink">
+    <section ref={root} data-align="right" aria-labelledby="process-title" className="relative bg-cream text-ink">
       {/* ---------------------------------------------------------------- pinned (desktop) */}
-      <div data-pinned data-align="right" className="relative hidden h-[100svh] min-h-[640px] overflow-clip md:block motion-reduce:hidden">
+      <div data-pinned className="relative hidden h-[100svh] min-h-[640px] overflow-clip md:block md:motion-reduce:hidden">
         <ShadowOverlay variant="skylight" opacity={0.4} />
         <div className="grid-site relative h-full pb-u-48 pt-28">
           {/* image frame, cols 1–5 */}
@@ -159,7 +159,7 @@ export function Process() {
                       aria-label={`Step ${s.n}: ${s.title}`}
                       className={
                         'type-button flex h-9 min-w-[3rem] items-center justify-center border px-3 tabular-nums transition-colors duration-500 ' +
-                        (i === active ? 'border-daylight bg-daylight text-ink' : 'border-ink-10 text-ink-60 hover:border-ink-50 hover:text-ink')
+                        (i === active ? 'border-daylight bg-daylight text-ink' : 'border-ink-10 bg-cream/85 text-ink hover:border-ink-50')
                       }
                     >
                       {s.n}
@@ -202,7 +202,7 @@ export function Process() {
       </div>
 
       {/* ------------------------------------------------- stacked (mobile + reduced motion) */}
-      <div data-align="right" className="relative overflow-clip py-u-96 md:motion-safe:hidden">
+      <div className="relative overflow-clip py-u-96 md:motion-safe:hidden">
         <ShadowOverlay variant="skylight" opacity={0.4} />
         <div className="grid-site relative">
           <div className="col-span-full md:col-span-8 md:col-start-5 md:text-right">
