@@ -124,3 +124,29 @@ All ten matched by filename prefix; every pixel size matches Section 2a. No grad
 **Bugs found and fixed while checking screenshots**
 - In dev (React StrictMode) the preloader effect ran twice and the guard ref stopped the second run, so it never completed (only the CSS failsafe hid it). That left the page scroll-locked and the hero copy hidden. Rewrote the effect to cancel and restart cleanly.
 - `fetchpriority` → `fetchPriority` (React 18.3 warning). Added `app/icon.svg` (favicon 404).
+
+---
+
+## Phase 5 — Inner pages
+
+**Built**
+- `PageHero` (cream, ~60svh, one `h1`, line reveal after the preloader, optional LightDrift).
+- **/services**: hero (with quote + phone CTAs), six alternating image/copy blocks from `services.ts` (number, serif title, description, hairline bullet list, "Ask about …" link), dark repair band "Leaking or damaged skylight?" with the phone number at ~112px, closing CTA. Each block has an `id` anchor (`/services#repair`, etc.).
+- **/projects**: hero, filter row (All / Residential / Commercial, with counts, `aria-pressed`) animating with **GSAP Flip** (0.9s `InOut`, entering cards fade up, leaving cards fade out, ScrollTrigger refresh after). Asymmetric editorial slots (7 / 4-offset / 6-centred …).
+- **/projects/[slug]** (static params, `dynamicParams = false`): full-bleed parallax hero, spec table (`<dl>`), serif summary + story, CTAs, **Swiper** gallery (core + A11y + Keyboard modules, drag/swipe, Prev/Next rolls, `01 / 03`), next-project link, closing CTA. Dev-only banner: "PLACEHOLDER PROJECT: replace with real job photos before launch."
+- **/about**: hero, story (image + copy: family-run, in-house team, San Diego County, certified VELUX specialist; no years), values (Craft / Clean Work / No Leaks on ink), trust strip, one testimonial (Michael R., the "no leaks" review), closing CTA.
+- **/contact**: two columns. Left: "GET IN TOUCH" / "Talk / With Us" (worded away from Lenval's "Get in Touch / Speak Directly"), large phone, email, workshop address, service area, "Hours: TBD". Right: the QuoteForm (see Phase 6).
+
+**Image reuse (logged per brief)**
+- Services: Installation → `08-process-03-installation`, Replacement → `04-project-living`, Repair → `09-process-04-finish`, Custom & New-Cut → `07-process-02-layout`, Sun Tunnels → `02-about`, Accessories → `06-process-01-consultation`.
+- Project galleries reuse process/about images alongside each project's main image (all placeholders).
+- About story reuses `02-about`.
+
+**Decisions**
+- Contact page has no closing CTA: the form *is* the CTA, and repeating "Get a Free Quote" under the form would be noise.
+- Services "Ask about …" links go to `/contact`; no per-service pre-selection yet (easy follow-up via a `?service=` param).
+
+**Bugs found and fixed**
+- The preloader session key was imported from a `'use client'` module into the server layout, so the inline skip script read `sessionStorage['[object Object]']` and never matched. Moved it to `src/lib/preloader-key.ts`.
+- Serif caps (e.g. the "T" in "Talk") were clipped by the SplitText line masks: Newsreader's caps rise ~0.13em above Lenval's 0.75 line box. Mask padding raised to 0.2em / 0.22em, with matching negative margins so rhythm is unchanged.
+- `next build` and `next dev` shared `.next` and broke each other; dev now uses `.next-dev` (`NEXT_DIST_DIR`).

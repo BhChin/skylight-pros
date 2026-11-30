@@ -5,7 +5,8 @@ import { ScrollTrigger } from '@/lib/gsap';
 type Ctx = { done: boolean; complete: () => void; onComplete: (cb: () => void) => () => void };
 const PreloaderCtx = createContext<Ctx>({ done: true, complete: () => {}, onComplete: () => () => {} });
 
-export const SESSION_KEY = 'sp-preloaded';
+import { SESSION_KEY } from '@/lib/preloader-key';
+export { SESSION_KEY };
 
 export function PreloaderProvider({ children }: { children: React.ReactNode }) {
   const [done, setDone] = useState(false);

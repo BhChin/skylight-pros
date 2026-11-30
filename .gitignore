@@ -21,3 +21,4 @@ test-results/
 playwright-report/
 .lighthouse/
 reference/raw/*.js
+.next-dev/

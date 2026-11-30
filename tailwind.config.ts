@@ -36,6 +36,8 @@ const config: Config = {
         'shade-60': 'rgba(0,0,0,0.6)',
         daylight: '#E8C9A0',
         error: '#E23D3D',
+        // AA text variant of Lenval's error red (#E23D3D is 3.9:1 on cream)
+        'error-ink': '#B3261E',
       },
       fontFamily: {
         display: ['var(--font-display)', 'Georgia', 'serif'],

@@ -102,10 +102,11 @@
   .line-mask,
   .rt-line-mask {
     overflow: clip;
-    padding-bottom: 0.14em;
-    margin-bottom: -0.14em;
-    padding-top: 0.06em;
-    margin-top: -0.06em;
+    /* Newsreader's caps/accents rise ~0.13em above a 0.75 line box and descenders drop ~0.14em below */
+    padding-bottom: 0.22em;
+    margin-bottom: -0.22em;
+    padding-top: 0.2em;
+    margin-top: -0.2em;
   }
 
   /* --------------------------------------------- text roll (hover) */

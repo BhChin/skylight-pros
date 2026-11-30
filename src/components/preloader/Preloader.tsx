@@ -108,14 +108,15 @@ export function Preloader() {
       const vw = window.innerWidth;
       const vh = window.innerHeight;
       const inset = (t: number, rgt: number, b: number, l: number) => `inset(${t}px ${rgt}px ${b}px ${l}px)`;
+      const revealImg = r.querySelector('img');
       exitTl = gsap
         .timeline({ onComplete: finish })
         .to(el.querySelectorAll('[data-fade]'), { autoAlpha: 0, duration: motion.preloader.fade, ease: 'none' })
         .set(r, { autoAlpha: 1, clipPath: inset(a.top, vw - a.right, vh - a.bottom, a.left) })
         .to(ap, { autoAlpha: 0, duration: 0.2 }, '<')
         .to(r, { clipPath: inset(0, 0, 0, 0), duration: motion.preloader.exit, ease: motion.ease.preloaderExit }, '<')
-        .to(r.querySelector('img'), { scale: 1.08, duration: motion.preloader.exit, ease: motion.ease.preloaderExit }, '<')
-        .to(r, { autoAlpha: r.querySelector('img') ? 1 : 0, duration: r.querySelector('img') ? 0 : 0.3, ease: 'none' });
+        .to(revealImg ?? {}, { scale: 1.08, duration: motion.preloader.exit, ease: motion.ease.preloaderExit }, '<')
+        .to(r, { autoAlpha: revealImg ? 1 : 0, duration: revealImg ? 0 : 0.3, ease: 'none' });
     };
 
     return () => {
