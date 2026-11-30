@@ -77,7 +77,7 @@ export function Testimonials({ items = testimonials, startAt = 0, label = testim
       data-align="center"
       aria-roledescription="carousel"
       aria-label="Client testimonials"
-      className="bg-ink-glow-c relative overflow-clip py-section text-cream"
+      className="bg-ink-glow-c relative overflow-clip pb-u-64 pt-section text-cream"
     >
       {/* skylight shadow, inverted so it reads as faint light on the dark section */}
       <ShadowOverlay variant="skylight" tone="dark" opacity={0.09} />
