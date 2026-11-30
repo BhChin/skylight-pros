@@ -5,7 +5,7 @@ import { RevealText } from '@/components/motion/RevealText';
 import { Button } from '@/components/ui/Button';
 import { hero } from '@/content/home';
 import { cta, site } from '@/content/site';
-import { gsap, prefersReducedMotion } from '@/lib/gsap';
+import { gsap, prefersReducedMotion, ScrollTrigger } from '@/lib/gsap';
 import { useIsoLayoutEffect } from '@/lib/useIsoLayoutEffect';
 
 type HeroProps = {
@@ -16,7 +16,10 @@ type HeroProps = {
 };
 
 export function Hero({ posterImage = hero.posterImage, videoSrc = hero.videoSrc }: HeroProps) {
+  const root = useRef<HTMLElement>(null);
   const media = useRef<HTMLDivElement>(null);
+  const shade = useRef<HTMLDivElement>(null);
+  const content = useRef<HTMLDivElement>(null);
   const fade = useRef<HTMLDivElement>(null);
   // the video is mounted after hydration (never in the server HTML), so the priority still image is
   // always the first paint and the LCP element; skipped for reduced motion and Save-Data
@@ -36,8 +39,21 @@ export function Hero({ posterImage = hero.posterImage, videoSrc = hero.videoSrc 
     return () => ctx.revert();
   }, []);
 
+  // Lenval-style hand-off: the hero holds still (pinned, no spacing) while the next section slides
+  // up over it, and it sinks back as it is covered (darkens, text drifts up and fades).
+  useIsoLayoutEffect(() => {
+    const el = root.current;
+    if (!el || prefersReducedMotion()) return;
+    const ctx = gsap.context(() => {
+      const tl = gsap.timeline({ defaults: { ease: 'none' } });
+      tl.fromTo(shade.current, { opacity: 0 }, { opacity: 0.6 }, 0).fromTo(content.current, { yPercent: 0, autoAlpha: 1 }, { yPercent: -12, autoAlpha: 0 }, 0);
+      ScrollTrigger.create({ trigger: el, start: 'top top', end: 'bottom top', pin: true, pinSpacing: false, scrub: true, animation: tl });
+    }, el);
+    return () => ctx.revert();
+  }, []);
+
   return (
-    <section data-hero data-align="right" aria-labelledby="hero-title" className="relative flex min-h-[100svh] flex-col justify-end overflow-hidden bg-ink text-cream">
+    <section ref={root} data-hero data-align="right" aria-labelledby="hero-title" className="relative flex min-h-[100svh] flex-col justify-end overflow-hidden bg-ink text-cream">
       <div ref={media} data-hero-media className="absolute inset-0 will-change-transform">
         <Picture name={posterImage} alt={hero.alt} priority sizes="100vw" className="block h-full w-full" imgClassName="h-full w-full object-cover" />
         {playVideo && videoSrc && (
@@ -61,7 +77,9 @@ export function Hero({ posterImage = hero.posterImage, videoSrc = hero.videoSrc 
       <div className="pointer-events-none absolute inset-x-0 top-0 h-40 bg-gradient-to-b from-[rgba(0,0,0,0.35)] to-transparent" />
 
       {/* Pass 2 composition: headline bottom-RIGHT (cols 7–12, ragged-left), small copy + CTAs bottom-LEFT */}
-      <div className="grid-site relative items-end gap-y-u-48 pb-u-96 pt-40 md:pb-u-64">
+      {/* darkens as the next section covers the hero */}
+      <div ref={shade} className="pointer-events-none absolute inset-0 bg-black opacity-0" />
+      <div ref={content} className="grid-site relative items-end gap-y-u-48 pb-u-96 pt-40 md:pb-u-64">
         <div ref={fade} className="order-2 col-span-full flex flex-col items-start gap-u-24 md:order-1 md:col-span-4 md:col-start-1">
           <p className="type-body max-w-[34ch] text-cream">{hero.subline}</p>
           <div className="flex flex-wrap items-center gap-x-u-24 gap-y-u-16">

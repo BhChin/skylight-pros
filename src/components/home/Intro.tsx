@@ -14,7 +14,7 @@ import { intro } from '@/content/home';
  */
 export function Intro() {
   return (
-    <Section align="inline-label" aria-labelledby="intro-title" className="py-section">
+    <Section align="inline-label" aria-labelledby="intro-title" className="z-10 py-section shadow-[0_-24px_48px_rgba(0,0,0,0.18)]">
       {/* Pass 3: a radial mask clears the shadow behind the statement + paragraphs (cols 6–12);
           the leaves stay dense in the margins and the empty lower-left */}
       <ShadowOverlay

@@ -377,3 +377,6 @@ All **PASS**, 0 failures:
 ### Follow-up: hero video
 - `skylightHero.mp4` (1926×1076, 22.8s, 12 MB) is the hero, served from `public/videos/hero.mp4`. Like the shadow video it is untracked and uploaded by CLI deploys; it should be re-encoded (target ≤ 4 MB) before it goes into git.
 - The new still `01-hero-video-poster` is the video's first frame, extracted in Chrome and run through the image pipeline. It stays in the server HTML as the priority image (LCP), and the `<video>` mounts after hydration and fades in once playing, so the hand-off is seamless. Reduced motion, Save-Data and a missing file all keep the still.
+
+### Follow-up: hero → Intro hand-off (Lenval-style)
+- The hero no longer scrolls away; it is pinned with `pinSpacing: false` for one viewport while the Intro slides up over it, so the page feels like the next section rises rather than the visitor scrolling down to it. The hero darkens to 60% black and its text drifts up and fades as it is covered (scrubbed). The Intro sits on `z-10` with a soft upward shadow along its top edge. Reduced motion: no pin, normal scroll.
