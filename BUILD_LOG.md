@@ -311,3 +311,58 @@ Mobile: everything stacks left; split-headline indents kept at half size.
 - **Lighthouse mobile (prod):** Home 97, Services 90 (median of 3: 90/90/90), Projects 91, Project detail 100, About 90, Contact 100. A11y/BP/SEO 100 everywhere. Also needed to hold ≥ 90:
   - Inter Tight no longer preloaded (it has Next's size-adjusted fallback).
   - A 960px width added to the image pipeline, so phones (412px @1.75×) don't fetch the 1280 file.
+
+---
+
+# Design Pass 3 (`redesign-pass-3.md`)
+
+One commit per fix (`pass 3 · 1` … `pass 3 · 9`).
+
+## 1. Process — one pinned viewport
+- Desktop (≥768px and `prefers-reduced-motion: no-preference`): the section's inner `[data-pinned]` viewport is pinned by ScrollTrigger for `+=300%` (spacer measured at 3600px = 100vh + 300vh). One scrubbed timeline in "step units": image *i* wipes in bottom→top (`clip-path: inset(100% 0 0 0)` → `inset(0)`, plus a 1.12→1 scale) over 0.6 units, so each image holds between wipes. The active step is `round(progress × 3)`. It drives the number roll (a column of 01–04 in a 1.04em mask, `yPercent` by −25% per step) and a SplitText line reveal on the title and paragraph.
+- Tabs 01–04 are real buttons (`aria-current="step"`). A click scrolls with Lenis to `start + (end − start) × i/3`. The visual panel is `aria-hidden`; an `sr-only` list carries all four steps for screen readers.
+- Mobile and reduced motion: no pin. A compact stacked list (5:7 image / number + title + text), 1365px at 390 wide (was ~4 screens). On desktop with reduced motion the stacked list shows in two columns.
+- Skylight shadow overlay at 0.4 multiply behind both layouts. The section had none before.
+- **GSAP bug found and fixed:** ScrollTriggers created inside the hidden layout (`display:none`) measure 0. Their `once` triggers fire and remove themselves during another trigger's refresh, and GSAP throws "Cannot read properties of undefined (reading 'end')". `isRendered()` (in `lib/gsap.ts`) now guards RevealText, RevealImage, Parallax and ShadowOverlay. The pin itself is created one frame later with `refreshPriority: 1`, followed by `ScrollTrigger.sort()` and `refresh()`.
+
+## 2. Designed Around the Sun
+- `sketch-house.svg`: the viewBox is cropped to the drawing's measured bounding box (`450 110 1260 990`; the paths span x 470–1690, y 134–1073). The old 2048×1509 canvas was mostly empty.
+- Cols 1–7 with `-ml-[11vw]` (6vw on mobile), so it bleeds off the left edge: 984×773px in a 1003px section (**77%** of the height). Text moves to cols 8–12. The wipe now ends at `center 55%`, because the drawing is taller.
+- Olive overlay removed. Only a skylight overlay at 0.16, right half only, masked to fade toward the drawing (plus the site grain). The olive shadow now appears once on the page (Intro).
+
+## 3. Intro
+- Olive overlay masked with `radial-gradient(ellipse 48% 46% at 72% 42%, transparent 45%, #000)`, clear behind the statement and paragraphs. The leaves stay in the margins and the empty lower left. On mobile, a top-only linear mask.
+- Contrast: worst-pixel audit below, 0 failures. Worst case maths: ink on cream fully multiplied at 0.35 is still 6.4:1.
+- Inline label: it was absolutely placed in a 1em box (and floated above the line). It is now an inline-block inside the first line, `indent` em wide. An inline-block's baseline is its text's baseline, so the label and statement share a baseline at any size. Measured Δ 0.00px with baseline markers (desktop and mobile).
+
+## 4. Type
+- `body` 13–13.5px → **15–16px**; `body-lg` 15.7–16.2px → **16–17px**. Fluid between 390 and 1440.
+- New `.type-button` / `text-button`: **12–13px**, bold caps, `letter-spacing: 0.08em`. Used by `<Button>` (solid and text), header and menu links, testimonial controls, Process tabs and the sticky call bar. Section labels (`type-label`, 9.9px) unchanged.
+- Hero primary CTA: the `!h-10` override is removed, so it's the standard solid cream 48px button.
+
+## 5–7
+- Featured projects: `gap-grid` (~16px) between all cards. The right card of the pair sits 120px lower (`md:mt-[120px]`).
+- Testimonials: all four reviews re-checked against skylightpros.com (fetched 2026-11-30). Names and text match, there are no others, and none carry a source label. Bottom padding is now `u-64` instead of `section`.
+- Footer: "Let the light in." replaced by the phone number alone, large (44–128px serif, TextRoll), under a small "Talk to the team" label. "Daylight, designed." was not used because the Intro statement already opens with it.
+
+## 8. Olive shadow video
+- `ShadowOverlay videoSrc` accepts an MP4 string or `{ webm, mp4 }` (WebM listed first). Used on the Intro only, via `intro.shadowVideo` in `content/home.ts`.
+- The `<video muted loop playsInline autoPlay preload="none" poster=still>` mounts only after `load` + idle (the existing overlay gate), so neither poster nor video can become LCP. `<source>`s are attached only when the section is within one viewport (IO `rootMargin: 100%`). A second IO pauses the video off screen and plays it on return. The video uses the same multiply and opacity on the overlay root. Sway is off while the video is in use; scroll parallax stays.
+- Still image instead on `<768px`, `prefers-reduced-motion`, `navigator.connection.saveData`, and when every source errors (verified by temporarily renaming the file).
+- **Seam: plain `loop`, no ping-pong.** Measured in the browser by drawing frames to a 160px canvas (mean abs diff per pixel, 0–255): last→first frame **0.82**, which is between normal frame steps (0.50 near the end, 1.03 at the start). The loop point is no bigger than an ordinary frame change.
+- **Not re-encoded. ffmpeg isn't available on this machine.** `brew install ffmpeg` fails on macOS 13 (Tier 3, source build; the opus tarball 404s), and installing a prebuilt binary was blocked. The source (1284×716, 10.04s, no audio track decoded, **4.4 MB**) sits at `public/videos/shadow-olive.mp4`, **untracked** so the oversized file never enters git history. To finish:
+  ```
+  ffmpeg -i shadow-olive.mp4 -an -vf "scale=1280:-2" -c:v libx264 -crf 28 -preset slow -pix_fmt yuv420p -movflags +faststart public/videos/shadow-olive.mp4
+  ffmpeg -i shadow-olive.mp4 -an -vf "scale=1280:-2" -c:v libvpx-vp9 -crf 38 -b:v 0 public/videos/shadow-olive.webm
+  ```
+  Then add `webm: '/videos/shadow-olive.webm'` to `intro.shadowVideo` and commit both files.
+- **Lighthouse (prod build, homepage):** mobile **96** (LCP 0.9s, CLS 0.025, TBT 140ms; no video request, by design). Desktop **98** (LCP 0.2s, TBT 0) *with* the 4.4 MB source loading (3.1 MB transferred during the run). Reports are in `qa/lighthouse/pass-3/`.
+
+## 9. QA — `scripts/qa-pass3.mjs` → `qa/pass-3/` (desktop) and `qa/pass-3/mobile/`
+All **PASS**, 0 failures:
+- Desktop: pin ~300vh; steps 1–4 each show the right active tab; clicking tab 03 lands on step 03; pinned content fits one viewport; no horizontal overflow; video on the Intro.
+- Reduced motion (desktop): stacked, no pin (this caught `md:block` overriding `motion-reduce:hidden`, fixed with `md:motion-reduce:hidden`), and the still instead of the video.
+- Mobile 390×844: no pin, no overflow, no video, inline label on baseline. The sticky call bar clears the footer's last line (748 ≤ 787).
+- Contrast, worst pixel behind every text box over every visible overlay, desktop and mobile (63 boxes): this caught the inactive Process tabs (ink-60 at 3.3:1 over the darkest skylight shadow). They are now full ink on `cream/85`.
+- Placements: right → inline-label → center → split → center-right → right → center → right-half (no repeats).
+- Mobile walk-through: split headlines stack with half indents, no overlay sits over body text, and nothing is cut off. The dev-only "PLACEHOLDER — replace with video" badge shows in the screenshots and is not in production.
