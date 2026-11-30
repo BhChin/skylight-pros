@@ -5,7 +5,7 @@ import { RevealText } from '@/components/motion/RevealText';
 import { Button } from '@/components/ui/Button';
 import { hero } from '@/content/home';
 import { cta, site } from '@/content/site';
-import { gsap, prefersReducedMotion, ScrollTrigger } from '@/lib/gsap';
+import { gsap, prefersReducedMotion } from '@/lib/gsap';
 import { useIsoLayoutEffect } from '@/lib/useIsoLayoutEffect';
 
 type HeroProps = {
@@ -39,15 +39,17 @@ export function Hero({ posterImage = hero.posterImage, videoSrc = hero.videoSrc 
     return () => ctx.revert();
   }, []);
 
-  // Lenval-style hand-off: the hero holds still (pinned, no spacing) while the next section slides
-  // up over it, and it sinks back as it is covered (darkens, text drifts up and fades).
+  // Lenval-style hand-off: the hero isn't frozen, it scrolls at roughly half speed (the section
+  // drifts down by 50% of its height while you scroll one viewport), so the Intro visibly rises
+  // over it. It dims slightly and its text drifts and fades as it is covered. Scrubbed, no pin.
   useIsoLayoutEffect(() => {
     const el = root.current;
     if (!el || prefersReducedMotion()) return;
     const ctx = gsap.context(() => {
-      const tl = gsap.timeline({ defaults: { ease: 'none' } });
-      tl.fromTo(shade.current, { opacity: 0 }, { opacity: 0.6 }, 0).fromTo(content.current, { yPercent: 0, autoAlpha: 1 }, { yPercent: -12, autoAlpha: 0 }, 0);
-      ScrollTrigger.create({ trigger: el, start: 'top top', end: 'bottom top', pin: true, pinSpacing: false, scrub: true, animation: tl });
+      const st = { trigger: el, start: 'top top', end: 'bottom top', scrub: true };
+      gsap.fromTo(el, { yPercent: 0 }, { yPercent: 50, ease: 'none', scrollTrigger: st });
+      gsap.fromTo(shade.current, { opacity: 0 }, { opacity: 0.35, ease: 'none', scrollTrigger: st });
+      gsap.fromTo(content.current, { yPercent: 0, autoAlpha: 1 }, { yPercent: -8, autoAlpha: 0, ease: 'none', scrollTrigger: { ...st, end: 'center top' } });
     }, el);
     return () => ctx.revert();
   }, []);
