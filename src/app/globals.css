@@ -1,0 +1,238 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Size-adjusted local fallback for Newsreader (no layout shift when the webfont swaps in).
+   Values from Newsreader metrics (upm 2000, asc 1470, desc -530, avg width 0.386em)
+   vs Times New Roman (avg width 0.406em). Swap fonts → recompute or delete. */
+@font-face {
+  font-family: 'Newsreader Fallback';
+  src: local('Times New Roman'), local('TimesNewRomanPSMT');
+  size-adjust: 95.1%;
+  ascent-override: 77.29%;
+  descent-override: 27.86%;
+  line-gap-override: 0%;
+}
+
+/* ------------------------------------------------------------------ base */
+@layer base {
+  html {
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+    background: theme('colors.ink');
+  }
+  body {
+    @apply bg-cream font-sans text-ink;
+    font-size: theme('fontSize.body.0');
+    line-height: 1.3333;
+  }
+  /* Lenis */
+  html.lenis,
+  html.lenis body {
+    height: auto;
+  }
+  .lenis.lenis-smooth {
+    scroll-behavior: auto !important;
+  }
+  .lenis.lenis-stopped {
+    overflow: hidden;
+  }
+  /* preloader locks native scroll too (touch devices don't use Lenis smoothing) */
+  html.sp-preloading {
+    overflow: hidden;
+  }
+
+  :focus-visible {
+    outline: 2px solid theme('colors.daylight');
+    outline-offset: 3px;
+  }
+  ::selection {
+    background: theme('colors.daylight');
+    color: theme('colors.ink');
+  }
+  img,
+  video {
+    max-width: 100%;
+    display: block;
+  }
+}
+
+/* ---------------------------------------------------------- text styles */
+@layer components {
+  .type-display-xl,
+  .type-display-lg {
+    @apply font-display text-display-xl font-normal;
+  }
+  .type-display-md {
+    @apply font-display text-display-md font-normal;
+  }
+  .type-serif-sm {
+    @apply font-display text-serif-sm font-normal;
+  }
+  .type-body-lg {
+    @apply font-sans text-body-lg font-normal;
+  }
+  .type-body {
+    @apply font-sans text-body font-normal;
+  }
+  .type-label {
+    @apply font-sans text-label font-bold uppercase;
+  }
+  .type-label-muted {
+    @apply font-sans text-label font-medium uppercase;
+  }
+  @media (min-width: 768px) {
+    .type-display-xl,
+    .type-display-lg {
+      line-height: 0.75; /* Lenval .h1: 75% on desktop, 80% on mobile */
+    }
+  }
+
+  /* 12-col desktop / 4-col mobile grid, measured */
+  .grid-site {
+    @apply grid grid-cols-4 gap-x-grid px-gutter md:grid-cols-12;
+  }
+  .px-site {
+    @apply px-gutter;
+  }
+
+  /* Headline lines: SplitText wraps each line in a mask. The serif's 0.75 line-height
+     would clip descenders, so masks get breathing room and the negative margin keeps rhythm. */
+  .line-mask,
+  .rt-line-mask {
+    overflow: clip;
+    padding-bottom: 0.14em;
+    margin-bottom: -0.14em;
+    padding-top: 0.06em;
+    margin-top: -0.06em;
+  }
+
+  /* --------------------------------------------- text roll (hover) */
+  .roll {
+    position: relative;
+    display: inline-grid;
+    overflow: hidden;
+    vertical-align: top;
+    line-height: 1.2;
+  }
+  .roll-row {
+    grid-area: 1 / 1;
+    display: inline-flex;
+    white-space: pre;
+  }
+  .roll-row > span {
+    display: inline-block;
+    transition:
+      transform 0.8s cubic-bezier(0.25, 1, 0.5, 1),
+      opacity 0.8s cubic-bezier(0.25, 1, 0.5, 1);
+    transition-delay: calc(var(--i) * 0.02s);
+    will-change: transform;
+  }
+  .roll-row--2 > span {
+    transform: translateY(100%);
+    opacity: 0;
+  }
+  @media (hover: hover) {
+    .roll-trigger:hover .roll-row:not(.roll-row--2) > span,
+    .roll-trigger:focus-visible .roll-row:not(.roll-row--2) > span {
+      transform: translateY(-100%);
+      opacity: 0;
+    }
+    .roll-trigger:hover .roll-row--2 > span,
+    .roll-trigger:focus-visible .roll-row--2 > span {
+      transform: translateY(0);
+      opacity: 1;
+    }
+  }
+
+  /* text-only button: hairline underline that turns daylight on hover */
+  .btn-text {
+    position: relative;
+    padding-bottom: 6px;
+  }
+  .btn-text::after {
+    content: '';
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    height: 1px;
+    background: currentColor;
+    opacity: 0.4;
+    transform-origin: left;
+    transition:
+      opacity 0.4s,
+      background-color 0.4s;
+  }
+  .btn-text:hover::after {
+    background: theme('colors.daylight');
+    opacity: 1;
+  }
+
+  /* ------------------------------------------------------- preloader */
+  .preloader-glow {
+    background: radial-gradient(ellipse at 50% 40%, rgba(232, 201, 160, 0.95), rgba(232, 201, 160, 0.35) 55%, rgba(232, 201, 160, 0) 100%);
+    filter: blur(6px);
+  }
+  /* session already saw it → never paint it (set by inline head script before first paint) */
+  html.sp-skip-preloader .preloader {
+    display: none;
+  }
+  /* failsafe if JS never runs: fade out after 4s */
+  .preloader {
+    animation: sp-preloader-failsafe 0.4s ease 4s forwards;
+  }
+  @keyframes sp-preloader-failsafe {
+    to {
+      opacity: 0;
+      visibility: hidden;
+    }
+  }
+
+  /* --------------------------------------------------- light drift */
+  .light-drift {
+    pointer-events: none;
+    position: absolute;
+    width: 46vw;
+    height: 32vw;
+    min-width: 320px;
+    min-height: 220px;
+    background:
+      radial-gradient(ellipse at center, rgba(232, 201, 160, 0.55), rgba(232, 201, 160, 0) 70%),
+      linear-gradient(115deg, rgba(232, 201, 160, 0.35), rgba(232, 201, 160, 0));
+    filter: blur(48px);
+    mix-blend-mode: multiply;
+    opacity: 0.12;
+    transform: skewX(-12deg);
+  }
+
+  .skip-link {
+    @apply type-label fixed left-gutter top-gutter z-[200] -translate-y-[200%] bg-daylight px-4 py-3 text-ink transition-transform focus:translate-y-0;
+  }
+}
+
+/* ------------------------------------------------------ reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  .roll-row--2 {
+    display: none;
+  }
+  .roll-row > span {
+    transition: none !important;
+    transform: none !important;
+    opacity: 1 !important;
+  }
+  /* the roll becomes a colour change: solid buttons already swap fill; text links dim */
+  .roll-trigger.btn-text {
+    transition: opacity 0.2s;
+  }
+  .roll-trigger.btn-text:hover {
+    opacity: 0.7;
+  }
+  .light-drift {
+    display: none;
+  }
+  .preloader {
+    animation-delay: 1s;
+  }
+}

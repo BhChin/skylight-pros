@@ -58,3 +58,23 @@ All ten matched by filename prefix; every pixel size matches Section 2a. No grad
 
 **Couldn't do**
 - Lenval has no tablet measurements in this capture (only 390 and 1440, as the brief specified). Tablet values interpolate.
+
+---
+
+## Phase 2 — Scaffold + design system
+
+**Built**
+- Next.js 14.2 (App Router), TypeScript strict, Tailwind 3, ESLint (`next/core-web-vitals`). Deps: `gsap` 3.15, `lenis`, `swiper`, `zod`. Dev: `playwright`, `sharp`, `lighthouse`.
+- `tailwind.config.ts` built entirely from `design-tokens.md`: colours, `display-xl/lg/md`, `serif-sm`, `body-lg`, `body`, `label` font sizes as `clamp(390 value → 1440 value)`, fluid spacing units `u-8 … u-192`, `gutter`, `gap-grid`, `section`, Lenval's `lux` / `lux-in-out` easings.
+- `src/app/globals.css`: composite text styles (`type-display-xl`, `type-label`, `type-label-muted`, …), the `.grid-site` 12/4-column grid, line-mask helper, text-roll CSS, focus ring (`daylight`), skip link, Lenis CSS, reduced-motion overrides.
+- `src/lib/fonts.ts` (the one font file), `src/lib/gsap.ts` (registers ScrollTrigger, SplitText, CustomEase, Flip once; creates `lux`, `luxInOut`, `luxIn`), `src/lib/motion.ts` (all motion numbers), `src/lib/seo.ts`.
+- All copy and data in `src/content/*.ts` (site, home, services, projects, process, testimonials, about, contact).
+- Image pipeline built early (Phase 7 item) because every component needs `<Picture>`: `scripts/optimize-images.mjs` → 56 AVIF/WebP files (3.0 MB total) + `src/content/image-manifest.json` with blur placeholders. `src/components/media/Picture.tsx`.
+
+**Decisions**
+- **Display serif: Newsreader** (variable, with the `opsz` axis so large sizes automatically use the display optical size). Compared against Financier in the reference shots: at display sizes Newsreader keeps the sharp, high-contrast feel. Instrument Serif is narrower and more "fashion", further from Financier. Logged as tunable.
+- Next 14 has no size-adjust metrics for Newsreader, so `adjustFontFallback` can't do it. I read the font's metrics with fontkit and declared a hand-tuned `Newsreader Fallback` @font-face (Times New Roman, size-adjust 95.1%, ascent 77.29%, descent 27.86%) in `globals.css`. **Swapping fonts is therefore `fonts.ts` + that one @font-face block**; for Financier via `next/font/local` you'd just delete the block and set `adjustFontFallback: 'Times New Roman'`.
+- Type sizes clamp between the 390 and 1440 measurements; above 1440 they hold (Lenval keeps scaling with vw). Line-height of `display-xl` is 0.8 on mobile and 0.75 from 768px, as measured.
+- `body-lg` has no Lenval counterpart; derived as 18 design units on the same scale (16.2px at 1440).
+- Added AA helper tints `ink-60` / `cream-70` for small muted text (Lenval's 50% tints fall below 4.5:1 at 9.9px on cream).
+- Header breakpoints: `md` 768, `lg` 1024, `xl` 1440 (Webflow-like).
