@@ -100,3 +100,27 @@ All ten matched by filename prefix; every pixel size matches Section 2a. No grad
 - Preloader on non-home first visits reveals a cream fill (not the home hero photo), so inner pages don't flash an unrelated image and don't download the hero.
 - Header "solid" colour is decided by route (dark-hero routes listed in `isDarkHeroPath`), simpler and more reliable than sampling the section under the header.
 - Text roll is done in CSS rather than GSAP SplitText, so nav links and buttons cost zero JS and work before hydration. Timings match Lenval's GSAP values.
+
+---
+
+## Phase 4 — Homepage
+
+**Built** (`src/app/page.tsx`, `src/components/home/*`)
+1. **Hero** (dark, 100svh): `Picture` poster with `fetchpriority="high"` + `<link rel="preload" imagesrcset>` (AVIF) in `<head>`; optional `videoSrc` renders `<video autoPlay muted loop playsInline preload="metadata" poster>`; `// TODO(hero-video)` in place; dev-only "PLACEHOLDER — replace with video" badge. Our layout: headline bottom-left over 8 columns, subline + CTAs bottom-right over 4 columns, scroll cue centred with an animated hairline. After the preloader: media scales 1.08 → 1 over 2.5s, the headline line-reveals, and the copy fades up.
+2. **Intro** (cream + LightDrift): sticky headline left (cols 1–6), tall 3:4 image right (cols 8–12, offset down) with RevealImage + Parallax, paragraph and "About us" under it.
+3. **TrustStrip**: hairline-ruled row (2×2 on mobile). The years item is filtered out until `site.yearsInBusiness` is set.
+4. **FeaturedProjects** (dark): wide lead card (16:8 crop on desktop), then a 6-col card and a 5-col portrait card dropped by `u-192`, magazine-spread style. Whole card is one link with a "View project" roll.
+5. **Process** (cream + LightDrift): desktop sticky panel (counter chips with the **active chip in daylight**, giant step number, title, text, one CTA) updates as the four portrait images scroll past. The semantic `<ol>` holds the content (visually hidden on desktop, normal on mobile). Every mobile step ends with "Start with a consultation".
+6. **Testimonials** (dark): one serif quote at a time, real text from skylightpros.com, name label, `01 / 04` with the current index in daylight, Prev/Next roll buttons, crossfade out (0.4s, `In`) + SplitText line reveal in; `aria-live="polite"`.
+7. **ClosingCTA**: dusk image revealed through the aperture: a centred 3:2 rectangle grows to full-bleed, scrubbed from `top 85%` to `top top`, with the image easing 1.2 → 1. Headline, subline, quote + phone CTAs. Reused on every page.
+- JSON-LD `HomeAndConstructionBusiness` on Home (no ratings/reviews).
+
+**Decisions**
+- Testimonial source isn't stated on the current site, so the "GOOGLE REVIEW" label is not shown (`source: null` in `testimonials.ts`; set it to show the label).
+- Hero label is just "SAN DIEGO COUNTY": years are unconfirmed (current site says both 20+ and 30+).
+- The daylight accent on cream fails contrast as text, so the "active step number" is a daylight *chip* with ink text (≈10:1). The giant number itself stays ink.
+- LightDrift sections use `overflow: clip` (not `hidden`) so sticky columns keep working.
+
+**Bugs found and fixed while checking screenshots**
+- In dev (React StrictMode) the preloader effect ran twice and the guard ref stopped the second run, so it never completed (only the CSS failsafe hid it). That left the page scroll-locked and the hero copy hidden. Rewrote the effect to cancel and restart cleanly.
+- `fetchpriority` → `fetchPriority` (React 18.3 warning). Added `app/icon.svg` (favicon 404).

@@ -25,7 +25,6 @@ export function Preloader() {
   const counter = useRef<HTMLSpanElement>(null);
   const glow = useRef<HTMLDivElement>(null);
   const reveal = useRef<HTMLDivElement>(null);
-  const started = useRef(false);
 
   // keep page locked while visible
   useEffect(() => {
@@ -37,7 +36,6 @@ export function Preloader() {
   }, [lenis, done, gone]);
 
   useEffect(() => {
-    if (started.current) return;
     let skip = false;
     try {
       skip = !!sessionStorage.getItem(SESSION_KEY);
@@ -48,11 +46,13 @@ export function Preloader() {
       setGone(true);
       return;
     }
-    started.current = true;
-    const el = root.current!;
+    const el = root.current;
+    if (!el) return;
+    let cancelled = false;
     document.documentElement.classList.add('sp-preloading');
 
     const finish = () => {
+      if (cancelled) return;
       try {
         sessionStorage.setItem(SESSION_KEY, '1');
       } catch {}
@@ -63,8 +63,11 @@ export function Preloader() {
 
     // ----- reduced motion: no counter, 300ms fade -----
     if (prefersReducedMotion()) {
-      gsap.to(el, { autoAlpha: 0, duration: motion.preloader.reducedFade, delay: 0.1, ease: 'none', onComplete: finish });
-      return;
+      const tw = gsap.to(el, { autoAlpha: 0, duration: motion.preloader.reducedFade, delay: 0.1, ease: 'none', onComplete: finish });
+      return () => {
+        cancelled = true;
+        tw.kill();
+      };
     }
 
     // ----- progress tied to the hero image, min 1.2s, hard max 1.8s -----
@@ -97,6 +100,7 @@ export function Preloader() {
     };
     raf = requestAnimationFrame(loop);
 
+    let exitTl: gsap.core.Timeline | null = null;
     const exit = () => {
       const r = reveal.current!;
       const ap = el.querySelector<HTMLElement>('[data-aperture]')!;
@@ -104,7 +108,7 @@ export function Preloader() {
       const vw = window.innerWidth;
       const vh = window.innerHeight;
       const inset = (t: number, rgt: number, b: number, l: number) => `inset(${t}px ${rgt}px ${b}px ${l}px)`;
-      gsap
+      exitTl = gsap
         .timeline({ onComplete: finish })
         .to(el.querySelectorAll('[data-fade]'), { autoAlpha: 0, duration: motion.preloader.fade, ease: 'none' })
         .set(r, { autoAlpha: 1, clipPath: inset(a.top, vw - a.right, vh - a.bottom, a.left) })
@@ -115,8 +119,12 @@ export function Preloader() {
     };
 
     return () => {
+      // StrictMode / fast refresh: stop everything; the next run starts fresh
+      cancelled = true;
       cancelAnimationFrame(raf);
+      exitTl?.kill();
       heroImg?.removeEventListener('load', onLoad);
+      heroImg?.removeEventListener('error', onLoad);
     };
   }, [complete]);
 
