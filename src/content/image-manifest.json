@@ -130,5 +130,16 @@
       "webp"
     ],
     "blur": "data:image/webp;base64,UklGRkAAAABXRUJQVlA4IDQAAACQAQCdASoQAAkAA4BaJaQAAfaOoWAA/tb5xoRV9LlnCa/ARIqWVV6Gjs0QovvcfAY2/QAA"
+  },
+  "01-hero-video-poster": {
+    "width": 1926,
+    "height": 1076,
+    "widths": [
+      640,
+      960,
+      1280,
+      1920
+    ],
+    "blur": "data:image/webp;base64,UklGRjoAAABXRUJQVlA4IC4AAADwAQCdASoQAAkAA4BaJQBOgCIca1PFFMgA/givTtTy8jd3LEfsZ4KMtIh0spAA"
   }
 }

@@ -5,11 +5,12 @@ export const hero = {
   label: site.yearsInBusiness ? `SAN DIEGO COUNTY · ${site.yearsInBusiness}+ YEARS` : 'SAN DIEGO COUNTY',
   headline: ['Bringing Light', 'Into Every Space'],
   subline: 'Custom skylight design, installation and repair. Planned, built and finished by our own team.',
-  // TODO(hero-video): replace placeholder image with hero video from Runway (muted, loop, playsInline, poster = current image)
-  posterSrc: '/images/01-hero-PLACEHOLDER-replace-with-video',
-  posterImage: '01-hero-PLACEHOLDER-replace-with-video',
-  videoSrc: undefined as string | undefined,
-  alt: 'A refined vaulted great room with oak beams and three skylights casting late-afternoon light',
+  posterSrc: '/images/01-hero-video-poster',
+  posterImage: '01-hero-video-poster',
+  // Hero footage (skylightHero.mp4). The still stays as the first paint / LCP and as the fallback
+  // for reduced motion and Save-Data; the video fades in over it once it is playing.
+  videoSrc: '/videos/hero.mp4' as string | undefined,
+  alt: 'Looking up through a deep plaster light well to a timber-framed skylight, palm fronds against a pale sky',
   scrollCue: 'SCROLL TO EXPLORE',
 };
 

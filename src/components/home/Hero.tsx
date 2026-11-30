@@ -1,6 +1,6 @@
 'use client';
-import { useRef } from 'react';
-import { Picture, getImage, imageSrc } from '@/components/media/Picture';
+import { useEffect, useRef, useState } from 'react';
+import { Picture } from '@/components/media/Picture';
 import { RevealText } from '@/components/motion/RevealText';
 import { Button } from '@/components/ui/Button';
 import { hero } from '@/content/home';
@@ -15,12 +15,17 @@ type HeroProps = {
   videoSrc?: string;
 };
 
-// TODO(hero-video): replace placeholder image with hero video from Runway (muted, loop, playsInline, poster = current image)
 export function Hero({ posterImage = hero.posterImage, videoSrc = hero.videoSrc }: HeroProps) {
   const media = useRef<HTMLDivElement>(null);
   const fade = useRef<HTMLDivElement>(null);
-  const poster = getImage(posterImage);
-  const posterUrl = imageSrc(posterImage, poster.widths.find((w) => w >= 1920) ?? poster.widths[poster.widths.length - 1]);
+  // the video is mounted after hydration (never in the server HTML), so the priority still image is
+  // always the first paint and the LCP element; skipped for reduced motion and Save-Data
+  const [playVideo, setPlayVideo] = useState(false);
+  const [playing, setPlaying] = useState(false);
+  useEffect(() => {
+    const conn = (navigator as unknown as { connection?: { saveData?: boolean } }).connection;
+    setPlayVideo(!!videoSrc && !prefersReducedMotion() && !conn?.saveData);
+  }, [videoSrc]);
 
   useIsoLayoutEffect(() => {
     const ctx = gsap.context(() => {
@@ -34,12 +39,21 @@ export function Hero({ posterImage = hero.posterImage, videoSrc = hero.videoSrc 
   return (
     <section data-hero data-align="right" aria-labelledby="hero-title" className="relative flex min-h-[100svh] flex-col justify-end overflow-hidden bg-ink text-cream">
       <div ref={media} data-hero-media className="absolute inset-0 will-change-transform">
-        {videoSrc ? (
-          <video className="h-full w-full object-cover" autoPlay muted loop playsInline preload="metadata" poster={posterUrl} aria-hidden="true">
-            <source src={videoSrc} />
+        <Picture name={posterImage} alt={hero.alt} priority sizes="100vw" className="block h-full w-full" imgClassName="h-full w-full object-cover" />
+        {playVideo && videoSrc && (
+          <video
+            className={'absolute inset-0 h-full w-full object-cover transition-opacity duration-1000 ' + (playing ? 'opacity-100' : 'opacity-0')}
+            autoPlay
+            muted
+            loop
+            playsInline
+            preload="auto"
+            aria-hidden="true"
+            onPlaying={() => setPlaying(true)}
+            onError={() => setPlayVideo(false)}
+          >
+            <source src={videoSrc} type="video/mp4" onError={() => setPlayVideo(false)} />
           </video>
-        ) : (
-          <Picture name={posterImage} alt={hero.alt} priority sizes="100vw" className="block h-full w-full" imgClassName="h-full w-full object-cover" />
         )}
       </div>
       {/* legibility: shade-60 from the bottom, plus a light top fade for the header */}

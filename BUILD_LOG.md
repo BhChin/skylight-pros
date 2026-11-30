@@ -373,3 +373,7 @@ All **PASS**, 0 failures:
 ### Follow-up: preloader removed, Vercel deploy
 - The preloader is gone at the client's request. That covers `Preloader`, `PreloaderContext`, the session key, the before-paint skip script, its CSS and `scripts/qa-preloader.mjs`. The hero's scale-in, its fade and the `immediate` headline reveals now start on mount.
 - Deployed to Vercel with the CLI (project `skylight`, team `bhchins-projects`). `.vercelignore` keeps the raw assets, QA output and references out of the upload. The untracked `public/videos/shadow-olive.mp4` (4.4 MB source) is uploaded with the deploy until a compressed encode replaces it. The quote form has no `RESEND_API_KEY` / `QUOTE_TO_EMAIL` set on Vercel, so submissions are only logged.
+
+### Follow-up: hero video
+- `skylightHero.mp4` (1926×1076, 22.8s, 12 MB) is the hero, served from `public/videos/hero.mp4`. Like the shadow video it is untracked and uploaded by CLI deploys; it should be re-encoded (target ≤ 4 MB) before it goes into git.
+- The new still `01-hero-video-poster` is the video's first frame, extracted in Chrome and run through the image pipeline. It stays in the server HTML as the priority image (LCP), and the `<video>` mounts after hydration and fades in once playing, so the hand-off is seamless. Reduced motion, Save-Data and a missing file all keep the still.
