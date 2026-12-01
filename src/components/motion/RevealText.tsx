@@ -40,7 +40,7 @@ export function RevealText({ as = 'h2', className, children, immediate = false, 
     };
     const ctx = gsap.context(() => {
       if (prefersReducedMotion()) {
-        hold(gsap.from(el, { autoAlpha: 0, duration: 0.6, delay, ease: 'none', scrollTrigger: immediate ? undefined : { trigger: el, start: motion.trigger.start, once: true } }));
+        hold(gsap.from(el, { autoAlpha: 0, duration: 0.6, delay, ease: 'none', scrollTrigger: immediate ? undefined : { trigger: el, start: motion.trigger.start, toggleActions: 'play none none none' } }));
         return;
       }
       SplitText.create(el, {
@@ -60,7 +60,7 @@ export function RevealText({ as = 'h2', className, children, immediate = false, 
               stagger,
               ease: motion.reveal,
               delay,
-              scrollTrigger: immediate ? undefined : { trigger: el, start: motion.trigger.start, once: true },
+              scrollTrigger: immediate ? undefined : { trigger: el, start: motion.trigger.start, toggleActions: 'play none none none' },
             }),
           );
         },

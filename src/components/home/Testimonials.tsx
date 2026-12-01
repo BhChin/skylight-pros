@@ -40,7 +40,7 @@ export function Testimonials({ items = testimonials, startAt = 0, label = testim
         autoSplit: true,
         onSplit(self) {
           const tl = gsap.timeline({
-            scrollTrigger: first.current ? { trigger: q, start: 'top 85%', once: true } : undefined,
+            scrollTrigger: first.current ? { trigger: q, start: 'top 85%', toggleActions: 'play none none none' } : undefined,
           });
           tl.set(b, { autoAlpha: 1 })
             .from(self.lines, { yPercent: 110, duration: 1.2, stagger: 0.1, ease: 'power4.out' })

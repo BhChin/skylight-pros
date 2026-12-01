@@ -29,7 +29,7 @@ export function InlineLabelParagraph({ label, children, as = 'p', id, indent = 4
     if (!el) return;
     const ctx = gsap.context(() => {
       if (prefersReducedMotion()) {
-        gsap.from(el, { autoAlpha: 0, duration: 0.6, ease: 'none', scrollTrigger: { trigger: el, start: motion.trigger.start, once: true } });
+        gsap.from(el, { autoAlpha: 0, duration: 0.6, ease: 'none', scrollTrigger: { trigger: el, start: motion.trigger.start, toggleActions: 'play none none none' } });
         return;
       }
       SplitText.create(el, {
@@ -44,7 +44,7 @@ export function InlineLabelParagraph({ label, children, as = 'p', id, indent = 4
             duration: motion.line.duration,
             stagger: motion.line.stagger,
             ease: motion.reveal,
-            scrollTrigger: { trigger: el, start: motion.trigger.start, once: true },
+            scrollTrigger: { trigger: el, start: motion.trigger.start, toggleActions: 'play none none none' },
           });
         },
       });

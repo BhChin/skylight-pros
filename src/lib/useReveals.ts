@@ -47,7 +47,7 @@ function setup(root: HTMLElement) {
     const kind = el.dataset.reveal;
     const delay = parseFloat(el.dataset.revealDelay || '0') || 0;
     // clamp(): elements near the very bottom of the page (footer) still fire at max scroll
-    const st = { trigger: el, start: `clamp(${motion.trigger.start})`, once: true };
+    const st = { trigger: el, start: `clamp(${motion.trigger.start})`, toggleActions: 'play none none none' };
 
     if (reduced) {
       gsap.fromTo(el, { opacity: 0 }, { opacity: 1, duration: 0.6, delay, ease: 'none', scrollTrigger: st });

@@ -34,3 +34,12 @@ export { gsap, ScrollTrigger, SplitText, CustomEase, Flip };
  * kill themselves during another trigger's refresh, and GSAP throws "reading 'end' of undefined".
  */
 export const isRendered = (el: Element) => el.getClientRects().length > 0;
+
+/*
+ * Never use `once: true` on a ScrollTrigger; use `toggleActions: 'play none none none'` (plays once,
+ * forward, and stays registered). When a new trigger is created, ScrollTrigger refreshes the
+ * not-yet-measured triggers before it in one loop. A `once` trigger that is already past its start
+ * (a reload restored mid-page) fires and removes itself during that loop. Two removals in one pass
+ * leave the loop reading `undefined`: "Cannot read properties of undefined (reading 'end')", thrown
+ * from whichever component created the trigger, which takes the React tree down with it.
+ */
