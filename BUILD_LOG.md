@@ -514,3 +514,13 @@ Spec: `polish-pass-4.md` (overrides pass 3's button guidance). Reviewed at 1440�
   - Fixed during QA: the slot words' CSS start state (`translateY(115%)`) merged with GSAP's `yPercent`, so reduced motion showed "sun". Every set now zeroes `y` explicitly.
 - **Lighthouse mobile, Home, preloader on** (`npm run build` + `next start`, 3 runs, `qa/lighthouse/preloader/`): Performance **100 / 100 / 100**, Accessibility 100, FCP 0.9 s, LCP 0.9 s, TBT 50–70 ms, CLS 0.026, SI 1.1–1.2 s. Pass-4 baseline without it: 99, LCP 0.9 s, CLS 0.026 (the same shift, from the hero copy block, so not the preloader). `SPEED` left at 1.
   - Caveat: lab LCP doesn't account for occlusion. The hero paints underneath the cover at 0.9 s, but people see it when the window opens (~2.75 s), fully revealed at ~3.9 s, as designed.
+
+### Construction lines (after Lenval's drafting hairlines)
+- Reference: lenvalproperties.com/projects/project-s. Every line there is one 1px rule (ink at 10% on light, cream at 5% on dark), and a background layer per section holds rules at column edges, halves and the centre cross, plus corner-to-corner SVG diagonals.
+- New `components/motion/ConstructionLines.tsx`. Positions are grid column EDGES (0 = left gutter line, 12 = right; 4 on phones), and interior edges sit mid-gap. The maths is in CSS with `--gutter` and the new `--grid-gap`, so lines land on the real grid at every width. Props: `v` (verticals), `h` (horizontal rules), `x` (diagonals, `up`/`down`), `tone` (ink 10% / cream 12%). Lines draw in once in view (rules scale in, diagonals wipe in with clip-path, "luxInOut"); reduced motion shows them static.
+- Placed so they mean something on a skylight site, like a roof plan with the opening marked:
+  - **Intro:** a rule where the section starts, a vertical on the edge the statement hangs from (col 6), and a diagonal rising from the bottom-left corner to it, behind the image.
+  - **Process (pinned):** the section edge and the vertical between image and text (col 7). The stacked mobile/reduced-motion version gets the top rule.
+  - **Closing:** cream lines over the aperture marking the opening as a window on a plan: a centre cross and both diagonals, gutter to gutter, visible on phones too.
+- The draw-in uses `toggleActions: 'play none none none'`, not `once: true`. A once-trigger that fires while the page's other triggers are still being created kills itself mid-refresh, and GSAP throws "reading 'end'".
+- **Found, not caused by this:** on a phone (375 wide), reloading Home partway down crashes `ShadowOverlay` (Testimonials) with that same GSAP "reading 'end'" error. Reproduced on 75935cc, before the preloader and the lines. 1440 is unaffected. Not fixed here.

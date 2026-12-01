@@ -9,6 +9,7 @@ import { SectionLabel } from '@/components/ui/SectionLabel';
 import { processSection, processSteps } from '@/content/process';
 import { gsap, ScrollTrigger, SplitText } from '@/lib/gsap';
 import { useIsoLayoutEffect } from '@/lib/useIsoLayoutEffect';
+import { ConstructionLines } from '@/components/motion/ConstructionLines';
 
 const N = processSteps.length;
 /** pinned desktop: the section holds for this much extra scroll (Pass 3: ~300vh) */
@@ -123,6 +124,8 @@ export function Process() {
     <section ref={root} data-align="right" aria-labelledby="process-title" className="relative bg-cream text-ink">
       {/* ---------------------------------------------------------------- pinned (desktop) */}
       <div data-pinned className="relative hidden h-[100svh] min-h-[640px] overflow-clip md:block md:motion-reduce:hidden">
+        {/* drafting lines: the section edge, and the column edge between image and text */}
+        <ConstructionLines h={[{ at: '0%' }]} v={[{ d: 6 }]} start="top 90%" />
         <div className="grid-site relative h-full pb-u-48 pt-28">
           {/* image frame, cols 1–5 */}
           <div className="relative col-span-5 col-start-1 h-full max-h-[calc(100svh-150px)] w-full self-start">
@@ -201,6 +204,7 @@ export function Process() {
 
       {/* ------------------------------------------------- stacked (mobile + reduced motion) */}
       <div className="relative overflow-clip py-u-96 md:motion-safe:hidden">
+        <ConstructionLines h={[{ at: '0%' }]} v={[{ d: 4 }]} />
         <div className="grid-site relative">
           <div className="col-span-full md:col-span-8 md:col-start-5 md:text-right">
             <SectionLabel>{processSection.label}</SectionLabel>

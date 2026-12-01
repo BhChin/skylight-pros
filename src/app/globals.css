@@ -21,6 +21,8 @@
     --ease-out3: cubic-bezier(0.215, 0.61, 0.355, 1);
     /* Pass 4: text and UI respect this gutter; full-bleed media ignores it */
     --gutter: clamp(20px, 3.5vw, 56px);
+    /* the grid's column gap (tailwind gap-x-grid), for maths that lands on column edges */
+    --grid-gap: clamp(13.93px, 13.75px + 0.045vw, 14.4px);
   }
   html {
     -webkit-font-smoothing: antialiased;
@@ -428,6 +430,68 @@
   to {
     opacity: 1;
   }
+}
+
+/* Construction lines (components/motion/ConstructionLines): Lenval-style drafting hairlines.
+   --kd / --km are column edges (0 = left gutter line, --cols = right one); an interior edge sits
+   in the middle of the gap. % here is the container's width, which is the viewport. */
+.cl {
+  --line: rgba(33, 26, 25, 0.1);
+}
+.cl-cream {
+  --line: rgba(249, 244, 238, 0.12);
+}
+/* resolved on each line: --kd / --km are set inline there */
+.cl > * {
+  --cols: 4;
+  --k: var(--km, 0);
+  --k2: var(--km2, 4);
+}
+@media (min-width: 768px) {
+  .cl > * {
+    --cols: 12;
+    --k: var(--kd, 0);
+    --k2: var(--kd2, 12);
+  }
+}
+.cl-h,
+.cl-v,
+.cl-x {
+  position: absolute;
+  display: block;
+}
+.cl-h {
+  left: 0;
+  right: 0;
+  height: 1px;
+  background: var(--line);
+  transform-origin: 0 50%;
+}
+.cl-h-grid {
+  left: var(--gutter);
+  right: var(--gutter);
+}
+.cl-v,
+.cl-x {
+  top: 0;
+  bottom: 0;
+  left: clamp(var(--gutter), calc(var(--gutter) + (100% - 2 * var(--gutter) + var(--grid-gap)) * var(--k) / var(--cols) - var(--grid-gap) / 2), calc(100% - var(--gutter)));
+}
+.cl-v {
+  width: 1px;
+  background: var(--line);
+  transform-origin: 50% 0;
+}
+.cl-x {
+  right: calc(100% - clamp(var(--gutter), calc(var(--gutter) + (100% - 2 * var(--gutter) + var(--grid-gap)) * var(--k2) / var(--cols) - var(--grid-gap) / 2), calc(100% - var(--gutter))));
+}
+.cl-x svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  stroke: var(--line);
+  stroke-width: 1px;
 }
 
 /* "Window" preloader (components/preloader/Preloader). Hidden unless the <head> script armed it.

@@ -1,5 +1,6 @@
 import { Section } from '@/components/layout/Section';
 import { Picture } from '@/components/media/Picture';
+import { ConstructionLines } from '@/components/motion/ConstructionLines';
 import { Parallax } from '@/components/motion/Parallax';
 import { RevealImage } from '@/components/motion/RevealImage';
 import { ShadowOverlay } from '@/components/motion/ShadowOverlay';
@@ -23,6 +24,9 @@ export function Intro() {
         videoSrc={intro.shadowVideo}
         className="[mask-image:radial-gradient(ellipse_48%_46%_at_72%_42%,transparent_45%,#000_100%)] max-md:[mask-image:linear-gradient(to_bottom,#000,transparent_30%,transparent_100%)]"
       />
+      {/* drafting lines: a rule where the section starts, one on the edge the statement hangs
+          from (col 6), and a diagonal rising from the bottom-left corner to it, behind the image */}
+      <ConstructionLines h={[{ at: '0%' }]} v={[{ d: 5 }]} x={[{ from: 0, to: 5, dir: 'up' }]} />
       <div className="grid-site relative gap-y-u-64">
         <div className="col-span-3 md:col-span-3 md:col-start-1 md:row-span-2">
           <RevealImage className="aspect-[3/4] w-full">
